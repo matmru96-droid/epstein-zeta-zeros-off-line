@@ -1,0 +1,6 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-84, T=10000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: cert K=4 k=0, zapis stanu co 600 s
+# {1,-84} {-3,28} {-7,12} {21,-4}  w=2 h=4
+# krok 1: Z_Q(1.5) <= 2.717435 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# cert: wczytano out/zq_stan_D-84_T10000.bin (etap 2): na prostej 18891, kandydatow 4177, certyfikowanych pudelek 1593
+# krok 7: kandydaci lacznie (Re > 1/2): 4177; certyfikacja pudelek (czesc)...
+# cert (czesc 0/4): certyfikowane pudelka 2090 z 2090; stan czesci zapisany: out/zq_stan_D-84_T10000_cz0.bin; czas 1542168s

@@ -1,0 +1,241 @@
+# Z7 — tabele analizy P1–P9 (K9 część 1); kod/z7_analiza.py, 2026-12-22 19:34; pasmo (100, 1000], bloki 100 (bootstrap także 50 i 25), NB = 2000 (ziarno 20261028 na formę), T = 1000
+# NUMERYCZNE z certyfikatem Arb w prostokącie; bez sprawdzenia przez człowieka. KONWENCJA zliczania (ULTRAPLAN §9.2): prostokąt [1−σ_R, σ_R] × [0.05, T] z kroku 1 zq_cert (σ_R = 1.5 dla form rodzajowych), para ρ, 1−ρ̄ = 2 zera, zera z Re s > 1 wliczone i podane osobno (kolumna Re>1), zera rzeczywiste N_0 z paska |Im s| ≤ 0.05 osobno (kolumna N_0, nie wchodzą do N_tot).
+#   model: M1-RM (out/m1_rm.json dla treningu, out/m1_rm_P9.json dla P9; agregacja po paśmie jak kod/z2_test_u.py); M1-BJ (out/m1_jensen.json) dla P1a;
+#   σ_z2 = błąd jak w kod/z2_test_u.py i w liczbach rejestracji (f: 2√n_par/n_tot; r: std/√n, BEZ poprawki na autokorelację sąsiednich r_i); σ_AC = σ_z2·√(1 + 2ρ₁ + 2ρ₂) (r_i dzielą odstęp);
+#   σ_boot = bootstrap po blokach (B §4; 9 bloków po 100 ma szum ok. ±25 %, stąd także bloki 50 i 25); z liczone z σ_z2 (jak rejestracja P9), z_AC i z_boot jako czułość.
+#   python 3.12.10, numpy 1.26.4, scipy 1.17.1
+# formy z certyfikatem T = 1000: 23 (-4 -8 -20 -24 -84 -40 -52 -120 -148 -228 -840 -35 -51 -91 -115 -123 -132 -168 -195 -280 -420 -660 -5460); brak: 
+# zbiory (B §3 ZAMROŻENIE 15.10, P9 20.10): kontrola h = 1: -4 -8; eksploracyjny: -20 -24 -84; potwierdzajacy: -40 -52 -148 -120 -228 -840; P9: -35 -51 -91 -115 -123 -132 -168 -195 -280 -420 -660 -5460; role: eksploracyjny = kalibracja (nigdy test), potwierdzający = próbka spoza treningu dla P1a/P2/P3/P4 (P1b/P7 test/opis, D2), P9 = tylko r (f, y opisowo)
+
+## KONTROLA 1 (CSV wobec dziennika: N_tot/N_on/N_off = wiersz „# WYNIK”, parzystość par, N_0 z paska) i KONTROLA 2 (odtworzenie kod/z2_test_u.py → out/z2_test_D<D>_T1000.txt:
+##   n_tot, n_off, f, σ_f, f_RM, z_f, trend Δ, P2 (n, mediany, kierunek, KS D, p), r, σ_r, r_RM, z_r, P(s<½) dane/model, E s, P1a)
+#   -20    out/z2_test_D-20_T1000.txt: ZGODNE
+#   -24    out/z2_test_D-24_T1000.txt: ZGODNE
+#   -84    out/z2_test_D-84_T1000.txt: ZGODNE
+#   -40    out/z2_test_D-40_T1000.txt: ZGODNE
+#   -52    out/z2_test_D-52_T1000.txt: ZGODNE
+#   -120   out/z2_test_D-120_T1000.txt: ZGODNE
+#   -148   out/z2_test_D-148_T1000.txt: ZGODNE
+#   -228   out/z2_test_D-228_T1000.txt: ZGODNE
+#   -840   out/z2_test_D-840_T1000.txt: ZGODNE
+#   -35    out/z2_test_D-35_T1000.txt: ZGODNE
+#   -51    out/z2_test_D-51_T1000.txt: ZGODNE
+#   -91    out/z2_test_D-91_T1000.txt: ZGODNE
+#   -115   out/z2_test_D-115_T1000.txt: ZGODNE
+#   -123   out/z2_test_D-123_T1000.txt: ZGODNE
+#   -132   out/z2_test_D-132_T1000.txt: ZGODNE
+#   -168   out/z2_test_D-168_T1000.txt: ZGODNE
+#   -195   out/z2_test_D-195_T1000.txt: ZGODNE
+#   -280   out/z2_test_D-280_T1000.txt: ZGODNE
+#   -420   out/z2_test_D-420_T1000.txt: ZGODNE
+#   -660   out/z2_test_D-660_T1000.txt: ZGODNE
+#   -5460  out/z2_test_D-5460_T1000.txt: ZGODNE
+#   razem: 21 form sprawdzonych, 0 niezgodnych; kontrola 1: OK (23 form)
+
+## T1. Formy: zliczenia i odsetek poza prostą (P1b/P7 opisowe; Δ = f − f_RM; trend Δ (P1b (b)) i trend f (P7) = nachylenie po blokach w jednostkach σ)
+# D      h  zbiór          N_tot N_off n_par Re>1 N_0 | f       σ_z2   σ_boot(100/50/25)     | f_RM    Δ        z_z2   z_boot | tr.Δ z  tr.f z | y q25/q50/q75 (n)       y_RM
+-4      1 kontrola h = 1  1438     0     0    0   0 | 0.0000  0.0014 0.0000/0.0000/0.0000 | (bez modelu M1)
+-8      1 kontrola h = 1  1538     0     0    0   0 | 0.0000  0.0013 0.0000/0.0000/0.0000 | (bez modelu M1)
+-20     2 eksploracyjny   1669   460   230    0   0 | 0.2756  0.0182 0.0073/0.0077/0.0087 | 0.2175  +0.0581   +3.20  +7.96 |  -0.65   -0.31 | 0.65/1.16/1.73 (230)  0.83
+-24     2 eksploracyjny   1695   444   222    0   0 | 0.2619  0.0176 0.0114/0.0127/0.0117 | 0.2163  +0.0456   +2.60  +4.00 |  -0.97   -0.58 | 0.58/0.92/1.36 (222)  0.84
+-84     4 eksploracyjny   1873   530   265    0   0 | 0.2830  0.0174 0.0097/0.0113/0.0116 | 0.2561  +0.0269   +1.55  +2.77 |  +0.44   +1.18 | 0.58/0.85/1.16 (265)  0.92
+-40     2 potwierdzajacy  1768   428   214    0   0 | 0.2421  0.0165 0.0068/0.0072/0.0091 | 0.2209  +0.0212   +1.28  +3.13 |  -0.51   -0.05 | 0.52/0.84/1.22 (214)  0.85
+-52     2 potwierdzajacy  1805   390   195    0   0 | 0.2161  0.0155 0.0073/0.0083/0.0087 | 0.2193  -0.0032   -0.21  -0.45 |  -0.65   -0.26 | 0.55/0.90/1.22 (195)  0.86
+-120    4 potwierdzajacy  1926   426   213    0   0 | 0.2212  0.0152 0.0135/0.0116/0.0100 | 0.2604  -0.0392   -2.59  -2.90 |  +0.43   +1.35 | 0.50/0.79/1.09 (213)  0.93
+-148    2 potwierdzajacy  1955   278   139    0   0 | 0.1422  0.0121 0.0116/0.0092/0.0094 | 0.2215  -0.0793   -6.57  -6.82 |  +1.31   +1.87 | 0.43/0.69/0.91 (139)  0.88
+-228    4 potwierdzajacy  2018   296   148    0   2 | 0.1467  0.0121 0.0117/0.0090/0.0108 | 0.2593  -0.1126   -9.34  -9.64 |  +1.45   +2.56 | 0.43/0.74/0.94 (148)  0.95
+-840    8 potwierdzajacy  2204    96    48    0   2 | 0.0436  0.0063 0.0077/0.0078/0.0069 | 0.2535  -0.2100  -33.40 -27.32 |  -0.42   +2.30 | 0.34/0.56/0.65 ( 48)  0.93
+-35     2 P9              1749   494   247    0   0 | 0.2824  0.0180 0.0071/0.0075/0.0096 | 0.2192  +0.0633   +3.52  +8.93 |  -0.19   +0.13 | 0.58/0.94/1.30 (247)  0.84
+-51     2 P9              1803   444   222    0   0 | 0.2463  0.0165 0.0111/0.0102/0.0127 | 0.2185  +0.0277   +1.68  +2.50 |  +0.90   +1.31 | 0.56/0.87/1.21 (222)  0.86
+-91     2 P9              1886   408   204    0   0 | 0.2163  0.0151 0.0084/0.0085/0.0103 | 0.2216  -0.0053   -0.35  -0.63 |  -0.84   -0.40 | 0.45/0.73/0.99 (204)  0.87
+-115    2 P9              1919   366   183    0   0 | 0.1907  0.0141 0.0111/0.0109/0.0094 | 0.2195  -0.0288   -2.04  -2.59 |  -0.84   -0.44 | 0.44/0.68/0.93 (183)  0.87
+-123    2 P9              1928   350   175    0   0 | 0.1815  0.0137 0.0131/0.0125/0.0110 | 0.2196  -0.0381   -2.78  -2.91 |  +1.88   +2.35 | 0.42/0.66/0.91 (175)  0.88
+-132    4 P9              1939   440   220    0   0 | 0.2269  0.0153 0.0082/0.0103/0.0118 | 0.2607  -0.0338   -2.21  -4.12 |  -0.12   +0.57 | 0.52/0.82/1.03 (220)  0.94
+-168    4 P9              1973   372   186    0   0 | 0.1885  0.0138 0.0099/0.0093/0.0095 | 0.2623  -0.0737   -5.33  -7.47 |  +1.21   +1.93 | 0.51/0.78/0.98 (186)  0.94
+-195    4 P9              1995   416   208    0   0 | 0.2085  0.0145 0.0086/0.0098/0.0116 | 0.2590  -0.0505   -3.49  -5.90 |  +0.19   +1.13 | 0.50/0.71/0.94 (208)  0.94
+-280    4 P9              2047   280   140    0   2 | 0.1368  0.0116 0.0123/0.0101/0.0092 | 0.2730  -0.1362  -11.78 -11.04 |  +1.08   +1.90 | 0.38/0.60/0.82 (140)  0.96
+-420    8 P9              2105   276   138    0   2 | 0.1311  0.0112 0.0109/0.0085/0.0105 | 0.2502  -0.1190  -10.67 -10.95 |  -0.89   +0.57 | 0.39/0.58/0.81 (138)  0.91
+-660    8 P9              2170   184    92    0   2 | 0.0848  0.0088 0.0087/0.0105/0.0103 | 0.2515  -0.1667  -18.86 -19.07 |  +0.53   +2.51 | 0.39/0.56/0.75 ( 92)  0.92
+-5460  16 P9              2472     4     2    0   2 | 0.0016  0.0011 0.0010/0.0011/0.0011 | 0.2159  -0.2143  -187.27 -207.04 |  -5.81   +0.32 | 0.26/0.30/0.35 (  2)  0.87
+
+## T2. Odstępy zer NA prostej (P4/P9): r, κ = r − r_RM; σ_z2 (rejestracja), σ_AC (autokorelacja ρ₁, ρ₂), σ_boot; p dwustronne z σ_z2; p_Holm z rodziny informacyjnej „wszystkie formy z modelem” (rodziny z rejestracji w T4)
+# D      h  zbiór            n_r   r       σ_z2   σ_AC   σ_boot(100/50/25)     | r_RM    κ        z_z2   z_AC   z_boot  p(σ_z2)   p_Holm   | P(s<½) dane  RM     z_boot z_min | ρ₁    ρ₂    | r_skel P(d<¼) (Z6b)
+-4      1 kontrola h = 1  1436  0.4284  0.0073 0.0089 0.0054/0.0077/0.0085 | (kontrola h = 1: model N = 13: 0.419 ± 0.01, B §3 P4) | P(s<½) 0.2310 | +0.279 -0.049
+-8      1 kontrola h = 1  1536  0.4379  0.0072 0.0088 0.0049/0.0058/0.0061 | (kontrola h = 1: model N = 13: 0.419 ± 0.01, B §3 P4) | P(s<½) 0.2414 | +0.292 -0.042
+-20     2 eksploracyjny   1207  0.5219  0.0075 0.0096 0.0059/0.0074/0.0088 | 0.5000  +0.0219   +2.94  +2.28  +3.71  3.3e-03   4.6e-02  | 0.1134 0.1443  -6.64  -3.39 | +0.294 +0.034 | 0.838 0.624
+-24     2 eksploracyjny   1249  0.5185  0.0072 0.0087 0.0051/0.0074/0.0071 | 0.5024  +0.0162   +2.23  +1.85  +3.17  2.6e-02   3.1e-01  | 0.1200 0.1431  -5.84  -2.51 | +0.250 -0.020 | 0.839 0.609
+-84     4 eksploracyjny   1341  0.5069  0.0069 0.0081 0.0066/0.0084/0.0084 | 0.5213  -0.0144   -2.10  -1.79  -2.20  3.6e-02   3.9e-01  | 0.1013 0.1087  -1.40  -0.89 | +0.221 -0.032 | 0.853 0.707
+-40     2 potwierdzajacy  1338  0.5102  0.0070 0.0083 0.0060/0.0076/0.0087 | 0.5015  +0.0087   +1.24  +1.05  +1.46  2.1e-01   1.0e+00  | 0.1240 0.1428  -2.81  -2.09 | +0.206 -0.011 | 0.845 0.622
+-52     2 potwierdzajacy  1413  0.5120  0.0068 0.0077 0.0047/0.0077/0.0070 | 0.5072  +0.0048   +0.70  +0.62  +1.03  4.8e-01   1.0e+00  | 0.1400 0.1407  -0.11  -0.08 | +0.180 -0.040 | 0.848 0.622
+-120    4 potwierdzajacy  1498  0.5284  0.0064 0.0078 0.0081/0.0073/0.0082 | 0.5206  +0.0079   +1.23  +1.01  +0.98  2.2e-01   1.0e+00  | 0.1061 0.1078  -0.30  -0.22 | +0.273 -0.030 | 0.856 0.731
+-148    2 potwierdzajacy  1675  0.5347  0.0061 0.0078 0.0072/0.0069/0.0072 | 0.5123  +0.0223   +3.63  +2.87  +3.10  2.8e-04   4.2e-03  | 0.1181 0.1375  -2.59  -2.46 | +0.317 -0.015 | 0.858 0.699
+-228    4 potwierdzajacy  1720  0.5538  0.0060 0.0073 0.0091/0.0085/0.0074 | 0.5283  +0.0255   +4.25  +3.47  +2.79  2.1e-05   3.4e-04  | 0.0965 0.1046  -1.23  -1.12 | +0.293 -0.042 | 0.862 0.762
+-840    8 potwierdzajacy  2106  0.6404  0.0050 0.0071 0.0086/0.0092/0.0083 | 0.5316  +0.1089  +21.74 +15.39 +12.62  7.9e-105  1.6e-103 | 0.0617 0.0969  -7.23  -5.78 | +0.449 +0.049 | 0.871 0.903
+-35     2 P9              1253  0.4911  0.0073 0.0086 0.0082/0.0080/0.0087 | 0.5013  -0.0102   -1.40  -1.18  -1.24  1.6e-01   1.0e+00  | 0.1340 0.1430  -1.76  -0.94 | +0.209 -0.004 | 0.845 0.590
+-51     2 P9              1357  0.5110  0.0071 0.0088 0.0074/0.0084/0.0081 | 0.5076  +0.0034   +0.48  +0.39  +0.46  6.3e-01   1.0e+00  | 0.1303 0.1403  -1.41  -1.09 | +0.246 +0.030 | 0.848 0.630
+-91     2 P9              1476  0.5030  0.0067 0.0077 0.0090/0.0081/0.0070 | 0.5046  -0.0017   -0.25  -0.22  -0.18  8.0e-01   1.0e+00  | 0.1300 0.1401  -1.54  -1.16 | +0.208 -0.053 | 0.854 0.660
+-115    2 P9              1551  0.5127  0.0065 0.0080 0.0049/0.0058/0.0072 | 0.5090  +0.0037   +0.57  +0.46  +0.75  5.7e-01   1.0e+00  | 0.1295 0.1390  -1.39  -1.12 | +0.249 +0.006 | 0.856 0.680
+-123    2 P9              1576  0.5261  0.0064 0.0079 0.0056/0.0064/0.0069 | 0.5140  +0.0121   +1.89  +1.53  +2.17  5.8e-02   5.8e-01  | 0.1230 0.1364  -2.65  -1.62 | +0.280 -0.020 | 0.858 0.700
+-132    4 P9              1497  0.5302  0.0066 0.0076 0.0086/0.0080/0.0067 | 0.5237  +0.0065   +0.99  +0.85  +0.76  3.2e-01   1.0e+00  | 0.1055 0.1063  -0.11  -0.10 | +0.257 -0.087 | 0.857 0.760
+-168    4 P9              1599  0.5374  0.0064 0.0082 0.0091/0.0080/0.0097 | 0.5216  +0.0158   +2.47  +1.92  +1.73  1.3e-02   1.7e-01  | 0.0931 0.1068  -2.35  -1.85 | +0.314 +0.017 | 0.859 0.750
+-195    4 P9              1577  0.5213  0.0063 0.0076 0.0046/0.0054/0.0052 | 0.5281  -0.0068   -1.07  -0.90  -1.48  2.8e-01   1.0e+00  | 0.1001 0.1042  -0.89  -0.53 | +0.258 -0.048 | 0.860 0.760
+-280    4 P9              1765  0.5645  0.0059 0.0074 0.0086/0.0071/0.0073 | 0.5158  +0.0487   +8.32  +6.53  +5.69  8.9e-17   1.5e-15  | 0.0940 0.1086  -1.88  -1.88 | +0.346 -0.035 | 0.864 0.790
+-420    8 P9              1827  0.5865  0.0060 0.0080 0.0067/0.0066/0.0076 | 0.5317  +0.0549   +9.22  +6.89  +8.24  3.1e-20   5.5e-19  | 0.0821 0.0972  -2.62  -2.36 | +0.381 +0.013 | 0.866 0.850
+-660    8 P9              1984  0.6126  0.0054 0.0070 0.0095/0.0076/0.0070 | 0.5336  +0.0790  +14.63 +11.24  +8.36  1.9e-48   3.6e-47  | 0.0751 0.0960  -5.76  -3.54 | +0.395 -0.049 | 0.870 0.890
+-5460  16 P9              2466  0.7636  0.0033 0.0053 0.0113/0.0097/0.0091 | 0.5492  +0.2145  +64.20 +40.76 +18.93  1e-897    0        | 0.0154 0.0904 -18.03 -18.03 | +0.527 +0.213 | 0.882 0.990
+
+## T3. κ łącznie — Stouffer Σz/√k (z σ_z2; w nawiasie z σ_AC), κ̄ nieważone ± √Σσ²/k (jak liczby rejestracji P9) i ważone 1/σ² — P9 (3), (4), (1), (2); trening post hoc
+#   P9                   h = 2  k = 5 (-35 -51 -91 -115 -123): Stouffer +0.58 (+0.44), κ̄ nieważone +0.0015 ± 0.0030, ważone +0.0020 ± 0.0030
+#   P9                   h = 4  k = 4 (-132 -168 -195 -280): Stouffer +5.35 (+4.20), κ̄ nieważone +0.0160 ± 0.0031, ważone +0.0176 ± 0.0031
+#   P9                   h = 8  k = 2 (-420 -660): Stouffer +16.86 (+12.82), κ̄ nieważone +0.0670 ± 0.0040, ważone +0.0681 ± 0.0040
+#   P9                   h = 16 k = 1 (-5460): Stouffer +64.20 (+40.76), κ̄ nieważone +0.2145 ± 0.0033, ważone +0.2145 ± 0.0033
+#   eksploracyjny        h = 2  k = 2 (-20 -24): Stouffer +3.66 (+2.92), κ̄ nieważone +0.0190 ± 0.0052, ważone +0.0189 ± 0.0052
+#   eksploracyjny        h = 4  k = 1 (-84): Stouffer -2.10 (-1.79), κ̄ nieważone -0.0144 ± 0.0069, ważone -0.0144 ± 0.0069
+#   potwierdzajacy       h = 2  k = 3 (-40 -52 -148): Stouffer +3.22 (+2.62), κ̄ nieważone +0.0120 ± 0.0039, ważone +0.0128 ± 0.0038
+#   potwierdzajacy       h = 4  k = 2 (-120 -228): Stouffer +3.88 (+3.17), κ̄ nieważone +0.0167 ± 0.0044, ważone +0.0173 ± 0.0044
+#   potwierdzajacy       h = 8  k = 1 (-840): Stouffer +21.74 (+15.39), κ̄ nieważone +0.1089 ± 0.0050, ważone +0.1089 ± 0.0050
+#   trening (post hoc)   h = 2  k = 5 (-20 -24 -40 -52 -148): Stouffer +4.81 (+3.88), κ̄ nieważone +0.0148 ± 0.0031, ważone +0.0149 ± 0.0031
+#   trening (post hoc)   h = 4  k = 3 (-84 -120 -228): Stouffer +1.95 (+1.55), κ̄ nieważone +0.0063 ± 0.0037, ważone +0.0081 ± 0.0037
+
+## T4. Korekta na wielokrotne porównania (Holm, α = 0.0027 = dwustronne 3σ; rodzina = pytanie × formy zbioru z rejestracji; „informacyjna” = poza rejestracją; P2: Bonferroni m = 6 wg rejestracji)
+#   P1b Δf (trening, opisowe — informacyjna): m = 9; istotne po Holmie: -148 -228 -840
+#      -20: p 1.4e-03 → 8.3e-03  -24: p 9.5e-03 → 4.7e-02  -84: p 1.2e-01 → 3.6e-01  -40: p 2.0e-01 → 4.0e-01  -52: p 8.3e-01 → 8.3e-01  -120: p 9.6e-03 → 4.7e-02  -148: p 4.9e-11 → 3.5e-10  -228: p 9.6e-21 → 7.7e-20  -840: p 1.5e-244 → 1.4e-243
+#   P2 KS (potwierdzajacy h = 2; rejestracja: Bonferroni formy × pasma): m = 3; istotne po Holmie: -148
+#      -40: p 2.1e-01 → 2.2e-01  -52: p 1.1e-01 → 2.2e-01  -148: p 3.5e-13 → 1.0e-12
+#   P2 KS (trening, 9 form — informacyjna): m = 9; istotne po Holmie: -20 -120 -148 -228 -840
+#      -20: p 1.0e-08 → 6.1e-08  -24: p 6.5e-02 → 2.0e-01  -84: p 1.2e-03 → 4.8e-03  -40: p 2.1e-01 → 2.2e-01  -52: p 1.1e-01 → 2.2e-01  -120: p 2.3e-06 → 1.2e-05  -148: p 3.5e-13 → 3.1e-12  -228: p 1.3e-12 → 1.1e-11  -840: p 1.6e-11 → 1.1e-10
+#   P4 κ (potwierdzajacy h = 2): m = 3; istotne po Holmie: -148
+#      -40: p 2.1e-01 → 4.3e-01  -52: p 4.8e-01 → 4.8e-01  -148: p 2.8e-04 → 8.4e-04
+#   P4/P9 κ (wszystkie formy z modelem — informacyjna): m = 21; istotne po Holmie: -228 -840 -280 -420 -660 -5460
+#      -20: p 3.3e-03 → 4.6e-02  -24: p 2.6e-02 → 3.1e-01  -84: p 3.6e-02 → 3.9e-01  -40: p 2.1e-01 → 1.0e+00  -52: p 4.8e-01 → 1.0e+00  -120: p 2.2e-01 → 1.0e+00  -148: p 2.8e-04 → 4.2e-03  -228: p 2.1e-05 → 3.4e-04  -840: p 7.9e-105 → 1.6e-103  -35: p 1.6e-01 → 1.0e+00  -51: p 6.3e-01 → 1.0e+00  -91: p 8.0e-01 → 1.0e+00  -115: p 5.7e-01 → 1.0e+00  -123: p 5.8e-02 → 5.8e-01  -132: p 3.2e-01 → 1.0e+00  -168: p 1.3e-02 → 1.7e-01  -195: p 2.8e-01 → 1.0e+00  -280: p 8.9e-17 → 1.5e-15  -420: p 3.1e-20 → 5.5e-19  -660: p 1.9e-48 → 3.6e-47  -5460: p 0 → 0
+#   P9 κ (nowa próbka): m = 12; istotne po Holmie: -280 -420 -660 -5460
+#      -35: p 1.6e-01 → 9.7e-01  -51: p 6.3e-01 → 1.0e+00  -91: p 8.0e-01 → 1.0e+00  -115: p 5.7e-01 → 1.0e+00  -123: p 5.8e-02 → 4.1e-01  -132: p 3.2e-01 → 1.0e+00  -168: p 1.3e-02 → 1.1e-01  -195: p 2.8e-01 → 1.0e+00  -280: p 8.9e-17 → 8.0e-16  -420: p 3.1e-20 → 3.1e-19  -660: p 1.9e-48 → 2.1e-47  -5460: p 0 → 0
+#   P2 Bonferroni (m = 6): -40: 1.0e+00 (w lewo)  -52: 6.7e-01 (w prawo)  -148: 2.1e-12 (w lewo)
+
+## T5. P2 (KS y wobec M1-RM) i P1a (M1-BJ: zera z Re ρ > σ₁ wobec oczekiwanej liczby; z)
+-20    KS D = 0.202, p = 1.0e-08 (w prawo; mediana y 1.158 vs 0.830) | Re>0.6: 179 vs 207.7±7.7 (z -1.8)  Re>0.7: 109 vs 110.8±6.6 (z -0.1)  Re>0.8: 58 vs 58.3±3.8 (z -0.0)  Re>0.9: 20 vs 14.9±3.7 (z +1.0)  Re>1.0: 0 vs 0.0±1.7 (z +0.0)
+-24    KS D = 0.087, p = 6.5e-02 (w prawo; mediana y 0.918 vs 0.839) | Re>0.6: 163 vs 159.3±14.0 (z +0.2)  Re>0.7: 74 vs 76.7±4.6 (z -0.3)  Re>0.8: 25 vs 30.4±3.3 (z -0.8)  Re>0.9: 6 vs 1.8±2.4 (z +1.5)  Re>1.0: 0 vs 0.0±1.4 (z +0.0)
+-84    KS D = 0.118, p = 1.2e-03 (w lewo; mediana y 0.852 vs 0.920) | Re>0.6: 181 vs 231.6±9.8 (z -2.8)  Re>0.7: 43 vs 44.1±5.0 (z -0.1)  Re>0.8: 0 vs 7.1±2.5 (z -1.9)  Re>0.9: 0 vs 2.6±1.4 (z -1.2)  Re>1.0: 0 vs 1.6±0.9 (z -1.0)
+-40    KS D = 0.071, p = 2.1e-01 (w lewo; mediana y 0.840 vs 0.851) | Re>0.6: 140 vs 180.1±9.7 (z -2.4)  Re>0.7: 55 vs 57.6±4.8 (z -0.3)  Re>0.8: 10 vs 5.3±3.5 (z +1.1)  Re>0.9: 0 vs 1.6±1.7 (z -0.8)  Re>1.0: 0 vs 1.1±1.1 (z -0.7)
+-52    KS D = 0.085, p = 1.1e-01 (w prawo; mediana y 0.900 vs 0.860) | Re>0.6: 134 vs 153.1±7.7 (z -1.3)  Re>0.7: 49 vs 41.8±7.2 (z +0.7)  Re>0.8: 3 vs 0.4±2.6 (z +1.0)  Re>0.9: 0 vs 0.0±1.6 (z +0.0)  Re>1.0: 0 vs 0.0±1.1 (z +0.0)
+-120   KS D = 0.178, p = 2.3e-06 (w lewo; mediana y 0.787 vs 0.930) | Re>0.6: 128 vs 184.5±8.0 (z -3.6)  Re>0.7: 17 vs 22.1±4.3 (z -0.8)  Re>0.8: 0 vs 2.2±1.9 (z -0.9)  Re>0.9: 0 vs 0.8±1.2 (z -0.6)  Re>1.0: 0 vs 0.4±0.8 (z -0.4)
+-148   KS D = 0.320, p = 3.5e-13 (w lewo; mediana y 0.694 vs 0.879) | Re>0.6: 69 vs 86.4±11.0 (z -1.2)  Re>0.7: 4 vs 0.0±3.7 (z +1.1)  Re>0.8: 0 vs 0.0±1.8 (z +0.0)  Re>0.9: 0 vs 0.0±1.1 (z +0.0)  Re>1.0: 0 vs 0.0±0.7 (z +0.0)
+-228   KS D = 0.304, p = 1.3e-12 (w lewo; mediana y 0.742 vs 0.949) | Re>0.6: 77 vs 106.6±9.7 (z -2.1)  Re>0.7: 0 vs 1.7±3.3 (z -0.5)  Re>0.8: 0 vs 0.1±1.6 (z -0.1)  Re>0.9: 0 vs 0.0±1.0 (z +0.0)  Re>1.0: 0 vs 0.0±0.7 (z +0.0)
+-840   KS D = 0.498, p = 1.6e-11 (w lewo; mediana y 0.556 vs 0.927) | Re>0.6: 6 vs 21.8±6.1 (z -2.1)  Re>0.7: 0 vs 2.0±2.1 (z -0.8)  Re>0.8: 0 vs 0.8±1.1 (z -0.6)  Re>0.9: 0 vs 0.4±0.7 (z -0.4)  Re>1.0: 0 vs 0.2±0.5 (z -0.3)
+-35    KS D = 0.091, p = 3.2e-02 (w prawo; mediana y 0.943 vs 0.843) | P1a: bez M1-BJ (P9)
+-51    KS D = 0.116, p = 4.8e-03 (w prawo; mediana y 0.874 vs 0.855) | P1a: bez M1-BJ (P9)
+-91    KS D = 0.221, p = 3.4e-09 (w lewo; mediana y 0.734 vs 0.866) | P1a: bez M1-BJ (P9)
+-115   KS D = 0.236, p = 1.8e-09 (w lewo; mediana y 0.684 vs 0.873) | P1a: bez M1-BJ (P9)
+-123   KS D = 0.269, p = 1.1e-11 (w lewo; mediana y 0.659 vs 0.879) | P1a: bez M1-BJ (P9)
+-132   KS D = 0.208, p = 8.0e-09 (w lewo; mediana y 0.820 vs 0.937) | P1a: bez M1-BJ (P9)
+-168   KS D = 0.275, p = 6.2e-13 (w lewo; mediana y 0.782 vs 0.944) | P1a: bez M1-BJ (P9)
+-195   KS D = 0.262, p = 3.9e-13 (w lewo; mediana y 0.712 vs 0.944) | P1a: bez M1-BJ (P9)
+-280   KS D = 0.421, p = 5.2e-23 (w lewo; mediana y 0.601 vs 0.959) | P1a: bez M1-BJ (P9)
+-420   KS D = 0.358, p = 2.6e-16 (w lewo; mediana y 0.577 vs 0.908) | P1a: bez M1-BJ (P9)
+-660   KS D = 0.433, p = 3.2e-16 (w lewo; mediana y 0.564 vs 0.925) | P1a: bez M1-BJ (P9)
+
+## T6. P3 (out/p3_D<D>_T1000.txt): d zer poza prostą od najbliższego przecięcia składowych (jednostki π/L_t); test = zbiór potwierdzający, eksploracyjne opisowo
+# D      zbiór          n_off  med    P(d>½) | losowe med P(d>½) | model med P(d>½) | KS p
+-20    eksploracyjny    230  0.099  0.0000 | 0.280  0.2691 | 0.066 0.0005 | 1.7e-06
+-24    eksploracyjny    222  0.084  0.0000 | 0.269  0.2455 |   -     -    | -
+-40    potwierdzajacy   214  0.070  0.0000 | 0.283  0.2696 | 0.067 0.0005 | 8.8e-01
+-52    potwierdzajacy   195  0.072  0.0000 | 0.274  0.2415 | 0.070 0.0011 | 1.0e+00
+-84    eksploracyjny    265  0.083  0.0000 | 0.247  0.2166 |   -     -    | -
+-120   potwierdzajacy   213  0.079  0.0000 | 0.240  0.1944 |   -     -    | -
+-148   potwierdzajacy   139  0.050  0.0000 | 0.240  0.1935 | 0.073 0.0012 | 5.3e-02
+-228   potwierdzajacy   148  0.060  0.0000 | 0.218  0.1615 |   -     -    | -
+-840   potwierdzajacy    48  0.094  0.0000 | 0.190  0.1146 |   -     -    | -
+
+## T7. M2 / M2′ (out/m2_porownanie_D<D>_T1000[_sur2].txt): κ_sur = r_sur − r_RM wobec κ; k = losowania (z certyfikatem); reguły (7), (7′) wymagają 5 z certyfikatem.
+#   UWAGA: r_sur z kod/m2_porownaj.py liczone wewnątrz bloków na surowych Δt, r (κ) tu — w całym paśmie w jednostkach π/L_t; różnica dla −20: 0.5222 wobec 0.5219 (≪ σ).
+-20    M2  k = 5 (cert 5): r_sur = 0.5008, f_sur = 0.2839, P(Re>1) = 0.255; κ_sur = +0.0008, κ = +0.0219, σ(Q,sur) = 0.0078; z(r) = +2.75, z(f_pas) = +4.49
+-24    M2  k = 5 (cert 5): r_sur = 0.5258, f_sur = 0.2857, P(Re>1) = 0.261; κ_sur = +0.0234, κ = +0.0162, σ(Q,sur) = 0.0086; z(r) = -0.75, z(f_pas) = +2.48
+-40    M2  k = 5 (cert 5): r_sur = 0.5083, f_sur = 0.2946, P(Re>1) = 0.206; κ_sur = +0.0068, κ = +0.0087, σ(Q,sur) = 0.0080; z(r) = +0.24, z(f_pas) = -0.54
+-52    M2  k = 5 (cert 5): r_sur = 0.5082, f_sur = 0.2936, P(Re>1) = 0.196; κ_sur = +0.0010, κ = +0.0048, σ(Q,sur) = 0.0070; z(r) = +0.50, z(f_pas) = -3.38
+-84    M2  k = 5 (cert 5): r_sur = 0.5167, f_sur = 0.3773, P(Re>1) = 0.211; κ_sur = -0.0046, κ = -0.0144, σ(Q,sur) = 0.0114; z(r) = -0.81, z(f_pas) = -2.28
+-148   M2  k = 5 (cert 5): r_sur = 0.5266, f_sur = 0.2833, P(Re>1) = 0.130; κ_sur = +0.0143, κ = +0.0223, σ(Q,sur) = 0.0079; z(r) = +0.93, z(f_pas) = -6.55
+-228   M2  k = 4 (cert 4): r_sur = 0.5211, f_sur = 0.3739, P(Re>1) = 0.122; κ_sur = -0.0072, κ = +0.0255, σ(Q,sur) = 0.0106; z(r) = +3.14, z(f_pas) = -12.24
+-148   M2' k = 5 (cert 5): r_sur = 0.5452, f_sur = 0.2666, P(Re>1) = 0.000; κ_sur = +0.0329, κ = +0.0223, σ(Q,sur) = 0.0087; z(r) = -1.28, z(f_pas) = -10.00
+-228   M2' k = 5 (cert 5): r_sur = 0.5670, f_sur = 0.2350, P(Re>1) = 0.000; κ_sur = +0.0387, κ = +0.0255, σ(Q,sur) = 0.0096; z(r) = -1.30, z(f_pas) = -6.04
+-840   M2' k = 5 (cert 5): r_sur = 0.6358, f_sur = 0.1034, P(Re>1) = 0.000; κ_sur = +0.1042, κ = +0.1089, σ(Q,sur) = 0.0093; z(r) = +0.52, z(f_pas) = -4.27
+
+## T8. Z6b (out/z6b_heurystyka.json „szkielet”, uzupełniane z out/z6b_szkielet.txt): t₁ = π√|D|, pierwsze zero poza prostą, n_<, z_cos
+-20    h =  2: r_skel 0.838, r_dane 0.5218, P(d<¼) 0.624, z_cos +0.37, t₁ 14.0 (okno ±4.8), t_off,1 15.7, n_< 0 [json]
+-24    h =  2: r_skel 0.839, r_dane 0.5185, P(d<¼) 0.609, z_cos -0.39, t₁ 15.4 (okno ±5.0), t_off,1 15.1, n_< 0 [json]
+-35    h =  2: r_skel 0.845, r_dane 0.4911, P(d<¼) 0.590, z_cos -0.38, t₁ 18.6 (okno ±5.3), t_off,1 21.7, n_< 0 [json]
+-40    h =  2: r_skel 0.845, r_dane 0.5102, P(d<¼) 0.622, z_cos -0.03, t₁ 19.9 (okno ±5.4), t_off,1 20.3, n_< 0 [json]
+-51    h =  2: r_skel 0.848, r_dane 0.5110, P(d<¼) 0.630, z_cos +0.77, t₁ 22.4 (okno ±5.6), t_off,1 24.4, n_< 0 [txt (2 cyfry)]
+-52    h =  2: r_skel 0.848, r_dane 0.5120, P(d<¼) 0.622, z_cos -0.33, t₁ 22.7 (okno ±5.7), t_off,1 25.2, n_< 0 [json]
+-84    h =  4: r_skel 0.853, r_dane 0.5068, P(d<¼) 0.707, z_cos +0.84, t₁ 28.8 (okno ±6.1), t_off,1 30.3, n_< 0 [json]
+-91    h =  2: r_skel 0.854, r_dane 0.5029, P(d<¼) 0.660, z_cos +1.41, t₁ 30.0 (okno ±6.2), t_off,1 32.6, n_< 0 [txt (2 cyfry)]
+-115   h =  2: r_skel 0.856, r_dane 0.5127, P(d<¼) 0.680, z_cos +0.64, t₁ 33.7 (okno ±6.5), t_off,1 34.6, n_< 0 [txt (2 cyfry)]
+-120   h =  4: r_skel 0.856, r_dane 0.5284, P(d<¼) 0.731, z_cos +2.45, t₁ 34.4 (okno ±6.5), t_off,1 38.3, n_< 0 [json]
+-123   h =  2: r_skel 0.858, r_dane 0.5261, P(d<¼) 0.700, z_cos +0.99, t₁ 34.8 (okno ±6.5), t_off,1 38.9, n_< 0 [txt (2 cyfry)]
+-132   h =  4: r_skel 0.857, r_dane 0.5302, P(d<¼) 0.760, z_cos +1.07, t₁ 36.1 (okno ±6.6), t_off,1 37.9, n_< 0 [txt (2 cyfry)]
+-148   h =  2: r_skel 0.858, r_dane 0.5346, P(d<¼) 0.699, z_cos +0.22, t₁ 38.2 (okno ±6.7), t_off,1 38.8, n_< 0 [json]
+-168   h =  4: r_skel 0.859, r_dane 0.5373, P(d<¼) 0.750, z_cos +2.45, t₁ 40.7 (okno ±6.9), t_off,1 42.5, n_< 0 [txt (2 cyfry)]
+-195   h =  4: r_skel 0.860, r_dane 0.5212, P(d<¼) 0.760, z_cos +1.22, t₁ 43.9 (okno ±7.1), t_off,1 43.9, n_< 0 [txt (2 cyfry)]
+-228   h =  4: r_skel 0.862, r_dane 0.5537, P(d<¼) 0.762, z_cos +3.25, t₁ 47.4 (okno ±7.2), t_off,1 47.8, n_< 0 [json]
+-280   h =  4: r_skel 0.864, r_dane 0.5645, P(d<¼) 0.790, z_cos +1.54, t₁ 52.6 (okno ±7.5), t_off,1 55.8, n_< 0 [txt (2 cyfry)]
+-420   h =  8: r_skel 0.866, r_dane 0.5865, P(d<¼) 0.850, z_cos +2.39, t₁ 64.4 (okno ±8.0), t_off,1 65.5, n_< 0 [txt (2 cyfry)]
+-660   h =  8: r_skel 0.870, r_dane 0.6126, P(d<¼) 0.890, z_cos +4.58, t₁ 80.7 (okno ±8.6), t_off,1 84.8, n_< 0 [txt (2 cyfry)]
+-840   h =  8: r_skel 0.871, r_dane 0.6404, P(d<¼) 0.903, z_cos +2.22, t₁ 91.1 (okno ±9.0), t_off,1 92.6, n_< 0 [json]
+-5460  h = 16: r_skel 0.882, r_dane 0.7636, P(d<¼) 0.990, z_cos +0.73, t₁ 232.1 (okno ±12.3), t_off,1 700.0, n_< 0 [txt (2 cyfry)]
+
+## STAN WERDYKTÓW (rejestracja B §3, klauzula po klauzuli; „CZEKA” = brak danych; werdykt końcowy: Z8_rekopis.md i artykul/, stan 22.12.2026)
+#   P1a U (α ≠ 1 lub β ≠ 0 poza 3σ na ≥ 3 formach; wymaga N_off(T) do T = 10⁴)
+#      → CZEKA (T = 10⁴ z certyfikatem tylko dla -20 -24; analiza pasma (10³, 10⁴]: out/z7_tabele_a1000_b10000.txt; brak −84 i form potwierdzających ⇒ BEZ ROZSTRZYGNIĘCIA) — w (10², 10³] tylko liczby M1-BJ w T5 (test/opis, D2)
+#   P1b (opisowe, D2; (b) trend Δ = f − f_RM po blokach)
+#      → OPIS — Δ i z w T1; trend Δ: -40: z = -0.51; -52: z = -0.65; -120: z = +0.43; -148: z = +1.31; -228: z = +1.45; -840: z = -0.42
+#   P2 U (a): KS p < 10⁻³ po Bonferronim m = 6 na ≥ 3 formach h = 2 potwierdzających, ten sam kierunek
+#      → NIESPEŁNIONE dotąd (pasmo (10², 10³]; m rośnie o pasmo (10³, 10⁴]) — istotne po korekcie: {'w lewo': [-148]}; surowe p: -40: 2.1e-01 (w lewo), -52: 1.1e-01 (w prawo), -148: 3.5e-13 (w lewo)
+#   P2 U (b): kwartyle y różne między (10², 10³] i (10³, 10⁴] poza 3σ (bootstrap) przy modelu stałym
+#      → CZEKA (T = 10⁴ z certyfikatem tylko dla -20 -24; analiza pasma (10³, 10⁴]: out/z7_tabele_a1000_b10000.txt; brak −84 i form potwierdzających ⇒ BEZ ROZSTRZYGNIĘCIA) — kwartyle (10², 10³] w T1
+#   P2 U (c): dla |D| ≥ 120 mediana y malejąca z T poza 3σ
+#      → CZEKA (T = 10⁴ z certyfikatem tylko dla -20 -24; analiza pasma (10³, 10⁴]: out/z7_tabele_a1000_b10000.txt; brak −84 i form potwierdzających ⇒ BEZ ROZSTRZYGNIĘCIA) — mediany (10², 10³]: -120: 0.79 (model 0.93), -148: 0.69 (model 0.88), -228: 0.74 (model 0.95), -840: 0.56 (model 0.93)
+#   P4 U klauzula r: |r − r_RM| > 3σ_z2 w tym samym kierunku na ≥ 3 formach h = 2 potwierdzających
+#      → NIESPEŁNIONE dotąd (3 form h = 2 potwierdzających z certyfikatem) — wyżej: -148, niżej: żadna (z σ_AC: wyżej żadna, niżej żadna); Holm w rodzinie P4 h = 2: -40: 4.3e-01, -52: 4.8e-01, -148: 8.4e-04
+#   P4 U klauzula P(s<½): poza 3σ (bootstrap po blokach) — rejestracja bez liczby form; tu: |z| > 3 przy NAJWIĘKSZEJ z σ (bloki 100/50/25, dwumianowa)
+#      → SPEŁNIONE przez: -840 — -40: 0.1240 vs RM 0.1428 (z: bloki -2.8/-2.7/-2.6, dwumianowe -2.1); -52: 0.1400 vs RM 0.1407 (z: bloki -0.1/-0.1/-0.1, dwumianowe -0.1); -120: 0.1061 vs RM 0.1078 (z: bloki -0.3/-0.3/-0.2, dwumianowe -0.2); -148: 0.1181 vs RM 0.1375 (z: bloki -2.6/-3.2/-3.2, dwumianowe -2.5); -228: 0.0965 vs RM 0.1046 (z: bloki -1.2/-1.1/-1.3, dwumianowe -1.1); -840: 0.0617 vs RM 0.0969 (z: bloki -7.2/-5.8/-6.6, dwumianowe -6.7)
+#   P4 U klauzula T: dla |D| ≥ 120 r malejące z T poza 3σ
+#      → CZEKA (T = 10⁴ z certyfikatem tylko dla -20 -24; analiza pasma (10³, 10⁴]: out/z7_tabele_a1000_b10000.txt; brak −84 i form potwierdzających ⇒ BEZ ROZSTRZYGNIĘCIA)
+#   P3 U: udział zer poza prostą z d > ½ powyżej 0.10 na ≥ 3 formach potwierdzających, albo KS d wobec modelu p < 10⁻³ na ≥ 3 formach (h = 2 z modelem)
+#      → NIESPEŁNIONE dotąd (6 form potwierdzających z P3) — P(d>½) > 0.1: żadna; KS p < 1e-3: żadna; formy potwierdzające z P3: -40 -52 -120 -148 -228 -840 (eksploracyjne w T6 tylko opisowo)
+#   P7 U (a): odsetek na prostej rosnący z T poza 3σ na ≥ 3 formach w (10³, 10⁴]
+#      → CZEKA (T = 10⁴ z certyfikatem tylko dla -20 -24; analiza pasma (10³, 10⁴]: out/z7_tabele_a1000_b10000.txt; brak −84 i form potwierdzających ⇒ BEZ ROZSTRZYGNIĘCIA) — opisowo w (10², 10³] (nachylenie samego f, OLS po blokach): formy z f malejącym poza 3σ: żadna; z: -40: -0.05, -52: -0.26, -120: +1.35, -148: +1.87, -228: +2.56, -840: +2.30
+#   P7 U (b): odsetek na prostej poniżej 1 − f_RM − 0.05 (w (10³, 10⁴])
+#      → CZEKA (T = 10⁴ z certyfikatem tylko dla -20 -24; analiza pasma (10³, 10⁴]: out/z7_tabele_a1000_b10000.txt; brak −84 i form potwierdzających ⇒ BEZ ROZSTRZYGNIĘCIA) — opisowo w (10², 10³]: formy potwierdzające z f > f_RM + 0.05: żadna
+#   P9 (1) h = 8: κ > +0.05 i r > 0.600 na OBU formach −420, −660
+#      → NIESPEŁNIONE — -420: κ = +0.0549 ± 0.0060, r = 0.5865; -660: κ = +0.0790 ± 0.0054, r = 0.6126
+#   P9 (2) h = 16: κ(−5460) > κ(−420), κ(−660) oraz r(−5460) > r(−840) = 0.6404
+#      → SPEŁNIONE — −5460: κ = +0.2145, r = 0.7636
+#   P9 (3) h = 2: κ > 0 łącznie (Stouffer z 5 form ≥ 3), wielkość 0.015 ± 0.010 (tj. κ̄ ∈ [0.005, 0.025])
+#      → NIESPEŁNIONE — Stouffer = +0.58 (σ_z2) / +0.44 (σ_AC) z 5 form; κ̄ nieważone +0.0015 ± 0.0030, ważone +0.0020 ± 0.0030
+#   P9 (4) h = 4: κ łącznie w [−0.01, +0.03] (średnia nieważona jak w liczbach rejestracji; ważona obok)
+#      → SPEŁNIONE — κ̄ nieważone +0.0160 ± 0.0031, ważone +0.0176 ± 0.0031 (4 form)
+#   P9 (5) zależność od |D| przy ustalonym h — tylko opis
+#      → OPIS — tabela T2
+#   P9 (6) trwałość: κ(10³, 10⁴] ≥ κ(10², 10³] − 3σ dla −20, −24, −84
+#      → CZEKA (T = 10⁴ z certyfikatem tylko dla -20 -24; analiza pasma (10³, 10⁴]: out/z7_tabele_a1000_b10000.txt; brak −84 i form potwierdzających ⇒ BEZ ROZSTRZYGNIĘCIA) — κ(100, 1000]: -20: +0.0219 ± 0.0075, -24: +0.0162 ± 0.0072, -84: -0.0144 ± 0.0069
+#   P9 (7) mechanizm M2 (Z_sur) na zbiorze decyzyjnym −148, −228, −840 (5 losowań z certyfikatem każda)
+#      → CZEKA (kompletne z certyfikatem: -148) — -148: κ_sur = +0.0143 (k = 5, z certyfikatem 5) wobec κ = +0.0223; -20: κ_sur = +0.0008 (k = 5, z certyfikatem 5) wobec κ = +0.0219; -228: κ_sur = -0.0072 (k = 4, z certyfikatem 4) wobec κ = +0.0255; -24: κ_sur = +0.0234 (k = 5, z certyfikatem 5) wobec κ = +0.0162; -40: κ_sur = +0.0068 (k = 5, z certyfikatem 5) wobec κ = +0.0087; -52: κ_sur = +0.0010 (k = 5, z certyfikatem 5) wobec κ = +0.0048; -84: κ_sur = -0.0046 (k = 5, z certyfikatem 5) wobec κ = -0.0144
+#   P9 (7′) mechanizm M2′ (surogat zachowujący szkielet) na zbiorze decyzyjnym
+#      → DO WERDYKTU (reguła (7′)) — -148: κ_sur = +0.0329 (k = 5, z certyfikatem 5) wobec κ = +0.0223; -228: κ_sur = +0.0387 (k = 5, z certyfikatem 5) wobec κ = +0.0255; -840: κ_sur = +0.1042 (k = 5, z certyfikatem 5) wobec κ = +0.1089
+#   P9 U: r ≤ r_RM na ≥ 2 formach h = 2 nowej próbki, ALBO κ ≤ 0 na formie h ≥ 8, ALBO r(−5460) < r(−840) poza 3σ (σ² = σ₁² + σ₂²)
+#      → SPEŁNIONE (nieoczekiwane) — r ≤ r_RM: -35 -91; κ ≤ 0 (h ≥ 8): żadna; −5460: nie
+#   Z6b-1: dla każdej z 11 form P9 (bez −35) n_< = 0 i t_off,1 ∈ [t₁ − 2t₁^{1/3}, t₁ + 2t₁^{1/3}]; U(Z6b) gdy niespełnione na ≥ 2 formach
+#      → NIESPEŁNIONE na 1 formie (U od 2); ocenione 11/11 — niespełnione: -5460; ocenione: -51 -91 -115 -123 -132 -168 -195 -280 -420 -660 -5460
+#   Z6b-2: Spearman f ~ log|D| ≤ −0.7 i P(d<¼) ~ log|D| ≥ +0.7 na 21 formach (U(Z6b) gdy |ρ| < 0.5)
+#      → SPEŁNIONE — dotąd ρ_f = -0.909 (21 form), ρ_P(d<¼) = +0.950 (21 form; źródła: json, txt (2 cyfry))
+#   Z6b-3 (wartości orientacyjne f, r, P(d<¼) — nie progi)
+#      → OPIS — T2/T8
+#   Z6b-4: z_cos > 0 łącznie (Stouffer ≥ 2) na formach P9 z t₁ ≥ 30 (10 form)
+#      → SPEŁNIONE — dotąd Stouffer +5.38 z 10 form
+#   Z6b-5′: P(d<¼) w (100, 300] > w (300, 1000] dla −280, −420, −660, −5460 (U gdy niespełnione na ≥ 2 z 4)
+#      → CZEKA (wymaga `python kod/z6b_heurystyka.py szkielet D` w dwóch pasmach po odbiorze form)
+#   U(Z6b) pozostałe klauzule: −5460 z ≥ 2 parami poza prostą w (0, 220); P(d<¼) < 0.80 dla −660 lub −5460
+#      → CZEKA (nie liczone przez to narzędzie; certyfikaty −5460 i −660 istnieją, ocena ręczna w Z8_rekopis.md i artykule)
+#   P5, P6, P8 (inne T, inne pliki: T = 400 / PARI / formy abc)
+#      → POZA NARZĘDZIEM — odbiór w K5/K11 osobno; wpis B §9
+
+# czas 5.0 s

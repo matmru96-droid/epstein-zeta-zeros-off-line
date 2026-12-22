@@ -1,0 +1,6 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-84, T=10000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak)
+D=-84: w=2, mu=3, h(zalozone)=4, pary: {1,-84}(Conrey 0,83) {-3,28}(Conrey 2,27) {-7,12}(Conrey 6,11) {21,-4}(Conrey 20,3) 
+# krok 1: Z_Q(1.5) <= 2.717435 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# krok 6: scan krok 0.05: 18891 zmian znaku (zera na prostej, dolna granica), 0 prob nieokreslonych, Im Lambda poza kula z zerem: 0 razy; czas 84121s
+# krok 7b: linie pionowe sigma=0.55..1.2, krok 0.1: 812 nowych kandydatow; czas 178964s
+# krok 7: kandydaci lacznie (Re > 1/2): 4177; certyfikacja pudelek...

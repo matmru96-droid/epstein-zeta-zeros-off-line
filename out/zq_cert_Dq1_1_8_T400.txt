@@ -1,0 +1,16 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-31, T=400, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: zlacz K=4 k=0, zapis stanu co 600 s
+# forma (a,b,c): Q = 1 m^2 + 1 m n + 8 n^2, D = -31 (Z_Q wprost z sumy po siatce, bez zalozenia o grupie klas); ewaluator kod/zq_rot.h (obrocony kontur, elipsa, forma dualna (4/|D|)(c m^2 - b m n + a n^2)), delta = 0.1
+# krok 1: Z_Q(1.5) <= 3.253112 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# zlacz: wczytano 4 czesci (K=4): na prostej 495, kandydatow 63, certyfikowanych pudelek 0; stan glowny zapisany: out/zq_stan_Dq1_1_8_T400.bin
+# zq_cert.c (Arb/FLINT 3.4.0), D=-31, T=400, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: scal K=4 k=0, zapis stanu co 600 s
+# forma (a,b,c): Q = 1 m^2 + 1 m n + 8 n^2, D = -31 (Z_Q wprost z sumy po siatce, bez zalozenia o grupie klas); ewaluator kod/zq_rot.h (obrocony kontur, elipsa, forma dualna (4/|D|)(c m^2 - b m n + a n^2)), delta = 0.1
+# krok 1: Z_Q(1.5) <= 3.253112 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# scal: wczytano 8 czesci (K=4) + stan glowny: na prostej 495, kandydatow 63, certyfikowanych pudelek 126; stan glowny zapisany: out/zq_stan_Dq1_1_8_T400.bin
+# krok 7: kandydaci lacznie (Re > 1/2): 63; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 126 (z 63 par); czas 0s
+# kroki 2-5: N_tot = 621 (szerokosc przedzialu windingu 4.67e-16); czas 2066s
+# WYNIK D=-31, T=400: N_tot=621, N_on=495, N_off=126 (certyfikowane pudelka 126, pary 63), CERTYFIKAT ZAMKNIETY
+# odsetek poza prosta N_off/N_tot = 0.2029
+# pasek [-0.5,1.5] x [-0.05,0.05]: winding -1 => N_0 = 0 zer nietrywialnych (biegun s=1: +1, zera trywialne w pudelku: -0)
+# pary zer z Re s > 1 (typ Davenporta-Heilbronna, liczone w N_off): 0
+# ewaluacji Z_Q: 1391, czas 2181s

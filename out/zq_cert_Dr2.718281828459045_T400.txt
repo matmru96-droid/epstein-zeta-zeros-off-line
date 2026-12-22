@@ -1,0 +1,16 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=0, T=400, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: zlacz K=4 k=0, zapis stanu co 600 s
+# forma niewymierna: Q = m^2 + lam2 n^2, lam2 = 2.7182818284590451 (double), D = -4 lam2 = -10.87312731383618; ewaluator kod/zq_rot.h, delta = 0.1
+# krok 1: Z_Q(1.75) <= 3.597612 < 2 a_1 = 4 => brak zer dla Re s >= 1.75 i Re s <= -0.75
+# zlacz: wczytano 4 czesci (K=4): na prostej 339, kandydatow 108, certyfikowanych pudelek 0; stan glowny zapisany: out/zq_stan_Dr2.718281828459045_T400.bin
+# zq_cert.c (Arb/FLINT 3.4.0), D=0, T=400, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: scal K=4 k=0, zapis stanu co 600 s
+# forma niewymierna: Q = m^2 + lam2 n^2, lam2 = 2.7182818284590451 (double), D = -4 lam2 = -10.87312731383618; ewaluator kod/zq_rot.h, delta = 0.1
+# krok 1: Z_Q(1.75) <= 3.597612 < 2 a_1 = 4 => brak zer dla Re s >= 1.75 i Re s <= -0.75
+# scal: wczytano 8 czesci (K=4) + stan glowny: na prostej 339, kandydatow 108, certyfikowanych pudelek 216; stan glowny zapisany: out/zq_stan_Dr2.718281828459045_T400.bin
+# krok 7: kandydaci lacznie (Re > 1/2): 108; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 216 (z 108 par); czas 0s
+# kroki 2-5: N_tot = 555 (szerokosc przedzialu windingu 5.41e-16); czas 956s
+# WYNIK D=0, T=400: N_tot=555, N_on=339, N_off=216 (certyfikowane pudelka 216, pary 108), CERTYFIKAT ZAMKNIETY
+# odsetek poza prosta N_off/N_tot = 0.3892
+# pasek [-0.75,1.75] x [-0.05,0.05]: winding -1 => N_0 = 0 zer nietrywialnych (biegun s=1: +1, zera trywialne w pudelku: -0)
+# pary zer z Re s > 1 (typ Davenporta-Heilbronna, liczone w N_off): 21
+# ewaluacji Z_Q: 1482, czas 1021s

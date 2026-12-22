@@ -1,0 +1,25 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-84, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak)
+# {1,-84} {-3,28} {-7,12} {21,-4}  w=2 h=4
+# krok 1: Z_Q(1.5) <= 2.717435 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# krok 6: scan krok 0.05: 1451 zmian znaku (zera na prostej, dolna granica), 0 prob nieokreslonych, Im Lambda poza kula z zerem: 0 razy; czas 945s
+# krok 7b: linie pionowe sigma=0.55..1.2, krok 0.1: 20 nowych kandydatow; czas 2659s
+# krok 7: kandydaci lacznie (Re > 1/2): 274; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 548 (z 274 par); czas 11418s
+# kroki 2-5: N_tot = 2001 (szerokosc przedzialu windingu 1.08e-13); czas 11449s
+# krok 8: niezgodnosc N_tot=2001 vs 1451 + 548 - lokalizacja blokow
+  blok [0.0500,1000.0000]: W=2001, na prostej 1451, poza (cert.) 548 -> brak 2
+  blok [0.0500,500.0250]: W=891, na prostej 665, poza (cert.) 224 -> brak 2
+  blok [250.0375,500.0250]: W=500, na prostej 360, poza (cert.) 138 -> brak 2
+  blok [250.0375,375.0312]: W=243, na prostej 179, poza (cert.) 62 -> brak 2
+  blok [312.5344,375.0312]: W=124, na prostej 86, poza (cert.) 36 -> brak 2
+  blok [312.5344,343.7828]: W=62, na prostej 46, poza (cert.) 14 -> brak 2
+  blok [312.5344,328.1586]: W=31, na prostej 21, poza (cert.) 8 -> brak 2
+  blok [312.5344,320.3465]: W=15, na prostej 11, poza (cert.) 2 -> brak 2
+  blok [312.5344,316.4404]: W=8, na prostej 6, poza (cert.) 0 -> brak 2
+  blok [312.5344,314.4874]: W=5, na prostej 3, poza (cert.) 0 -> brak 2
+  blok [313.5109,314.4874]: W=2, na prostej 0, poza (cert.) 0 -> brak 2
+  blok [313.5109,314.4874] po Newtonie z siatki (+0) i scanie h/20: W=2, na prostej 2, poza 0 -> ZGODNE
+# WYNIK D=-84, T=1000: N_tot=2001, N_on=1453, N_off=548 (certyfikowane pudelka 548, pary 274), CERTYFIKAT ZAMKNIETY
+# odsetek poza prosta N_off/N_tot = 0.2739
+# pasek [-0.5,1.5] x [-0.05,0.05]: winding -1 => N_0 = 0 zer (biegun s=1 odjety)
+# ewaluacji Z_Q: 764850, czas 11941s

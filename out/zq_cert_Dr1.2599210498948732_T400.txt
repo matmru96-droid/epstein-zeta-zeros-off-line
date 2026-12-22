@@ -1,0 +1,24 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=0, T=400, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: zlacz K=4 k=0, zapis stanu co 600 s
+# forma niewymierna: Q = m^2 + lam2 n^2, lam2 = 1.2599210498948732 (double), D = -4 lam2 = -5.0396841995794928; ewaluator kod/zq_rot.h, delta = 0.1
+# krok 1: Z_Q(2.5) <= 3.935867 < 2 a_1 = 4 => brak zer dla Re s >= 2.5 i Re s <= -1.5
+# zlacz: wczytano 3 czesci (K=4): na prostej 238, kandydatow 56, certyfikowanych pudelek 0; stan glowny zapisany: out/zq_stan_Dr1.2599210498948732_T400.bin
+# zq_cert.c (Arb/FLINT 3.4.0), D=0, T=400, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: scal K=4 k=0, zapis stanu co 600 s
+# forma niewymierna: Q = m^2 + lam2 n^2, lam2 = 1.2599210498948732 (double), D = -4 lam2 = -5.0396841995794928; ewaluator kod/zq_rot.h, delta = 0.1
+# krok 1: Z_Q(2.5) <= 3.935867 < 2 a_1 = 4 => brak zer dla Re s >= 2.5 i Re s <= -1.5
+# scal: wczytano 7 czesci (K=4) + stan glowny: na prostej 238, kandydatow 56, certyfikowanych pudelek 112; stan glowny zapisany: out/zq_stan_Dr1.2599210498948732_T400.bin
+# krok 7: kandydaci lacznie (Re > 1/2): 56; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 112 (z 56 par); czas 0s
+# kroki 2-5: N_tot = 506 (szerokosc przedzialu windingu 5.34e-16); czas 2505s
+# krok 8: niezgodnosc N_tot=506 vs 238 + 112 - lokalizacja blokow
+  blok [0.0500,400.0000]: W=506, na prostej 238, poza (cert.) 112 -> brak 156
+  blok [0.0500,200.0250]: W=209, na prostej 149, poza (cert.) 58 -> brak 2
+  blok [100.0375,200.0250]: W=126, na prostej 92, poza (cert.) 32 -> brak 2
+  blok [100.0375,150.0312]: W=61, na prostej 47, poza (cert.) 12 -> brak 2
+  blok [125.0344,150.0312]: W=31, na prostej 21, poza (cert.) 8 -> brak 2
+  blok [137.5328,150.0312]: W=16, na prostej 10, poza (cert.) 4 -> brak 2
+  blok [143.7820,150.0312]: W=8, na prostej 6, poza (cert.) 0 -> brak 2
+  blok [146.9066,150.0312]: W=5, na prostej 3, poza (cert.) 0 -> brak 2
+  blok [148.4689,150.0312]: W=3, na prostej 1, poza (cert.) 0 -> brak 2
+  blok [149.2501,150.0312]: W=3, na prostej 1, poza (cert.) 0 -> brak 2
+  blok [149.2501,150.0312] po Newtonie z siatki (+1) i scanie h/20: W=3, na prostej 1, poza 2 -> ZGODNE
+  blok [200.0250,400.0000]: W=297, na prostej 89, poza (cert.) 54 -> brak 154

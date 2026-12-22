@@ -1,0 +1,16 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-5460, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: zlacz K=4 k=0, zapis stanu co 600 s
+# {1,-5460} {-3,1820} {5,-1092} {-15,364} {-7,780} {21,-260} {-35,156} {105,-52} {13,-420} {-39,140} {65,-84} {-195,28} {-91,60} {273,-20} {-455,12} {1365,-4}  w=2 h=16
+# krok 1: Z_Q(1.5) <= 2.408934 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# zlacz: wczytano 4 czesci (K=4): na prostej 2661, kandydatow 2, certyfikowanych pudelek 0; stan glowny zapisany: out/zq_stan_D-5460_T1000.bin
+# zq_cert.c (Arb/FLINT 3.4.0), D=-5460, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: scal K=4 k=0, zapis stanu co 600 s
+# {1,-5460} {-3,1820} {5,-1092} {-15,364} {-7,780} {21,-260} {-35,156} {105,-52} {13,-420} {-39,140} {65,-84} {-195,28} {-91,60} {273,-20} {-455,12} {1365,-4}  w=2 h=16
+# krok 1: Z_Q(1.5) <= 2.408934 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# scal: wczytano 8 czesci (K=4) + stan glowny: na prostej 2661, kandydatow 2, certyfikowanych pudelek 4; stan glowny zapisany: out/zq_stan_D-5460_T1000.bin
+# krok 7: kandydaci lacznie (Re > 1/2): 2; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 4 (z 2 par); czas 0s
+# kroki 2-5: N_tot = 2665 (szerokosc przedzialu windingu 2.62e-13); czas 7720s
+# WYNIK D=-5460, T=1000: N_tot=2665, N_on=2661, N_off=4 (certyfikowane pudelka 4, pary 2), CERTYFIKAT ZAMKNIETY
+# odsetek poza prosta N_off/N_tot = 0.0015
+# pasek [-0.5,1.5] x [-0.05,0.05]: winding 1 => N_0 = 2 zer nietrywialnych (biegun s=1: +1, zera trywialne w pudelku: -0)
+# pary zer z Re s > 1 (typ Davenporta-Heilbronna, liczone w N_off): 0
+# ewaluacji Z_Q: 29177, czas 9341s

@@ -1,0 +1,29 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-280, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: zlacz K=2 k=0, zapis stanu co 600 s
+# {1,-280} {5,-56} {-7,40} {-35,8}  w=2 h=4
+# krok 1: Z_Q(1.5) <= 2.498110 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# zlacz: wczytano 2 czesci (K=2): na prostej 1903, kandydatow 144, certyfikowanych pudelek 0; stan glowny zapisany: out/zq_stan_D-280_T1000.bin
+# zq_cert.c (Arb/FLINT 3.4.0), D=-280, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: scal K=2 k=0, zapis stanu co 600 s
+# {1,-280} {5,-56} {-7,40} {-35,8}  w=2 h=4
+# krok 1: Z_Q(1.5) <= 2.498110 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# scal: wczytano 4 czesci (K=2) + stan glowny: na prostej 1903, kandydatow 144, certyfikowanych pudelek 288; stan glowny zapisany: out/zq_stan_D-280_T1000.bin
+# krok 7: kandydaci lacznie (Re > 1/2): 144; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 288 (z 144 par); czas 0s
+# kroki 2-5: N_tot = 2193 (szerokosc przedzialu windingu 1.70e-13); czas 314s
+# krok 8: niezgodnosc N_tot=2193 vs 1903 + 288 - lokalizacja blokow
+  blok [0.0500,1000.0000]: W=2193, na prostej 1903, poza (cert.) 288 -> brak 2
+  blok [500.0250,1000.0000]: W=1207, na prostej 1019, poza (cert.) 186 -> brak 2
+  blok [500.0250,750.0125]: W=590, na prostej 500, poza (cert.) 88 -> brak 2
+  blok [500.0250,625.0187]: W=291, na prostej 251, poza (cert.) 38 -> brak 2
+  blok [500.0250,562.5219]: W=144, na prostej 122, poza (cert.) 20 -> brak 2
+  blok [531.2734,562.5219]: W=73, na prostej 59, poza (cert.) 12 -> brak 2
+  blok [531.2734,546.8977]: W=37, na prostej 27, poza (cert.) 8 -> brak 2
+  blok [531.2734,539.0855]: W=19, na prostej 11, poza (cert.) 6 -> brak 2
+  blok [531.2734,535.1795]: W=9, na prostej 7, poza (cert.) 0 -> brak 2
+  blok [531.2734,533.2265]: W=6, na prostej 4, poza (cert.) 0 -> brak 2
+  blok [531.2734,532.2500]: W=3, na prostej 1, poza (cert.) 0 -> brak 2
+  blok [531.2734,532.2500] po Newtonie z siatki (+0) i scanie h/20: W=3, na prostej 3, poza 0 -> ZGODNE
+# WYNIK D=-280, T=1000: N_tot=2193, N_on=1905, N_off=288 (certyfikowane pudelka 288, pary 144), CERTYFIKAT ZAMKNIETY
+# odsetek poza prosta N_off/N_tot = 0.1313
+# pasek [-0.5,1.5] x [-0.05,0.05]: winding 1 => N_0 = 2 zer nietrywialnych (biegun s=1: +1, zera trywialne w pudelku: -0)
+# pary zer z Re s > 1 (typ Davenporta-Heilbronna, liczone w N_off): 0
+# ewaluacji Z_Q: 98160, czas 4127s

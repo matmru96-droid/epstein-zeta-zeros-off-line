@@ -1,0 +1,6 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-660, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: skan K=2 k=0, zapis stanu co 600 s
+# {1,-660} {-3,220} {5,-132} {-15,44} {-11,60} {33,-20} {-55,12} {165,-4}  w=2 h=8
+# krok 1: Z_Q(1.5) <= 2.443991 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# krok 6 (pasmo 0/2 = [0.05,500], scan [0.05,500.05] krok 0.05): 994 zmian znaku, 0 prob nieokreslonych, Im Lambda poza kula z zerem: 0 razy; czas 5621s
+# krok 7b (pasmo 0/2): linie pionowe sigma=0.55..1.2, krok 0.1: 0 nowych kandydatow, lacznie 30; czas 12879s
+# stan czesci zapisany: out/zq_stan_D-660_T1000_skan0.bin

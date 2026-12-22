@@ -1,0 +1,4 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-56, T=400, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: skan K=4 k=2, zapis stanu co 600 s
+# forma (a,b,c): Q = 1 m^2 + 0 m n + 14 n^2, D = -56 (Z_Q wprost z sumy po siatce, bez zalozenia o grupie klas); ewaluator kod/zq_rot.h (obrocony kontur, elipsa, forma dualna (4/|D|)(c m^2 - b m n + a n^2)), delta = 0.1
+# krok 1: Z_Q(1.5) <= 2.874095 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# krok 6 (pasmo 2/4 = [200,300], scan [199.95,300.05] krok 0.05): 147 zmian znaku, 0 prob nieokreslonych, Im Lambda poza kula z zerem: 0 razy; czas 10397s

@@ -1,0 +1,12 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-120, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak)
+# {1,-120} {-3,40} {5,-24} {-15,8}  w=2 h=4
+# krok 1: Z_Q(1.5) <= 2.623438 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# krok 6: scan krok 0.05: 1621 zmian znaku (zera na prostej, dolna granica), 0 prob nieokreslonych, Im Lambda poza kula z zerem: 0 razy; czas 1844s
+# krok 7b: linie pionowe sigma=0.55..1.2, krok 0.1: 10 nowych kandydatow; czas 4989s
+# krok 7: kandydaci lacznie (Re > 1/2): 219; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 438 (z 219 par); czas 20731s
+# kroki 2-5: N_tot = 2059 (szerokosc przedzialu windingu 7.00e-14); czas 20784s
+# WYNIK D=-120, T=1000: N_tot=2059, N_on=1621, N_off=438 (certyfikowane pudelka 438, pary 219), CERTYFIKAT ZAMKNIETY
+# odsetek poza prosta N_off/N_tot = 0.2127
+# pasek [-0.5,1.5] x [-0.05,0.05]: winding -1 => N_0 = 0 zer nietrywialnych (biegun s=1: +1, zera trywialne w pudelku: -0)
+# ewaluacji Z_Q: 684087, czas 20808s

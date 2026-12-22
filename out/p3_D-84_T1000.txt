@@ -1,0 +1,16 @@
+# P3, D = -84, t ∈ (100, 1000), h = 4 składowych; siatka krok 0.01, max kontrola (|Im|, promień) = 1.1e-13
+# przecięć (zmiana największej |F_k|): 2422, tj. 1.264 na średni odstęp zer
+# odległość od najbliższego przecięcia w jednostkach π/L_t:  n, mediana, średnia, P(d>0.5), P(d>1)
+# zera poza prostą      265  0.083  0.100  0.0000  0.0000
+# zera na prostej      1343  0.043  0.061  0.0022  0.0000
+# punkty losowe        2650  0.247  0.314  0.2166  0.0140
+# histogram d (krok 0.1, do 2): poza prostą [148, 87, 26, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | losowe [609, 512, 384, 314, 257, 188, 143, 97, 59, 50, 23, 8, 2, 2, 1, 1, 0, 0, 0, 0]
+# pary dwóch największych |F_k| w węźle najbliższym Im ρ (udziały; n: poza 265, na prostej 1343, losowe 2650):
+# para                         poza   na pr.   losowe
+# F[1,-84],F[-3,28]           0.185    0.167    0.150
+# F[1,-84],F[-7,12]           0.166    0.167    0.171
+# F[1,-84],F[21,-4]           0.158    0.168    0.174
+# F[-3,28],F[-7,12]           0.181    0.195    0.178
+# F[-3,28],F[21,-4]           0.170    0.156    0.180
+# F[-7,12],F[21,-4]           0.140    0.147    0.148
+# chi² par (poza prostą vs losowe) = 2.9, df = 5, p = 7.20e-01

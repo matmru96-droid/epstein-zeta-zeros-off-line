@@ -1,0 +1,52 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-84, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: pelny K=1 k=0, zapis stanu co 600 s
+# {1,-84} {-3,28} {-7,12} {21,-4}  w=2 h=4
+# M2 tryb sur (B par.5): Z_sur(s) = (w/h) sum_k exp(pi tau_k/2) Lambda_k(s + i tau_k); ziarno 3, tau = 42.416969 21.731691 40.241243 23.584383
+# krok 1 (tryb sur): BEZ dowodu braku zer poza prostokatem; KONWENCJA: zliczane sa zera w [-2,3] x [0.05,1000]
+# krok 6: scan krok 0.05: 1324 zmian znaku (zera na prostej, dolna granica), 0 prob nieokreslonych, Im Lambda poza kula z zerem: 0 razy; czas 1228s
+# krok 7b: linie pionowe sigma=0.55..2.7, krok 0.1: 154 nowych kandydatow; czas 4363s
+# krok 7: kandydaci lacznie (Re > 1/2): 360; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 720 (z 360 par); czas 52436s
+# straznik szerokich kul aktywny (promien Re > 0.15 przy |Im| > 200 daje kule nieokreslona; FLINT 3.4 wiesza sie na takich wejsciach), kawalki poczatkowe boku pionowego 0.0625
+# kroki 2-5 (tryb sur): boki poziome (t = 0.05 i 1000) i prawy bok pionowy z enklozur; postep co 60 s
+# [sur] bok dolny poziomy t=0.05: ok, enklozur 1681, podzialow 840, najmniejszy krok 2.44e-03, czas 16s (od startu 52452s)
+# [sur postep] bok gorny poziomy t=1000: sigma = -0.872070 (stala t = 1000), enklozur 1252, podzialow 628, najmniejszy krok 2.44e-03, czas boku 60s, od startu 52512s
+# [sur] bok gorny poziomy t=1000: ok, enklozur 1553, podzialow 776, najmniejszy krok 2.44e-03, czas 73s (od startu 52525s)
+# [sur postep] prawy bok pionowy sigma=3: t = 59.003125 (stala sigma = 3), enklozur 6851, podzialow 2954, najmniejszy krok 7.81e-03, czas boku 60s, od startu 52585s
+# [sur postep] prawy bok pionowy sigma=3: t = 146.753125 (stala sigma = 3), enklozur 11237, podzialow 4445, najmniejszy krok 7.81e-03, czas boku 120s, od startu 52645s
+# [sur postep] prawy bok pionowy sigma=3: t = 213.339063 (stala sigma = 3), enklozur 14668, podzialow 5628, najmniejszy krok 7.81e-03, czas boku 180s, od startu 52705s
+# [sur postep] prawy bok pionowy sigma=3: t = 267.878125 (stala sigma = 3), enklozur 17703, podzialow 6709, najmniejszy krok 7.81e-03, czas boku 240s, od startu 52765s
+# [sur postep] prawy bok pionowy sigma=3: t = 308.639844 (stala sigma = 3), enklozur 20351, podzialow 7707, najmniejszy krok 7.81e-03, czas boku 300s, od startu 52825s
+# [sur postep] prawy bok pionowy sigma=3: t = 316.518750 (stala sigma = 3), enklozur 23134, podzialow 9035, najmniejszy krok 3.91e-03, czas boku 360s, od startu 52885s
+# [sur postep] prawy bok pionowy sigma=3: t = 335.956250 (stala sigma = 3), enklozur 25819, podzialow 10222, najmniejszy krok 3.91e-03, czas boku 420s, od startu 52945s
+# [sur postep] prawy bok pionowy sigma=3: t = 393.456250 (stala sigma = 3), enklozur 28153, podzialow 10929, najmniejszy krok 3.91e-03, czas boku 480s, od startu 53005s
+# [sur postep] prawy bok pionowy sigma=3: t = 434.557813 (stala sigma = 3), enklozur 30413, podzialow 11731, najmniejszy krok 3.91e-03, czas boku 540s, od startu 53065s
+# [sur postep] prawy bok pionowy sigma=3: t = 447.903516 (stala sigma = 3), enklozur 32760, podzialow 12798, najmniejszy krok 3.91e-03, czas boku 600s, od startu 53125s
+# [sur postep] prawy bok pionowy sigma=3: t = 458.022656 (stala sigma = 3), enklozur 35092, podzialow 13883, najmniejszy krok 3.91e-03, czas boku 660s, od startu 53185s
+# [sur postep] prawy bok pionowy sigma=3: t = 473.659375 (stala sigma = 3), enklozur 37366, podzialow 14894, najmniejszy krok 3.91e-03, czas boku 720s, od startu 53245s
+# [sur postep] prawy bok pionowy sigma=3: t = 508.628125 (stala sigma = 3), enklozur 39463, podzialow 15663, najmniejszy krok 3.91e-03, czas boku 780s, od startu 53305s
+# [sur postep] prawy bok pionowy sigma=3: t = 551.096875 (stala sigma = 3), enklozur 41435, podzialow 16309, najmniejszy krok 3.91e-03, czas boku 840s, od startu 53365s
+# [sur postep] prawy bok pionowy sigma=3: t = 591.026562 (stala sigma = 3), enklozur 43339, podzialow 16942, najmniejszy krok 3.91e-03, czas boku 900s, od startu 53425s
+# [sur postep] prawy bok pionowy sigma=3: t = 620.542187 (stala sigma = 3), enklozur 45196, podzialow 17634, najmniejszy krok 3.91e-03, czas boku 960s, od startu 53485s
+# [sur postep] prawy bok pionowy sigma=3: t = 640.284375 (stala sigma = 3), enklozur 47042, podzialow 18399, najmniejszy krok 3.91e-03, czas boku 1020s, od startu 53545s
+# [sur postep] prawy bok pionowy sigma=3: t = 658.956250 (stala sigma = 3), enklozur 48859, podzialow 19158, najmniejszy krok 3.91e-03, czas boku 1080s, od startu 53605s
+# [sur postep] prawy bok pionowy sigma=3: t = 680.940625 (stala sigma = 3), enklozur 50616, podzialow 19861, najmniejszy krok 3.91e-03, czas boku 1140s, od startu 53665s
+# [sur postep] prawy bok pionowy sigma=3: t = 708.784375 (stala sigma = 3), enklozur 52302, podzialow 20481, najmniejszy krok 3.91e-03, czas boku 1200s, od startu 53725s
+# [sur postep] prawy bok pionowy sigma=3: t = 740.378125 (stala sigma = 3), enklozur 53889, podzialow 21022, najmniejszy krok 3.91e-03, czas boku 1260s, od startu 53785s
+# [sur postep] prawy bok pionowy sigma=3: t = 771.456250 (stala sigma = 3), enklozur 55397, podzialow 21527, najmniejszy krok 3.91e-03, czas boku 1320s, od startu 53845s
+# [sur postep] prawy bok pionowy sigma=3: t = 801.643750 (stala sigma = 3), enklozur 56866, podzialow 22020, najmniejszy krok 3.91e-03, czas boku 1380s, od startu 53905s
+# [sur postep] prawy bok pionowy sigma=3: t = 829.315625 (stala sigma = 3), enklozur 58314, podzialow 22523, najmniejszy krok 3.91e-03, czas boku 1440s, od startu 53965s
+# [sur postep] prawy bok pionowy sigma=3: t = 854.659375 (stala sigma = 3), enklozur 59744, podzialow 23035, najmniejszy krok 3.91e-03, czas boku 1500s, od startu 54025s
+# [sur postep] prawy bok pionowy sigma=3: t = 877.206250 (stala sigma = 3), enklozur 61163, podzialow 23564, najmniejszy krok 3.91e-03, czas boku 1560s, od startu 54085s
+# [sur postep] prawy bok pionowy sigma=3: t = 899.682812 (stala sigma = 3), enklozur 62559, podzialow 24083, najmniejszy krok 3.91e-03, czas boku 1620s, od startu 54145s
+# [sur postep] prawy bok pionowy sigma=3: t = 920.307812 (stala sigma = 3), enklozur 63967, podzialow 24622, najmniejszy krok 3.91e-03, czas boku 1680s, od startu 54205s
+# [sur postep] prawy bok pionowy sigma=3: t = 942.503125 (stala sigma = 3), enklozur 65337, podzialow 25129, najmniejszy krok 3.91e-03, czas boku 1740s, od startu 54265s
+# [sur postep] prawy bok pionowy sigma=3: t = 965.026562 (stala sigma = 3), enklozur 66679, podzialow 25620, najmniejszy krok 3.91e-03, czas boku 1800s, od startu 54325s
+# [sur postep] prawy bok pionowy sigma=3: t = 986.471875 (stala sigma = 3), enklozur 68005, podzialow 26111, najmniejszy krok 3.91e-03, czas boku 1860s, od startu 54385s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 68792, podzialow 26396, najmniejszy krok 3.91e-03, czas 1896s (od startu 54421s)
+# kroki 2-5: N_tot = 2044 (szerokosc przedzialu windingu 7.00e-11); czas 54421s
+# WYNIK D=-84, T=1000: N_tot=2044, N_on=1324, N_off=720 (certyfikowane pudelka 720, pary 360), CERTYFIKAT ZAMKNIETY
+# odsetek poza prosta N_off/N_tot = 0.3523
+# pasek [-2.1,3] x [-0.05,0.05]: winding 0 => N_0 = 0 zer nietrywialnych (biegun s=1: +0, zera trywialne w pudelku: -0)
+# pary zer z Re s > 1 (typ Davenporta-Heilbronna, liczone w N_off): 76
+# ewaluacji Z_Q: 2407948, czas 54455s
+# straznik szerokich kul: 31 trafien

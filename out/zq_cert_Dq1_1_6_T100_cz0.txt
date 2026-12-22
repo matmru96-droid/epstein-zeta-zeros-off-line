@@ -1,0 +1,6 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-23, T=100, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: cert K=2 k=0, zapis stanu co 600 s
+# forma (a,b,c): Q = 1 m^2 + 1 m n + 6 n^2, D = -23 (Z_Q wprost z sumy po siatce, bez zalozenia o grupie klas); ewaluator kod/zq_rot.h (obrocony kontur, elipsa, forma dualna (4/|D|)(c m^2 - b m n + a n^2)), delta = 0.1
+# krok 1: Z_Q(1.5) <= 3.548414 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# cert: wczytano out/zq_stan_Dq1_1_6_T100.bin (etap 2): na prostej 83, kandydatow 12, certyfikowanych pudelek 0
+# krok 7: kandydaci lacznie (Re > 1/2): 12; certyfikacja pudelek (czesc)...
+# cert (czesc 0/2): certyfikowane pudelka 12 z 12; stan czesci zapisany: out/zq_stan_Dq1_1_6_T100_cz0.bin; czas 182s

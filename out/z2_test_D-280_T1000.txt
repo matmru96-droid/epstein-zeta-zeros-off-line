@@ -1,0 +1,6 @@
+# Testy U (B §3, Z2) — D = -280, T = 1000, pasmo (100, 1000], bloki 100; dane out/zq_cert_D-280_T1000_zeros.csv (konwencja ULTRAPLAN §9.2); M1-RM: out/m1_rm_P9.json
+P1a (M1-BJ): brak modelu M1-BJ dla tej formy (probka P9, 20.10 V) — pominiete; zera z Re>0.6..1.0: {0.6: 51, 0.7: 0, 0.8: 0, 0.9: 0, 1.0: 0}
+P1b: n_tot = 2047, n_off = 280, f = 0.1368 ± 0.0116, f_RM = 0.2730, Δ = -0.1362 (z = -11.78) POZA 3σ
+P1b trend: Δ po 9 blokach: nachylenie 4.50e-05 ± 4.17e-05 na jednostkę t (z = +1.08); Δ w blokach: -0.180 -0.144 -0.132 -0.160 -0.136 -0.123 -0.087 -0.183 -0.092
+P2: n = 140, mediana y dane 0.601 vs model 0.959 (w lewo), KS D = 0.421, p = 5.25e-23 ISTOTNE (p < 1e-3)
+P4: r = 0.5645 ± 0.0059 vs r_RM = 0.5158 (z = +8.32) POZA 3σ; P(s<½) = 0.0940 vs 0.1086; E s = 1.158 (1/(1−f) = 1.158)

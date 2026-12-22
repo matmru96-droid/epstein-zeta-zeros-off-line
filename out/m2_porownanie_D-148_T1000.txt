@@ -1,0 +1,16 @@
+# M2: Z_Q vs Z_sur, D = -148, T = 1000, pasmo (100, 1000], bloki 100; dane out/zq_cert_D-148_T1000[_sur<s>]_zeros.csv
+# konwencja: para = dwa zera; Z_sur w prostokącie z dziennika; L dla Z_sur w t + τ̄; błędy: bootstrap blokowy (Z_Q), rozrzut losowań/√S i bootstrap (Z_sur)
+# Z_Q : N_tot  1955, N_off  278, f = 0.1422 ± 0.0112, f_pas = 0.1422, y q25/q50/q75 = 0.43/0.69/0.91 (±0.05), r = 0.5340 ± 0.0069, P(Re>1) = 0.000, cert min 1
+# Z_sur s=1 (τ̄ = 37.98, [-2,3] x [0.05,1000]): N_tot  1988, N_off  588, f = 0.2958 ± 0.0310, f_pas = 0.2577, y q50 = 1.21 ± 0.13, r = 0.5246 ± 0.0061, P(Re>1) = 0.173, cert min 1; CERTYFIKAT ZAMKNIETY
+# Z_sur s=2 (τ̄ = 34.68, [-2,3] x [0.05,1000]): N_tot  1971, N_off  552, f = 0.2801 ± 0.0300, f_pas = 0.2536, y q50 = 1.14 ± 0.08, r = 0.5265 ± 0.0094, P(Re>1) = 0.127, cert min 1; CERTYFIKAT ZAMKNIETY
+# Z_sur s=3 (τ̄ = 32.07, [-2,3] x [0.05,1000]): N_tot  1976, N_off  504, f = 0.2551 ± 0.0250, f_pas = 0.2301, y q50 = 1.07 ± 0.08, r = 0.5262 ± 0.0088, P(Re>1) = 0.127, cert min 1; CERTYFIKAT ZAMKNIETY
+# Z_sur s=4 (τ̄ = 30.99, [-2,3] x [0.05,1000]): N_tot  1968, N_off  562, f = 0.2856 ± 0.0160, f_pas = 0.2592, y q50 = 0.95 ± 0.06, r = 0.5161 ± 0.0083, P(Re>1) = 0.125, cert min 0; BEZ CERTYFIKATU — ODRZUCONY Z AGREGATU (B §8 (a): bez certyfikatu nie wchodzi do porownania)
+# Z_sur s=5 (τ̄ = 31.91, [-2,3] x [0.05,1000]): N_tot  1966, N_off  550, f = 0.2798 ± 0.0242, f_pas = 0.2586, y q50 = 1.00 ± 0.10, r = 0.5358 ± 0.0053, P(Re>1) = 0.102, cert min 1; CERTYFIKAT ZAMKNIETY
+# Z_sur s=6 (τ̄ = 25.05, [-2,3] x [0.05,1000]): N_tot  1954, N_off  598, f = 0.3060 ± 0.0567, f_pas = 0.2795, y q50 = 1.22 ± 0.15, r = 0.5198 ± 0.0117, P(Re>1) = 0.120, cert min 1; CERTYFIKAT ZAMKNIETY
+# Z_sur razem (5 losowań): N_tot 9855, N_off 2792, f = 0.2833, y q25/q50/q75 = 0.66/1.13/1.78, r = 0.5266, P(Re>1) = 0.130
+# różnice Z_Q − Z_sur (σ² = σ_Q² + σ_sur²; σ_sur = max(rozrzut losowań/√S, bootstrap listy połączonej)):
+#   f          Z_Q 0.1422, Z_sur 0.2833 (losowania: 0.2958 0.2801 0.2551 0.2798 0.3060), różnica -0.1411, σ 0.0192, z = -7.37 POZA 3σ
+#   f_pas      Z_Q 0.1422, Z_sur 0.2558 (losowania: 0.2577 0.2536 0.2301 0.2586 0.2795), różnica -0.1136, σ 0.0174, z = -6.55 POZA 3σ
+#   mediana y  Z_Q 0.6940, Z_sur 1.1333 (losowania: 1.2081 1.1449 1.0705 1.0044 1.2219), różnica -0.4392, σ 0.0700, z = -6.27 POZA 3σ
+#   r          Z_Q 0.5340, Z_sur 0.5266 (losowania: 0.5246 0.5265 0.5262 0.5358 0.5198), różnica +0.0074, σ 0.0079, z = +0.93 w 3σ
+#   P(Re>1)    Z_Q 0.0000, Z_sur 0.1304 (losowania: 0.1735 0.1268 0.1270 0.1018 0.1204), różnica -0.1304, σ 0.0118, z = -11.03 POZA 3σ

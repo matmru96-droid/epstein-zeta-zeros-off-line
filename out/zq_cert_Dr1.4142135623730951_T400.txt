@@ -1,0 +1,45 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=0, T=400, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: zlacz K=4 k=0, zapis stanu co 600 s
+# forma niewymierna: Q = m^2 + lam2 n^2, lam2 = 1.4142135623730951 (double), D = -4 lam2 = -5.6568542494923806; ewaluator kod/zq_rot.h, delta = 0.1
+# krok 1: Z_Q(2.5) <= 3.541548 < 2 a_1 = 4 => brak zer dla Re s >= 2.5 i Re s <= -1.5
+# zlacz: wczytano 4 czesci (K=4): na prostej 347, kandydatow 82, certyfikowanych pudelek 0; stan glowny zapisany: out/zq_stan_Dr1.4142135623730951_T400.bin
+# zq_cert.c (Arb/FLINT 3.4.0), D=0, T=400, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: scal K=4 k=0, zapis stanu co 600 s
+# forma niewymierna: Q = m^2 + lam2 n^2, lam2 = 1.4142135623730951 (double), D = -4 lam2 = -5.6568542494923806; ewaluator kod/zq_rot.h, delta = 0.1
+# krok 1: Z_Q(2.5) <= 3.541548 < 2 a_1 = 4 => brak zer dla Re s >= 2.5 i Re s <= -1.5
+# scal: wczytano 8 czesci (K=4) + stan glowny: na prostej 347, kandydatow 82, certyfikowanych pudelek 164; stan glowny zapisany: out/zq_stan_Dr1.4142135623730951_T400.bin
+# krok 7: kandydaci lacznie (Re > 1/2): 82; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 164 (z 82 par); czas 0s
+# kroki 2-5: N_tot = 513 (szerokosc przedzialu windingu 5.00e-16); czas 761s
+# krok 8: niezgodnosc N_tot=513 vs 347 + 164 - lokalizacja blokow
+  blok [0.0500,400.0000]: W=513, na prostej 347, poza (cert.) 164 -> brak 2
+  blok [200.0250,400.0000]: W=300, na prostej 196, poza (cert.) 102 -> brak 2
+  blok [300.0125,400.0000]: W=156, na prostej 106, poza (cert.) 48 -> brak 2
+  blok [300.0125,350.0063]: W=76, na prostej 50, poza (cert.) 24 -> brak 2
+  blok [300.0125,325.0094]: W=39, na prostej 25, poza (cert.) 12 -> brak 2
+  blok [312.5109,325.0094]: W=20, na prostej 12, poza (cert.) 6 -> brak 2
+  blok [312.5109,318.7602]: W=10, na prostej 6, poza (cert.) 2 -> brak 2
+  blok [315.6355,318.7602]: W=6, na prostej 2, poza (cert.) 2 -> brak 2
+  blok [317.1979,318.7602]: W=3, na prostej 1, poza (cert.) 0 -> brak 2
+# zq_cert.c (Arb/FLINT 3.4.0), D=0, T=400, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: scal K=4 k=0, zapis stanu co 600 s
+# forma niewymierna: Q = m^2 + lam2 n^2, lam2 = 1.4142135623730951 (double), D = -4 lam2 = -5.6568542494923806; ewaluator kod/zq_rot.h, delta = 0.1
+# krok 1: Z_Q(2.5) <= 3.541548 < 2 a_1 = 4 => brak zer dla Re s >= 2.5 i Re s <= -1.5
+# scal: wczytano 8 czesci (K=4) + stan glowny: na prostej 347, kandydatow 82, certyfikowanych pudelek 164; stan glowny zapisany: out/zq_stan_Dr1.4142135623730951_T400.bin
+# krok 7: kandydaci lacznie (Re > 1/2): 82; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 164 (z 82 par); czas 1s
+# kroki 2-5: N_tot = 513 (szerokosc przedzialu windingu 5.00e-16); czas 1695s
+# krok 8: niezgodnosc N_tot=513 vs 347 + 164 - lokalizacja blokow
+  blok [0.0500,400.0000]: W=513, na prostej 347, poza (cert.) 164 -> brak 2
+  blok [200.0250,400.0000]: W=300, na prostej 196, poza (cert.) 102 -> brak 2
+  blok [300.0125,400.0000]: W=156, na prostej 106, poza (cert.) 48 -> brak 2
+  blok [300.0125,350.0063]: W=76, na prostej 50, poza (cert.) 24 -> brak 2
+  blok [300.0125,325.0094]: W=39, na prostej 25, poza (cert.) 12 -> brak 2
+  blok [312.5109,325.0094]: W=20, na prostej 12, poza (cert.) 6 -> brak 2
+  blok [312.5109,318.7602]: W=10, na prostej 6, poza (cert.) 2 -> brak 2
+  blok [315.6355,318.7602]: W=6, na prostej 2, poza (cert.) 2 -> brak 2
+  blok [317.1979,318.7602]: W=3, na prostej 1, poza (cert.) 0 -> brak 2
+  blok [317.1979,317.9790]: W=2, na prostej 0, poza (cert.) 0 -> brak 2
+  blok [317.1979,317.9790] po Newtonie z siatki (+1) i scanie h/20: W=2, na prostej 0, poza 2 -> ZGODNE
+# WYNIK D=0, T=400: N_tot=513, N_on=347, N_off=166 (certyfikowane pudelka 166, pary 83), CERTYFIKAT ZAMKNIETY
+# odsetek poza prosta N_off/N_tot = 0.3236
+# pasek [-1.5,2.5] x [-0.05,0.05]: winding 0 => N_0 = 0 zer nietrywialnych (biegun s=1: +1, zera trywialne w pudelku: -1)
+# pary zer z Re s > 1 (typ Davenporta-Heilbronna, liczone w N_off): 39
+# ewaluacji Z_Q: 31183, czas 41972s

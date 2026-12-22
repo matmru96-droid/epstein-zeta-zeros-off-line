@@ -1,0 +1,7 @@
+# P3, D = -24, t ∈ (100, 1000), h = 2 składowych; siatka krok 0.01, max kontrola (|Im|, promień) = 6.3e-14
+# przecięć (zmiana największej |F_k|): 2149, tj. 1.238 na średni odstęp zer
+# odległość od najbliższego przecięcia w jednostkach π/L_t:  n, mediana, średnia, P(d>0.5), P(d>1)
+# zera poza prostą      222  0.084  0.096  0.0000  0.0000
+# zera na prostej      1251  0.000  0.059  0.0536  0.0240
+# punkty losowe        2220  0.269  0.346  0.2455  0.0414
+# histogram d (krok 0.1, do 2): poza prostą [135, 63, 20, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | losowe [483, 394, 339, 252, 207, 150, 117, 89, 61, 36, 40, 20, 8, 9, 5, 7, 2, 1, 0, 0]

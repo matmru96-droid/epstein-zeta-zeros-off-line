@@ -1,0 +1,121 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-35, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: zlacz K=2 k=0, zapis stanu co 600 s
+# {1,-35} {-7,5}  w=2 h=2
+# krok 1: Z_Q(1.5) <= 3.156084 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# zlacz: wczytano 2 czesci (K=2): na prostej 1327, kandydatow 265, certyfikowanych pudelek 0; stan glowny zapisany: out/zq_stan_D-35_T1000.bin
+# zq_cert.c (Arb/FLINT 3.4.0), D=-35, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: scal K=2 k=0, zapis stanu co 600 s
+# {1,-35} {-7,5}  w=2 h=2
+# krok 1: Z_Q(1.5) <= 3.156084 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# scal: wczytano 4 czesci (K=2) + stan glowny: na prostej 1327, kandydatow 265, certyfikowanych pudelek 530; stan glowny zapisany: out/zq_stan_D-35_T1000.bin
+# krok 7: kandydaci lacznie (Re > 1/2): 265; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 530 (z 265 par); czas 0s
+# kroki 2-5: N_tot = 1863 (szerokosc przedzialu windingu 3.40e-14); czas 48s
+# krok 8: niezgodnosc N_tot=1863 vs 1327 + 530 - lokalizacja blokow
+  blok [0.0500,1000.0000]: W=1863, na prostej 1327, poza (cert.) 530 -> brak 6
+  blok [0.0500,500.0250]: W=822, na prostej 578, poza (cert.) 242 -> brak 2
+  blok [250.0375,500.0250]: W=466, na prostej 324, poza (cert.) 140 -> brak 2
+  blok [250.0375,375.0312]: W=226, na prostej 156, poza (cert.) 68 -> brak 2
+  blok [250.0375,312.5344]: W=110, na prostej 80, poza (cert.) 28 -> brak 2
+  blok [250.0375,281.2859]: W=55, na prostej 43, poza (cert.) 10 -> brak 2
+  blok [250.0375,265.6617]: W=27, na prostej 19, poza (cert.) 6 -> brak 2
+  blok [250.0375,257.8496]: W=13, na prostej 9, poza (cert.) 2 -> brak 2
+  blok [250.0375,253.9436]: W=7, na prostej 5, poza (cert.) 0 -> brak 2
+  blok [250.0375,251.9905]: W=3, na prostej 1, poza (cert.) 0 -> brak 2
+  blok [250.0375,251.0140]: W=2, na prostej 1, poza (cert.) 0 -> brak 1
+  blok [250.0375,251.0140] po Newtonie z siatki (+0) i scanie h/20: W=2, na prostej 2, poza 0 -> ZGODNE
+  blok [251.0140,251.9905]: W=1, na prostej 0, poza (cert.) 0 -> brak 1
+  blok [251.0140,251.9905] po Newtonie z siatki (+0) i scanie h/20: W=1, na prostej 1, poza 0 -> ZGODNE
+  blok [500.0250,1000.0000]: W=1041, na prostej 749, poza (cert.) 288 -> brak 4
+  blok [500.0250,750.0125]: W=505, na prostej 371, poza (cert.) 132 -> brak 2
+  blok [625.0187,750.0125]: W=256, na prostej 186, poza (cert.) 68 -> brak 2
+  blok [687.5156,750.0125]: W=128, na prostej 90, poza (cert.) 36 -> brak 2
+# zq_cert.c (Arb/FLINT 3.4.0), D=-35, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: scal K=2 k=0, zapis stanu co 600 s
+# {1,-35} {-7,5}  w=2 h=2
+# krok 1: Z_Q(1.5) <= 3.156084 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# scal: wczytano 4 czesci (K=2) + stan glowny: na prostej 1327, kandydatow 265, certyfikowanych pudelek 530; stan glowny zapisany: out/zq_stan_D-35_T1000.bin
+# krok 7: kandydaci lacznie (Re > 1/2): 265; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 530 (z 265 par); czas 0s
+# kroki 2-5: N_tot = 1863 (szerokosc przedzialu windingu 3.40e-14); czas 8630s
+# krok 8: niezgodnosc N_tot=1863 vs 1327 + 530 - lokalizacja blokow
+  blok [0.0500,1000.0000]: W=1863, na prostej 1327, poza (cert.) 530 -> brak 6
+  blok [0.0500,500.0250]: W=822, na prostej 578, poza (cert.) 242 -> brak 2
+  blok [250.0375,500.0250]: W=466, na prostej 324, poza (cert.) 140 -> brak 2
+  blok [250.0375,375.0312]: W=226, na prostej 156, poza (cert.) 68 -> brak 2
+  blok [250.0375,312.5344]: W=110, na prostej 80, poza (cert.) 28 -> brak 2
+  blok [250.0375,281.2859]: W=55, na prostej 43, poza (cert.) 10 -> brak 2
+  blok [250.0375,265.6617]: W=27, na prostej 19, poza (cert.) 6 -> brak 2
+  blok [250.0375,257.8496]: W=13, na prostej 9, poza (cert.) 2 -> brak 2
+  blok [250.0375,253.9436]: W=7, na prostej 5, poza (cert.) 0 -> brak 2
+  blok [250.0375,251.9905]: W=3, na prostej 1, poza (cert.) 0 -> brak 2
+  blok [250.0375,251.0140]: W=2, na prostej 1, poza (cert.) 0 -> brak 1
+  blok [250.0375,251.0140] po Newtonie z siatki (+0) i scanie h/20: W=2, na prostej 2, poza 0 -> ZGODNE
+  blok [251.0140,251.9905]: W=1, na prostej 0, poza (cert.) 0 -> brak 1
+  blok [251.0140,251.9905] po Newtonie z siatki (+0) i scanie h/20: W=1, na prostej 1, poza 0 -> ZGODNE
+  blok [500.0250,1000.0000]: W=1041, na prostej 749, poza (cert.) 288 -> brak 4
+  blok [500.0250,750.0125]: W=505, na prostej 371, poza (cert.) 132 -> brak 2
+  blok [625.0187,750.0125]: W=256, na prostej 186, poza (cert.) 68 -> brak 2
+  blok [687.5156,750.0125]: W=128, na prostej 90, poza (cert.) 36 -> brak 2
+  blok [718.7641,750.0125]: W=64, na prostej 44, poza (cert.) 18 -> brak 2
+  blok [718.7641,734.3883]: W=33, na prostej 21, poza (cert.) 10 -> brak 2
+  blok [726.5762,734.3883]: W=17, na prostej 9, poza (cert.) 6 -> brak 2
+  blok [726.5762,730.4822]: W=9, na prostej 3, poza (cert.) 4 -> brak 2
+  blok [726.5762,728.5292]: W=5, na prostej 1, poza (cert.) 2 -> brak 2
+  blok [726.5762,727.5527]: W=3, na prostej 1, poza (cert.) 0 -> brak 2
+  blok [726.5762,727.5527] po Newtonie z siatki (+0) i scanie h/20: W=3, na prostej 3, poza 0 -> ZGODNE
+  blok [750.0125,1000.0000]: W=536, na prostej 378, poza (cert.) 156 -> brak 2
+  blok [875.0063,1000.0000]: W=271, na prostej 195, poza (cert.) 74 -> brak 2
+  blok [937.5031,1000.0000]: W=136, na prostej 96, poza (cert.) 38 -> brak 2
+  blok [937.5031,968.7516]: W=68, na prostej 48, poza (cert.) 18 -> brak 2
+  blok [953.1273,968.7516]: W=34, na prostej 20, poza (cert.) 12 -> brak 2
+  blok [953.1273,960.9395]: W=16, na prostej 8, poza (cert.) 6 -> brak 2
+  blok [957.0334,960.9395]: W=8, na prostej 4, poza (cert.) 2 -> brak 2
+  blok [957.0334,958.9864]: W=4, na prostej 2, poza (cert.) 0 -> brak 2
+  blok [957.0334,958.0099]: W=2, na prostej 0, poza (cert.) 0 -> brak 2
+  blok [957.0334,958.0099] po Newtonie z siatki (+0) i scanie h/20: W=2, na prostej 2, poza 0 -> ZGODNE
+# zq_cert.c (Arb/FLINT 3.4.0), D=-35, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: scal K=2 k=0, zapis stanu co 600 s
+# {1,-35} {-7,5}  w=2 h=2
+# krok 1: Z_Q(1.5) <= 3.156084 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# scal: wczytano 4 czesci (K=2) + stan glowny: na prostej 1327, kandydatow 265, certyfikowanych pudelek 530; stan glowny zapisany: out/zq_stan_D-35_T1000.bin
+# krok 7: kandydaci lacznie (Re > 1/2): 265; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 530 (z 265 par); czas 0s
+# kroki 2-5: N_tot = 1863 (szerokosc przedzialu windingu 3.40e-14); czas 47s
+# krok 8: niezgodnosc N_tot=1863 vs 1327 + 530 - lokalizacja blokow
+  blok [0.0500,1000.0000]: W=1863, na prostej 1327, poza (cert.) 530 -> brak 6
+  blok [0.0500,500.0250]: W=822, na prostej 578, poza (cert.) 242 -> brak 2
+  blok [250.0375,500.0250]: W=466, na prostej 324, poza (cert.) 140 -> brak 2
+  blok [250.0375,375.0312]: W=226, na prostej 156, poza (cert.) 68 -> brak 2
+  blok [250.0375,312.5344]: W=110, na prostej 80, poza (cert.) 28 -> brak 2
+  blok [250.0375,281.2859]: W=55, na prostej 43, poza (cert.) 10 -> brak 2
+  blok [250.0375,265.6617]: W=27, na prostej 19, poza (cert.) 6 -> brak 2
+  blok [250.0375,257.8496]: W=13, na prostej 9, poza (cert.) 2 -> brak 2
+  blok [250.0375,253.9436]: W=7, na prostej 5, poza (cert.) 0 -> brak 2
+  blok [250.0375,251.9905]: W=3, na prostej 1, poza (cert.) 0 -> brak 2
+  blok [250.0375,251.0140]: W=2, na prostej 1, poza (cert.) 0 -> brak 1
+  blok [250.0375,251.0140] po Newtonie z siatki (+0) i scanie h/20: W=2, na prostej 2, poza 0 -> ZGODNE
+  blok [251.0140,251.9905]: W=1, na prostej 0, poza (cert.) 0 -> brak 1
+  blok [251.0140,251.9905] po Newtonie z siatki (+0) i scanie h/20: W=1, na prostej 1, poza 0 -> ZGODNE
+  blok [500.0250,1000.0000]: W=1041, na prostej 749, poza (cert.) 288 -> brak 4
+  blok [500.0250,750.0125]: W=505, na prostej 371, poza (cert.) 132 -> brak 2
+  blok [625.0187,750.0125]: W=256, na prostej 186, poza (cert.) 68 -> brak 2
+  blok [687.5156,750.0125]: W=128, na prostej 90, poza (cert.) 36 -> brak 2
+  blok [718.7641,750.0125]: W=64, na prostej 44, poza (cert.) 18 -> brak 2
+  blok [718.7641,734.3883]: W=33, na prostej 21, poza (cert.) 10 -> brak 2
+  blok [726.5762,734.3883]: W=17, na prostej 9, poza (cert.) 6 -> brak 2
+  blok [726.5762,730.4822]: W=9, na prostej 3, poza (cert.) 4 -> brak 2
+  blok [726.5762,728.5292]: W=5, na prostej 1, poza (cert.) 2 -> brak 2
+  blok [726.5762,727.5527]: W=3, na prostej 1, poza (cert.) 0 -> brak 2
+  blok [726.5762,727.5527] po Newtonie z siatki (+0) i scanie h/20: W=3, na prostej 3, poza 0 -> ZGODNE
+  blok [750.0125,1000.0000]: W=536, na prostej 378, poza (cert.) 156 -> brak 2
+  blok [875.0063,1000.0000]: W=271, na prostej 195, poza (cert.) 74 -> brak 2
+  blok [937.5031,1000.0000]: W=136, na prostej 96, poza (cert.) 38 -> brak 2
+  blok [937.5031,968.7516]: W=68, na prostej 48, poza (cert.) 18 -> brak 2
+  blok [953.1273,968.7516]: W=34, na prostej 20, poza (cert.) 12 -> brak 2
+  blok [953.1273,960.9395]: W=16, na prostej 8, poza (cert.) 6 -> brak 2
+  blok [957.0334,960.9395]: W=8, na prostej 4, poza (cert.) 2 -> brak 2
+  blok [957.0334,958.9864]: W=4, na prostej 2, poza (cert.) 0 -> brak 2
+  blok [957.0334,958.0099]: W=2, na prostej 0, poza (cert.) 0 -> brak 2
+  blok [957.0334,958.0099] po Newtonie z siatki (+0) i scanie h/20: W=2, na prostej 2, poza 0 -> ZGODNE
+# WYNIK D=-35, T=1000: N_tot=1863, N_on=1333, N_off=530 (certyfikowane pudelka 530, pary 265), CERTYFIKAT ZAMKNIETY
+# odsetek poza prosta N_off/N_tot = 0.2845
+# pasek [-0.5,1.5] x [-0.05,0.05]: winding -1 => N_0 = 0 zer nietrywialnych (biegun s=1: +1, zera trywialne w pudelku: -0)
+# pary zer z Re s > 1 (typ Davenporta-Heilbronna, liczone w N_off): 0
+# ewaluacji Z_Q: 160815, czas 1763s

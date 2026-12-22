@@ -1,0 +1,63 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-56, T=400, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: zlacz K=4 k=0, zapis stanu co 600 s
+# forma (a,b,c): Q = 1 m^2 + 0 m n + 14 n^2, D = -56 (Z_Q wprost z sumy po siatce, bez zalozenia o grupie klas); ewaluator kod/zq_rot.h (obrocony kontur, elipsa, forma dualna (4/|D|)(c m^2 - b m n + a n^2)), delta = 0.1
+# krok 1: Z_Q(1.5) <= 2.874095 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# zlacz: wczytano 3 czesci (K=4): na prostej 392, kandydatow 43, certyfikowanych pudelek 0; stan glowny zapisany: out/zq_stan_Dq1_0_14_T400.bin
+# zq_cert.c (Arb/FLINT 3.4.0), D=-56, T=400, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: scal K=4 k=0, zapis stanu co 600 s
+# forma (a,b,c): Q = 1 m^2 + 0 m n + 14 n^2, D = -56 (Z_Q wprost z sumy po siatce, bez zalozenia o grupie klas); ewaluator kod/zq_rot.h (obrocony kontur, elipsa, forma dualna (4/|D|)(c m^2 - b m n + a n^2)), delta = 0.1
+# krok 1: Z_Q(1.5) <= 2.874095 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# scal: wczytano 7 czesci (K=4) + stan glowny: na prostej 392, kandydatow 43, certyfikowanych pudelek 86; stan glowny zapisany: out/zq_stan_Dq1_0_14_T400.bin
+# krok 7: kandydaci lacznie (Re > 1/2): 43; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 86 (z 43 par); czas 0s
+# kroki 2-5: N_tot = 659 (szerokosc przedzialu windingu 6.54e-16); czas 2948s
+# krok 8: niezgodnosc N_tot=659 vs 392 + 86 - lokalizacja blokow
+  blok [0.0500,400.0000]: W=659, na prostej 392, poza (cert.) 86 -> brak 181
+  blok [200.0250,400.0000]: W=373, na prostej 150, poza (cert.) 42 -> brak 181
+  blok [200.0250,300.0125]: W=181, na prostej 0, poza (cert.) 0 -> brak 181
+  blok [200.0250,250.0188]: W=89, na prostej 0, poza (cert.) 0 -> brak 89
+  blok [200.0250,225.0219]: W=44, na prostej 0, poza (cert.) 0 -> brak 44
+  blok [200.0250,212.5234]: W=22, na prostej 0, poza (cert.) 0 -> brak 22
+  blok [200.0250,206.2742]: W=11, na prostej 0, poza (cert.) 0 -> brak 11
+  blok [200.0250,203.1496]: W=5, na prostej 0, poza (cert.) 0 -> brak 5
+  blok [200.0250,201.5873]: W=3, na prostej 0, poza (cert.) 0 -> brak 3
+  blok [200.8062,201.5873]: W=3, na prostej 0, poza (cert.) 0 -> brak 3
+  blok [200.8062,201.5873] po Newtonie z siatki (+1) i scanie h/20: W=3, na prostej 1, poza 2 -> ZGODNE
+  blok [201.5873,203.1496]: W=2, na prostej 0, poza (cert.) 0 -> brak 2
+  blok [201.5873,202.3685]: W=1, na prostej 0, poza (cert.) 0 -> brak 1
+  blok [201.5873,202.3685] po Newtonie z siatki (+0) i scanie h/20: W=1, na prostej 1, poza 0 -> ZGODNE
+  blok [202.3685,203.1496]: W=1, na prostej 0, poza (cert.) 0 -> brak 1
+  blok [202.3685,203.1496] po Newtonie z siatki (+0) i scanie h/20: W=1, na prostej 1, poza 0 -> ZGODNE
+  blok [203.1496,206.2742]: W=6, na prostej 0, poza (cert.) 0 -> brak 6
+  blok [203.1496,204.7119]: W=3, na prostej 0, poza (cert.) 0 -> brak 3
+  blok [203.1496,203.9308]: W=2, na prostej 0, poza (cert.) 0 -> brak 2
+  blok [203.1496,203.9308] po Newtonie z siatki (+1) i scanie h/20: W=2, na prostej 2, poza 0 -> ZGODNE
+  blok [203.9308,204.7119]: W=1, na prostej 0, poza (cert.) 0 -> brak 1
+  blok [203.9308,204.7119] po Newtonie z siatki (+0) i scanie h/20: W=1, na prostej 1, poza 0 -> ZGODNE
+  blok [204.7119,206.2742]: W=3, na prostej 0, poza (cert.) 2 -> brak 1
+  blok [204.7119,205.4931]: W=1, na prostej 0, poza (cert.) 0 -> brak 1
+  blok [204.7119,205.4931] po Newtonie z siatki (+0) i scanie h/20: W=1, na prostej 1, poza 0 -> ZGODNE
+  blok [206.2742,212.5234]: W=11, na prostej 0, poza (cert.) 0 -> brak 11
+  blok [206.2742,209.3988]: W=5, na prostej 0, poza (cert.) 0 -> brak 5
+  blok [206.2742,207.8365]: W=2, na prostej 0, poza (cert.) 0 -> brak 2
+  blok [206.2742,207.0554]: W=1, na prostej 0, poza (cert.) 0 -> brak 1
+  blok [206.2742,207.0554] po Newtonie z siatki (+1) i scanie h/20: W=1, na prostej 1, poza 0 -> ZGODNE
+  blok [207.0554,207.8365]: W=1, na prostej 0, poza (cert.) 0 -> brak 1
+  blok [207.0554,207.8365] po Newtonie z siatki (+1) i scanie h/20: W=1, na prostej 1, poza 0 -> ZGODNE
+  blok [207.8365,209.3988]: W=3, na prostej 0, poza (cert.) 0 -> brak 3
+  blok [207.8365,208.6177]: W=2, na prostej 0, poza (cert.) 0 -> brak 2
+  blok [207.8365,208.6177] po Newtonie z siatki (+0) i scanie h/20: W=2, na prostej 2, poza 0 -> ZGODNE
+  blok [208.6177,209.3988]: W=1, na prostej 0, poza (cert.) 0 -> brak 1
+  blok [208.6177,209.3988] po Newtonie z siatki (+0) i scanie h/20: W=1, na prostej 1, poza 0 -> ZGODNE
+  blok [209.3988,212.5234]: W=6, na prostej 0, poza (cert.) 4 -> brak 2
+  blok [209.3988,210.9611]: W=3, na prostej 0, poza (cert.) 2 -> brak 1
+  blok [210.1800,210.9611]: W=1, na prostej 0, poza (cert.) 0 -> brak 1
+  blok [210.1800,210.9611] po Newtonie z siatki (+0) i scanie h/20: W=1, na prostej 1, poza 0 -> ZGODNE
+  blok [210.9611,212.5234]: W=3, na prostej 0, poza (cert.) 2 -> brak 1
+  blok [211.7423,212.5234]: W=1, na prostej 0, poza (cert.) 0 -> brak 1
+  blok [211.7423,212.5234] po Newtonie z siatki (+0) i scanie h/20: W=1, na prostej 1, poza 0 -> ZGODNE
+  blok [212.5234,225.0219]: W=22, na prostej 0, poza (cert.) 0 -> brak 22
+  blok [212.5234,218.7727]: W=10, na prostej 0, poza (cert.) 0 -> brak 10
+  blok [212.5234,215.6480]: W=5, na prostej 0, poza (cert.) 0 -> brak 5
+  blok [212.5234,214.0857]: W=3, na prostej 0, poza (cert.) 0 -> brak 3
+  blok [212.5234,213.3046]: W=1, na prostej 0, poza (cert.) 0 -> brak 1
+  blok [212.5234,213.3046] po Newtonie z siatki (+0) i scanie h/20: W=1, na prostej 1, poza 0 -> ZGODNE
+  blok [213.3046,214.0857]: W=2, na prostej 0, poza (cert.) 0 -> brak 2

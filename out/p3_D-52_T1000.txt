@@ -1,0 +1,10 @@
+# P3, D = -52, t ∈ (100, 1000), h = 2 składowych; siatka krok 0.01, max kontrola (|Im|, promień) = 4.2e-14
+# przecięć (zmiana największej |F_k|): 2305, tj. 1.248 na średni odstęp zer
+# odległość od najbliższego przecięcia w jednostkach π/L_t:  n, mediana, średnia, P(d>0.5), P(d>1)
+# zera poza prostą      195  0.072  0.090  0.0000  0.0000
+# zera na prostej      1415  0.000  0.044  0.0424  0.0127
+# punkty losowe        1950  0.274  0.338  0.2415  0.0267
+# histogram d (krok 0.1, do 2): poza prostą [133, 44, 17, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | losowe [425, 319, 299, 227, 209, 145, 111, 83, 53, 27, 22, 17, 5, 3, 2, 0, 2, 0, 1, 0]
+# model M1-RM (out/m1_rm.json, komórki N = [10, 11, 12, 13, 14], t_equiv ∈ (100, 1000], wagi: liczba par): mediana d 0.070, P(d>0.5) 0.0011
+# KS dane vs model na krawędziach kosza 0.1 (dolne oszacowanie): D_KS = 0.028, n = 195, p ≈ 9.97e-01 (asymptotyczne; U: p < 1e-3)
+# histogram modelu (znormalizowany do n): [127.5, 50.0, 13.5, 3.2, 0.6, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]

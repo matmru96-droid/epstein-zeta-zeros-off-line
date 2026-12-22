@@ -1,0 +1,7 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-840, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: pelny K=1 k=0, zapis stanu co 600 s
+# {1,-840} {-3,280} {5,-168} {-15,56} {-7,120} {21,-40} {-35,24} {105,-8}  w=2 h=8
+# M2 tryb sur (B par.5): Z_sur(s) = (w/h) sum_k exp(pi tau_k/2) Lambda_k(s + i tau_k); ziarno 1, tau = 49.022514 26.944690 42.416969 21.731691 40.241243 23.584383 26.519688 42.892237
+# krok 1 (tryb sur): BEZ dowodu braku zer poza prostokatem; KONWENCJA: zliczane sa zera w [-2,3] x [0.05,1000]
+# krok 6: scan krok 0.05: 1377 zmian znaku (zera na prostej, dolna granica), 0 prob nieokreslonych, Im Lambda poza kula z zerem: 0 razy; czas 13488s
+# krok 7b: linie pionowe sigma=0.55..2.7, krok 0.1: 244 nowych kandydatow; czas 45816s
+# krok 7: kandydaci lacznie (Re > 1/2): 511; certyfikacja pudelek...

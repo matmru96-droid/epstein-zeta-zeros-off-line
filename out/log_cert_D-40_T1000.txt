@@ -1,0 +1,25 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-40, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak)
+D=-40: w=2, mu=2, h(zalozone)=2, pary: {1,-40}(Conrey 0,19) {5,-8}(Conrey 4,3) 
+# krok 1: Z_Q(1.5) <= 3.062087 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# krok 6: scan krok 0.05: 1432 zmian znaku (zera na prostej, dolna granica), 0 prob nieokreslonych, Im Lambda poza kula z zerem: 0 razy; czas 598s
+# krok 7b: linie pionowe sigma=0.55..1.2, krok 0.1: 35 nowych kandydatow; czas 1501s
+# krok 7: kandydaci lacznie (Re > 1/2): 225; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 450 (z 225 par); czas 6359s
+# kroki 2-5: N_tot = 1884 (szerokosc przedzialu windingu 8.43e-14); czas 6387s
+# krok 8: niezgodnosc N_tot=1884 vs 1432 + 450 - lokalizacja blokow
+  blok [0.0500,1000.0000]: W=1884, na prostej 1432, poza (cert.) 450 -> brak 2
+  blok [0.0500,500.0250]: W=832, na prostej 632, poza (cert.) 198 -> brak 2
+  blok [0.0500,250.0375]: W=361, na prostej 279, poza (cert.) 80 -> brak 2
+  blok [125.0438,250.0375]: W=207, na prostej 155, poza (cert.) 50 -> brak 2
+  blok [187.5406,250.0375]: W=107, na prostej 77, poza (cert.) 28 -> brak 2
+  blok [218.7891,250.0375]: W=54, na prostej 36, poza (cert.) 16 -> brak 2
+  blok [234.4133,250.0375]: W=26, na prostej 16, poza (cert.) 8 -> brak 2
+  blok [234.4133,242.2254]: W=13, na prostej 9, poza (cert.) 2 -> brak 2
+  blok [238.3193,242.2254]: W=7, na prostej 3, poza (cert.) 2 -> brak 2
+  blok [238.3193,240.2724]: W=4, na prostej 2, poza (cert.) 0 -> brak 2
+  blok [238.3193,239.2958]: W=2, na prostej 0, poza (cert.) 0 -> brak 2
+  blok [238.3193,239.2958] po Newtonie z siatki (+0) i scanie h/20: W=2, na prostej 2, poza 0 -> ZGODNE
+# WYNIK D=-40, T=1000: N_tot=1884, N_on=1434, N_off=450 (certyfikowane pudelka 450, pary 225), CERTYFIKAT ZAMKNIETY
+# odsetek poza prosta N_off/N_tot = 0.2389
+# pasek [-0.5,1.5] x [-0.05,0.05]: winding -1 => N_0 = 0 zer nietrywialnych (biegun s=1: +1, zera trywialne w pudelku: -0)
+# ewaluacji Z_Q: 609583, czas 6608s

@@ -1,0 +1,6 @@
+# z3_pari_weryfikacja.gp, PARI/GP [2, 17, 3], realprecision 30, lam2=37, prostokat [-1,2] x [0.0500000000000000000000000000000,1000]
+# czasy [s]: winding 1012.43100000000000000000000000, lfunzeros 231.279000000000000000000000000, weryfikacja listy 18.1620000000000000000000000000
+N_tot (winding) = 2092.00000000000000000000000000 / 2092.00000000000000000000000000 -> 2092  max|dArg| = 0.762400558106918749406586848679 / 0.381201189234897741053400009499
+N_on (lfunzeros) = 1800   N_off = 292
+lista Arb: na prostej 1800 (potwierdzone zmiana znaku lfunhardy: 1800, NIE: 0); poza prosta (Re>1/2) 146 (potwierdzone Newtonem: 146, NIE: 0); max |rho_PARI - rho_Arb| = 5.52724844325468364944022016471 E-14
+ZGODNOSC: TAK  (N_tot_PARI = N_on_PARI + 2*pary_Arb: 1; N_on_PARI = N_on_Arb: 1)

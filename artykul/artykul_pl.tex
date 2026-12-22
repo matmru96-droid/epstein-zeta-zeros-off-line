@@ -1,0 +1,769 @@
+% Artykuł: zera dzet Epsteina poza prostą krytyczną — wersja polska (źródło dla wersji angielskiej).
+% Liczby w tabelach: wiersze z tabele/*.tex generowane przez kod/z8_tex_tabele.py z out/z7_tabele.json (nie edytować ręcznie).
+% Rysunki: rys/*.pdf z kod/z8_rysunki.py.  Kompilacja: pdflatex (latexmk), z katalogu artykul/.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{pdflscape}
+\usepackage{enumitem}
+\usepackage[hidelinks,unicode,
+  pdftitle={Zera dzet Epsteina poza prostą krytyczną: certyfikowane badanie numeryczne asymptotyk i~test modelu Bombieriego–Hejhala},
+  pdfauthor={Mateusz Mrugała},
+  pdfkeywords={zera dzet Epsteina; binarne formy kwadratowe; arytmetyka przedziałowa; model Bombieriego–Hejhala; macierze losowe; odstępy zer},
+  pdflang={pl}]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\emergencystretch}{2em}
+
+% --- makra językowo zależne (wersja EN je przedefiniuje) ---
+\newcommand{\cyt}[1]{\quotedblbase #1\textquotedblright{}}
+\newcommand{\etyk}[1]{\textsc{#1}}
+\newcommand{\douzup}{\,{\footnotesize[źródło do uzupełnienia]}}
+\newcommand{\niezwer}{[tekst pierwotny niezweryfikowany]}
+\newcommand{\zpam}{[dane z pamięci, SPRAWDZIĆ]}
+\newcommand{\czesc}{[przeczytano częściowo]}
+\newcommand{\bibAnd}{i}\newcommand{\bibTransl}{tłum.:}% dopiski w literatura.tex
+\newcommand{\bibNoteLee}{(czytano wersję arXiv; wersja wydawcy niezweryfikowana)}
+\newcommand{\bibNoteVor}{[O zerach funkcji dzeta form kwadratowych; tytuł rosyjski w transliteracji]}
+\newcommand{\tabpocz}{\footnotesize\setlength{\tabcolsep}{3pt}}
+\newcommand{\zbK}{\mathcal{K}}\newcommand{\zbE}{\mathcal{E}}\newcommand{\zbC}{\mathcal{C}}\newcommand{\zbN}{\mathcal{N}}
+% --- oznaczenia ---
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Z}{\mathbb{Z}}\newcommand{\LQ}{\Lambda_Q}
+\newcommand{\sigR}{\sigma_R}\newcommand{\rRM}{r_{\mathrm{RM}}}\newcommand{\fRM}{f_{\mathrm{RM}}}
+\newcommand{\sigzz}{\sigma_{z2}}\newcommand{\sigAC}{\sigma_{\mathrm{AC}}}
+\newcommand{\Lt}{L_t}
+\newtheoremstyle{def}{6pt}{6pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{def}
+\newtheorem{definicja}{Definicja}
+\newtheorem{uwaga}{Uwaga}
+\makeatletter
+\renewcommand{\datename}{\textit{Data}:}
+\renewcommand{\keywordsname}{Słowa kluczowe}
+\@namedef{subjclassname@2020}{\textup{2020} Klasyfikacja przedmiotowa MSC}
+\AtBeginDocument{\renewcommand{\uppercasenonmath}[1]{}}% bez wersalików w tytule i nagłówku (T1 + ą, ę nie zamieniają się na wielkie)
+\makeatother
+\input{tabele/sumy}   % makra \sumNtot, \sumNon, \sumNoff, \sumPary, \sumNzero, \maxRoznicaPARI, ... (generowane)
+
+\title[Zera dzet Epsteina poza prostą krytyczną]{Zera dzet Epsteina poza prostą krytyczną:\\ certyfikowane badanie numeryczne asymptotyk\\ i~test modelu Bombieriego--Hejhala}
+\author{Mateusz Mrugała}
+\thanks{Preprint, nierecenzowany. Obliczenia i~tekst przygotowano z~asystentem AI; wyniki i~tekst nie zostały niezależnie sprawdzone przez człowieka (zob. Oświadczenie o~użyciu narzędzi AI na końcu pracy).}
+\email{matmru96@gmail.com}
+
+\date{22 grudnia 2026}
+\subjclass[2020]{Primary 11E45; Secondary 11M41, 11M26, 11M50, 11Y35, 65G20}
+\keywords{zera dzet Epsteina, binarne formy kwadratowe, arytmetyka przedziałowa, model Bombieriego--Hejhala, odstępy zer, macierze losowe}
+
+\begin{document}
+
+\begin{abstract}
+Dla 23 dodatnio określonych binarnych form kwadratowych o~wyróżniku fundamentalnym $D$ i~jednej klasie na rodzaj (liczba klas $h=1,2,4,8,16$) obliczamy z~certyfikatem wszystkie zera dzety Epsteina $Z_Q(s)$ w~prostokącie $[1-\sigR,\sigR]\times[0.05,10^3]$: łącznie \sumNtot{} zer, z~czego \sumNoff{} poza prostą $\Re s=\tfrac12$ i~żadnego z~$\Re s>1$ (w~tym prostokącie). Zliczenie certyfikuje zasada argumentu z~enklozurami przedziałowymi (Arb; rozkład rodzajowy używany przez program jest założeniem sprawdzonym numerycznie); każde zero z~list form $h\ge2$ sprawdzono ponownie numerycznie w~PARI/GP (kontrole zmiennoprzecinkowe startujące z~listy Arb i~osobne, nierygorystyczne zliczenie). Wyniki porównujemy z~twierdzeniami asymptotycznymi Lee, Gonek--Lee i~Lamzouriego (w~postaci liczbowej, model Bohra--Jessena) oraz z~zarejestrowanym przed obliczeniami modelem niezależnych składowych typu Bombieriego--Hejhala. Dla wszystkich dziewięciu form o~$|D|\ge148$ odsetek zer poza prostą leży poniżej przewidywania modelu o~ponad $3\sigma_{z2}$, a~dla siedmiu z~tych dziewięciu także zera na prostej są sztywniejsze ($\kappa>3\sigma_{z2}$; błąd $\sigma_{z2}$ jak w~rejestracji, bez poprawki na autokorelację): statystyka $\kappa=r-\rRM$ ($r$ -- średni stosunek kolejnych odstępów) rośnie od wartości bliskich zeru do $+0.2145$ dla $D=-5460$ ($r=0.7636$). Zarejestrowany z~góry warunek obalenia hipotezy o~stałych (bez progu istotności) został spełniony w~brzmieniu zarejestrowanym, przez dwie formy $h=2$ z~odchyleniami w~granicach $1.4\sigma$, więc takiej hipotezy nie formułujemy; wniosek merytoryczny daje zarejestrowane przewidywanie P9(3): Stouffer $+0.58$ z~5 form $h=2$, czyli brak nadwyżki $\kappa$ dla $h=2$. Surogat zachowujący szkielet Chowli--Selberga odtwarza $\kappa$ na trzech formach decyzyjnych w~granicach $3\sigma$ (test informatywny tylko dla $D=-840$); surogat bez szkieletu jest obliczony niekompletnie. Klauzule wymagające wysokości $10^4$ pozostają nierozstrzygnięte: certyfikaty do $10^4$ mamy tylko dla dwóch form eksploracyjnych ($D=-20,-24$), a~dla $-20$ pojawiają się w~paśmie $(10^3,10^4]$ pierwsze dwa zera z~$\Re s>1$. Wynik dla $Z_Q$ nie rozstrzyga niczego o~zerach $\zeta$. \emph{Wyniki i~tekst nie zostały niezależnie sprawdzone przez człowieka.}
+
+\medskip\noindent\textbf{Abstract.}\ \foreignlanguage{english}{For 23 positive definite binary quadratic forms of fundamental discriminant $D$ with one class per genus (class number $h=1,2,4,8,16$) we compute, with a certificate, all zeros of the Epstein zeta function $Z_Q(s)$ in the rectangle $[1-\sigR,\sigR]\times[0.05,10^3]$: \sumNtot{} zeros in total, \sumNoff{} of them off the line $\Re s=\tfrac12$ and none with $\Re s>1$ (in this rectangle). The count is certified by the argument principle with interval enclosures (Arb); every zero of the forms with $h\ge2$ is independently confirmed in PARI/GP. We compare the results with the asymptotic theorems of Lee, Gonek--Lee and Lamzouri (in numerical form, the Bohr--Jessen model) and with a Bombieri--Hejhal type model of independent components registered before the computations. For all nine forms with $|D|\ge148$ the proportion of off-line zeros lies more than $3\sigma_{z2}$ below the model prediction and the zeros on the line are more rigid (seven of them have $\kappa>3\sigma_{z2}$; the error $\sigma_{z2}$ is the registered one, without autocorrelation correction): the statistic $\kappa=r-\rRM$ ($r$ the mean ratio of consecutive gaps) grows from values near zero to $+0.2145$ for $D=-5460$ ($r=0.7636$). The condition for refuting a constant-bearing conjecture, registered in advance (without a significance threshold), was met in its registered wording, by two forms with $h=2$ whose deviations are within $1.4\sigma$, so we do not state such a conjecture; the substantive conclusion comes from the registered prediction P9(3): Stouffer $+0.58$ over 5 forms with $h=2$, i.e.\ no excess of $\kappa$ for $h=2$. A surrogate preserving the Chowla--Selberg skeleton reproduces $\kappa$ on the three decision forms; the surrogate without the skeleton is computed incompletely. Clauses requiring height $10^4$ remain undecided: certificates up to $10^4$ exist only for two exploratory forms ($D=-20,-24$), and for $-20$ the first two zeros with $\Re s>1$ appear in the band $(10^3,10^4]$. The result for $Z_Q$ decides nothing about the zeros of $\zeta$. \emph{The results and the text have not been independently checked by a human.}}
+\end{abstract}
+
+\maketitle
+
+\section{Wprowadzenie}\label{sec:wstep}
+
+\subsection{Obiekt}
+Dla dodatnio określonej formy kwadratowej $Q(m,n)=am^2+bmn+cn^2$ o~wyróżniku $D=b^2-4ac<0$ dzeta Epsteina to
+$Z_Q(s)=\sum_{(m,n)\in\Z^2\setminus\{0\}}Q(m,n)^{-s}$, $\Re s>1$. Funkcja
+$\LQ(s)=(\sqrt{|D|}/2\pi)^{s}\,\Gamma(s)\,Z_Q(s)$ przedłuża się na całą płaszczyznę z~jednym biegunem prostym $Z_Q$ w~$s=1$ i~spełnia równanie funkcyjne $\LQ(s)=\LQ(1-s)$; prostą krytyczną jest $\Re s=\frac12$ (fakty znane: przedłużenie z~biegunem prostym w~$s=1$ \cite[§1]{CS67}, równanie funkcyjne dla $D$ fundamentalnego \cite[§1.1]{BG11}, \cite[§1]{Lee14}; normalizację sprawdzono numerycznie w~projekcie).
+Dla $D$ fundamentalnego rozkład po grupie klas daje \cite[§1]{Lee14} $Z_Q(s)=\frac{w}{h}\sum_{\chi}\bar\chi([Q])\,L(s,\chi)$, gdzie $h$ to liczba klas, $w$ liczba jedności, a~$L(s,\chi)$ -- $L$-funkcje charakterów grupy klas. Gdy każdy rodzaj zawiera jedną klasę, wszystkie $\chi$ są rzeczywiste i~$L(s,\chi)=L(s,\chi_{d_1})L(s,\chi_{d_2})$ dla $D=d_1d_2$ (rozkład rodzajowy; bez odsyłacza do źródła, sprawdzony numerycznie względem PARI, §\ref{sec:metoda}).
+Dla $h=1$ jest $Z_Q=w\,\zeta(s)L(s,\chi_D)$ i~(przy GRH) wszystkie zera leżą na prostej krytycznej. Dla $h\ge2$ funkcja $Z_Q$ jest kombinacją liniową iloczynów Eulera bez własnego iloczynu Eulera, czyli należy do klasy funkcji rozważanej przez Bombieriego i~Hejhala \cite{BH95} (kombinacje liniowe funkcji z~iloczynami Eulera i~wspólnym równaniem funkcyjnym; według \cite[§2.1]{BG11} ich wynik o~zerach wymaga dodatkowych założeń, m.in.\ hipotezy Riemanna dla składowych i~słabej własności korelacji par zer). Davenport i~Heilbronn \cite{DH36} wykazali (według źródła wtórnego \cite[§1.2]{BG11}: w~pierwszej pracy dla parzystego $h$, w~drugiej dla nieparzystego $h>1$), że dla form całkowitych o~wyróżniku fundamentalnym i~$h>1$ istnieje nieskończenie wiele zer w~półpłaszczyźnie $\Re s>1$ (tekstów pierwotnych \cite{BH95,DH36} nie czytano); zera poza prostą krytyczną są więc zjawiskiem nieuniknionym i~interesuje nas ich liczba, położenie i~statystyka.
+
+Praca nie dotyczy hipotezy Riemanna ani uogólnionej hipotezy Riemanna: wynik dla $Z_Q$ ($h\ge2$) nie rozstrzyga niczego o~zerach $\zeta(s)$.
+
+\subsection{Stan wiedzy}
+Potter i~Titchmarsh \cite{PT35} wykazali, że dla form rzeczywistych z~niewymiernym $a/\sqrt{\Delta}$ lub $c/\sqrt{\Delta}$ ($\Delta$ -- wyróżnik w~ich oznaczeniu) istnieje nieskończenie wiele zer na prostej, $N_0(T)>KT^{1/2-\varepsilon}$; Kober \cite{Kob37} dowiódł nieskończenie wielu zer na prostej dla każdej rzeczywistej formy dodatnio określonej (bez tempa). Voronin \cite{Vor76} pokazał, że dla form całkowitych z~$h>1$ prostokąt $\sigma_1<\Re s<\sigma_2$, $0<\Im s<T$ ($\frac12<\sigma_1<\sigma_2<1$) zawiera $>c(\sigma_1,\sigma_2)T$ zer. Lee \cite{Lee14} (Tw.~1.3) dowiódł, że w~obszarze $\sigma_1<\Re s<\sigma_2$, $|\Im s|<T$ ($\frac12<\sigma_1<\sigma_2$) leży $cT+o(T)$ zer, przy czym $c>0$ dla $\sigma_1\le1$; Gonek i~Lee \cite{GL17} (Tw.~1) poprawili resztę do $O(T\exp(-b\sqrt{\log\log T}))$, a~Lamzouri \cite{Lam21} (Tw.~1.1) do $O(T/(\log T)^{\alpha+o(1)})$ dla $h\ge2$; we wszystkich $\sigma_1,\sigma_2$ są ustalone. Lee \cite{Lee20} bada obszar $\Re s>\frac12+(\log T)^{-\theta}$ dla $0<\theta<1$ (jawny wzór pod warunkiem własnej hipotezy autora, bezwarunkowo dla $h=2,3$ i~$\theta<1/13$ na podstawie twierdzenia podanego tam bez dowodu), a~Lamzouri i~Lee \cite{LL24} -- pas $\sigma=\frac12+1/G(T)$ z~$G(T)\le(\log T)^{\nu}$, $\nu<1/159$ dla $J=2$. Rezvyakova \cite{Rez26} opublikowała dowód, że dla $D$ fundamentalnego $N_0(T)\gg T\log T$ zer leży na prostej (dowodu nie weryfikowaliśmy). Rezultaty numeryczne to w~szczególności prace Hejhala \cite{Hej87} (zera dla kilku form o~$h=2$ do wysokości $10^{11}$, bez certyfikatów), McPhedrana \cite{McP16} (ewolucja zera Pottera--Titchmarsha w~rodzinie $m^2+\lambda^2n^2$) i~Travěnca--Šamaja \cite{TS22} (sieci $\Z^d$). Zera rzeczywiste $Z_Q$ powstają dla $k=\sqrt{|D|}/2a>4\pi e^{-\gamma}\approx7.0555$ (Bateman--Grosswald \cite{BG64}, przytaczane tu za \cite{LS06}: zero rzeczywiste w~$(\frac12,1)$ dla $k\ge7.0556$ i~brak dla $k\le7.0554$; zob. też Low \cite{Low68}; dokładny próg $4\pi e^{-\gamma}$ jest udowodniony dla wyrazu stałego szeregu Eisensteina \cite[Tw.~3]{LS06}). Stark \cite{Sta67} udowodnił, że jeśli $k=\sqrt{|D|}/2a$ przekracza pewną niewyznaczoną stałą $K$, to wszystkie zera $Z_Q$ w~obszarze $-1<\sigma<2$, $|t|\le2k$ są proste i~-- poza dwoma zerami rzeczywistymi w~$(0,1)$ -- leżą na prostej $\Re s=\frac12$, oraz że dla $0<T\le2k$ liczba zer do wysokości $T$ wynosi $\frac{T}{\pi}\log\frac{kT}{\pi e}+O\bigl((\log T)^{1/3}(\log\log T)^{1/6}\bigr)$ jednostajnie względem $k$ (przytaczamy za \cite{Fuj94}; tekstu pierwotnego nie czytaliśmy). Fujii \cite{Fuj94} wywnioskował stąd, że dla $T\le k$ wariancja liczby tych zer jest ograniczona, czyli zera są znacznie sztywniejsze niż GUE. Bogomolny i~Leboeuf \cite{BL94} wysnuli (przy hipotezach arytmetycznych) wniosek, że zera kombinacji $L$-funkcji o~różnych charakterach zachowują się jak superpozycja niezależnych układów GUE, z~numeryką tylko dla $h=1$. Prace pokrewne, które wymieniamy, choć z~nich nie korzystaliśmy: Bombieri i~Mueller \cite{BM08} (zera pewnych dzet Epsteina, m.in.\ przypadek $D=-20$) oraz Ki \cite{Ki05} (zera przybliżeń typu Chowli--Selberga).
+
+\subsection{Luka}
+Żadne z~cytowanych twierdzeń nie obejmuje reżimu $\Re\rho-\frac12\asymp1/\log T$ (odpowiadającego średniemu odstępowi zer) ani odsetka $N_{\rm off}(T)/N_{\rm tot}(T)$: $\sigma_1,\sigma_2$ są ustalone albo $\theta<1$ ściśle. Prace numeryczne, które znamy \cite{Hej87,McP16,TS22}, dotyczą innych pytań (zera do dużych wysokości bez certyfikatu zliczenia, ewolucja pojedynczego zera, sieci $\Z^d$) i nie zawierają certyfikowanego zliczenia zer w całym prostokącie ani zarejestrowanych z~góry progów odstępstwa od modelu; wyczerpującego przeglądu literatury nie przeprowadzono.
+
+\subsection{Wkład i~zasady rygoru}
+(1) Certyfikowane listy zer (Arb, z~niezależnym potwierdzeniem w~PARI/GP) dla 23 form do wysokości $T=10^3$ z~jawną konwencją zliczania (§\ref{sec:konw}). (2) Zarejestrowane z~góry pytania, przewidywania i~progi \cyt{nieoczekiwanego} (P1--P9, Z6b; §\ref{sec:model}), z~podziałem na zbiory form kontrolny, eksploracyjny, potwierdzający i~nową próbkę. (3) Liczbowy test asymptotyk Lee/Gonek--Lee/Lamzouriego (P1a) oraz porównanie statystyk zer z~modelem niezależnych składowych (P1b--P4, P9). (4) Obserwacja: dla dużych $|D|$ niedobór zer poza prostą i~nadwyżka sztywności zer na prostej (§\ref{sec:wyniki}); zarejestrowany warunek obalenia hipotezy o~stałych został spełniony w~brzmieniu zarejestrowanym, bez progu istotności (§\ref{sec:w-p4}). (5) Surogaty $\mathrm{M2}$ i~$\mathrm{M2}'$ jako test mechanizmu oraz heurystyka szkieletu Chowli--Selberga, jawnie oznaczona jako heurystyka (§\ref{sec:model}, §\ref{sec:disc}). (6) Pełna lista ograniczeń i~klauzul nierozstrzygniętych (§\ref{sec:ogr}).
+
+Zasady: każdemu zerowi odpowiada certyfikat arytmetyki przedziałowej programu (\emph{nie} dowód sprawdzony przez człowieka); dla form $h\ge2$ do $T=10^3$ dwie niezależne implementacje muszą się zgadzać co do wszystkich zer, także co do zliczenia (formy $h=1$, przebiegi do $T=10^4$ i~surogaty mają jedną implementację); pytania, przewidywania i~zbiory form rejestrowano przed obliczeniami, które na nie odpowiadają; numeryka jest filtrem, nie krokiem dowodu; wyniki noszą etykiety statusu (\etyk{numeryczne}, \etyk{heurystyka}, \etyk{szkic}). Fragmenty ze statusem \etyk{heurystyka} i~\etyk{szkic} nie są w~tej pracy twierdzeniami.
+
+\section{Obiekty i~konwencje}\label{sec:konw}
+
+\subsection{Formy i~zbiory form}
+Rozważamy formy główne (reprezentanty klasy głównej) o~wyróżniku fundamentalnym $D<0$ z~jedną klasą na rodzaj: $(1,0,|D|/4)$ dla $D\equiv0\pmod 4$ i~$(1,1,(1-D)/4)$ dla $D\equiv1\pmod 4$. Zbiory form (zamrożone 15.10.2026, nowa próbka 20.10.2026; \S\ref{sec:rej}) oznaczamy symbolami $\zbK,\zbE,\zbC,\zbN$ (tab.~\ref{tab:zbiory}). Wszystkie $23$ wyróżniki są fundamentalne.
+
+\begin{table}[t]
+\centering\small
+\caption{Zbiory form i~ich role. $h$ -- liczba klas. Zbiór $\zbE$ służył do kalibracji i~nigdy nie jest testem; $\zbC$ jest próbką spoza kalibracji dla P1a, P2, P3, P4 (dla P1b i~P7 -- test/opis, bo odsetek tych form był już mierzony w~poprzednim, niecertyfikowanym prototypie); $\zbN$ (zarejestrowana 20.10.2026 jako nowa próbka) służy wyłącznie do statystyki $r$ (P9), wielkości $f$ i~$y$ -- opisowo.}\label{tab:zbiory}
+\begin{tabular}{@{}clp{6.6cm}l@{}}
+\toprule
+Symbol & Zbiór & Formy ($D$) & $h$ \\
+\midrule
+$\zbK$ & kontrola ($h=1$) & $-4$, $-8$ & $1$ \\
+$\zbE$ & eksploracyjny & $-20$, $-24$; $-84$ & $2$; $4$ \\
+$\zbC$ & potwierdzający & $-40$, $-52$, $-148$; $-120$, $-228$; $-840$ & $2$; $4$; $8$ \\
+$\zbN$ & nowa próbka (P9) & $-35$, $-51$, $-91$, $-115$, $-123$; $-132$, $-168$, $-195$, $-280$; $-420$, $-660$; $-5460$ & $2$; $4$; $8$; $16$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Konwencja zliczania}\label{sec:zlicz}
+Obowiązuje w~każdej tabeli i~w każdej podawanej liczbie zer.
+\begin{itemize}
+\item Zliczamy zera w~prostokącie $R=[1-\sigR,\sigR]\times[0.05,T]$; $\sigR=1.5$ dla wszystkich form $h\ge2$ (dla kontroli $h=1$: $\sigR=1.75$ dla $D=-4$ i~$\sigR=2$ dla $D=-8$). Krok~1 certyfikatu dowodzi, że poza $R$ (dla $\Im s\ge0.05$) nie ma innych zer (§\ref{sec:cert}).
+\item Zero $\rho$ i~jego odbicie $1-\bar\rho$ liczymy jako \emph{dwa} zera; $N_{\rm off}=2\times$(liczba par). $N_{\rm tot}=N_{\rm on}+N_{\rm off}$.
+\item Zera z~$\Re s>1$ wliczamy do $N_{\rm off}$ i~podajemy osobno. W~żadnej z~23 list do $T=10^3$ (cały prostokąt) nie ma zera z~$\Re s>1$ ani, z~symetrii, z~$\Re s<0$; największa część rzeczywista zera poza prostą w~tym zakresie to $0.970$ ($D=-20$). Zera z~$\Re s>1$ (i~ich odbicia w~$\Re s<0$) pojawiają się dopiero w~paśmie $(10^3,10^4]$ dla $D=-20$ (§\ref{sec:w-wys}).
+\item Zera rzeczywiste (pasek $|\Im s|\le0.05$) liczymy osobno jako $N_0$; \emph{nie} wchodzą do $N_{\rm tot}$.
+\item Dla surogatów $\mathrm{M2}$, $\mathrm{M2}'$ (§\ref{sec:model}): prostokąt $[-2,3]\times[0.05,T]$ (konwencja zliczania, bez dowodu braku zer poza nim); pary z~$\Re s>1$ wchodzą do $N_{\rm off}$.
+\item W~statystykach (§\ref{sec:stat}) używamy pasma $\Im s\in(10^2,10^3]$, o~ile nie zaznaczono inaczej. Wszystkie liczby podajemy z~kropką dziesiętną, jak w~danych źródłowych.
+\end{itemize}
+
+\subsection{Statystyki}\label{sec:stat}
+Niech $L_t=\log(t\sqrt{|D|}/2\pi)$. Średnia gęstość zer to $L_t/\pi$, więc znormalizowany odstęp to $s_i=\Delta t_i\,L_t/\pi$ (średnio $\approx1$ dla zer na prostej, gdy brak zer poza prostą).
+\begin{itemize}
+\item $f=N_{\rm off}/N_{\rm tot}$ w~paśmie; $\fRM$ -- przewidywanie modelu M1-RM (§\ref{sec:model}); $\Delta=f-\fRM$; $\sigzz(f)=2\sqrt{n_{\rm par}}/n_{\rm tot}$ (błąd jak w~rejestracji), $\sigma_{\rm boot}$ -- bootstrap po blokach szerokości $100$ (oraz $50$, $25$) jako kontrola czułości.
+\item $y=(\Re\rho-\frac12)L_t$ dla zer z~$\Re\rho>\frac12$; kwartyle, test Kołmogorowa--Smirnowa (KS) wobec dystrybuanty M1-RM.
+\item $r=\langle\min(s_i,s_{i+1})/\max(s_i,s_{i+1})\rangle$ (statystyka Oganesyana--Huse~\cite{OH07}; Poisson: $2\ln2-1\approx0.386$~\cite{OH07}, GUE: $\approx0.600$~\cite{ABGR13}, ciąg regularny: $1$), $\kappa=r-\rRM$, $P(s<\frac12)$ -- udział odstępów $<\frac12$. Błędy: $\sigzz(r)=\mathrm{std}(r_i)/\sqrt n$ (jak w~rejestracji P9), $\sigAC=\sigzz\sqrt{\max(1+2\rho_1+2\rho_2,\tfrac14)}$ ($\rho_1,\rho_2$ -- autokorelacje ciągu $r_i$; sąsiednie $r_i$ dzielą odstęp, więc $\sigzz$ zaniża błąd o~12--37\%), $\sigma_{\rm boot}$.
+\item P3: $d$ -- odległość zera poza prostą od najbliższego przecięcia składowych $|\Lambda_j|$ na prostej, w~jednostkach $\pi/L_t$.
+\item Z6b: $d_{\rm skel}$ -- odległość zera na prostej od najbliższego zera szkieletu (§\ref{sec:model}) w~jednostkach lokalnego odstępu; $P(d_{\rm skel}<\frac14)$ (ciąg niezależny: $0.50$).
+\item Agregacja: Stouffer $\sum z/\sqrt k$ ($z=\kappa/\sigma$) oraz $\bar\kappa$ nieważone $\pm\sqrt{\sum\sigma^2}/k$ (jak liczby rejestracji), ważone $1/\sigma^2$ obok. Wielokrotne porównania: Holm (1979)~\cite{Hol79} w~rodzinie = pytanie $\times$ formy zbioru z~rejestracji, $\alpha=0.0027$ (dwustronne $3\sigma$); P2 -- Bonferroni jak zarejestrowano. Progi \cyt{poza $3\sigma$} liczymy z~$\sigzz$; $\sigAC$ i~$\sigma_{\rm boot}$ podajemy jako czułość, a~werdykt zależny od wyboru $\sigma$ oznaczamy.
+\end{itemize}
+
+\section{Metoda obliczeniowa}\label{sec:metoda}
+
+\subsection{Ewaluator rodzajowy}
+Dla formy głównej o~$D$ fundamentalnym z~jedną klasą na rodzaj liczymy $Z_Q(s)=\frac{w}{h}\sum_{\{d_1,d_2\}}L(s,\chi_{d_1})L(s,\chi_{d_2})$ (suma po $h$ nieuporządkowanych rozkładach $D=d_1d_2$ na wyróżniki fundamentalne, łącznie z~$d_1=1$ i~charakterem trywialnym; charaktery Kroneckera jako charaktery Dirichleta; druga implementacja, PARI \texttt{lfunqf}, nie korzysta z~tej tożsamości; tożsamość rodzajowa bez odsyłacza do źródła, sprawdzona numerycznie poniżej) funkcją \texttt{acb\_dirichlet\_l} biblioteki Arb/FLINT~3.4.0, z~precyzją 64 bitów; koszt ($\approx3$ ms na $L$-funkcję przy $t=10^3$) nie rośnie z~$t$ poza wielomianowo. Zgodność z~PARI \texttt{lfunqf} to $\approx22$ cyfr ($D=-4,-8,-20,-24,-40,-84,-840$; punkty $s=2$, $\frac12+10i$, $\frac12+1000i$); trzecia, niezależna reprezentacja (theta + niepełna gamma) zgadza się dla małych $t$.
+
+\subsection{Certyfikat}\label{sec:cert}
+Program \texttt{zq\_cert} wykonuje kroki (szczegóły i~założenia w~dodatku~\ref{app:cert}):
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item Wybór $\sigR\in\{1.5,\dots,3\}$ z~$Z_Q(\sigR)<2a_1$ ($a_1$ -- współczynnik przy $n=1$): obraz prostej $\Re s=\sigR$ leży w~kole nie zawierającym $0$, więc brak zer dla $\Re s\ge\sigR$ i, z~równania funkcyjnego, $\Re s\le1-\sigR$.
+\item[(2)--(3)] Boki pionowe bez próbkowania: prawy z~obrazu w~kole; lewy z~równania funkcyjnego, $Z_Q(\sigma_L+it)=X(s)\,\overline{Z_Q(\sigR+it)}$ z~ciągłą gałęzią $\arg X$.
+\item[(4)--(5)] Boki poziome: adaptacyjne odcinki z~enklozurą kulową $Z_Q$; odcinek, którego enklozura nie zawiera $0$, daje zmianę argumentu równą argumentowi głównemu ilorazu wartości końcowych (jako przedział). Zasada argumentu daje $N_{\rm tot}$ jako jedyną liczbę całkowitą w~przedziale o~szerokości $\sim10^{-13}$.
+\item[(6)] Zera na prostej: zmiany znaku $\LQ(\frac12+it)$ z~rygorystycznym znakiem w~próbach $t_j=0.05+0.05j$, następnie bisekcja znaku; ścieżka awaryjna dla bliskich par.
+\item[(7)] Zera poza prostą: kandydaci (minima $|Z_Q|$, Newton) z~pudełkami o~windingu $1$ (certyfikat \cyt{dokładnie jedno zero w~prostokącie}), w~parach $\rho$, $1-\bar\rho$.
+\item[(8)] Zamknięcie: $N_{\rm tot}=N_{\rm on}+N_{\rm off}^{\rm cert}$; brakujące zera lokalizowane blokami. Wiersz \cyt{CERTYFIKAT ZAMKNIETY} w~dzienniku przebiegu jest jedynym kryterium certyfikatu.
+\end{enumerate}
+Błąd położeń: zera na prostej $\le7.451\cdot10^{-10}$ (bisekcja znaku), zera poza prostą w~pudełku o~półboku $\varepsilon=10^{-5}$. Lemat Turinga nie jest potrzebny. Certyfikat oznacza tu: rygor arytmetyki przedziałowej programu przy założeniach (Z1)--(Z3) dodatku~\ref{app:cert}; kod i~wyprowadzenia nie zostały sprawdzone przez człowieka.
+
+\subsection{Druga implementacja (PARI/GP~2.17.3)}
+Niezależny skrypt PARI liczy $N_{\rm tot}$ z~windingu próbkowanego w~dwóch rozdzielczościach (z~kontrolą maksymalnego przyrostu argumentu, lekcja z~błędu pilota: zgodność dwóch rozdzielczości nie wystarcza), potwierdza każde zero z~listy Arb na prostej zmianą znaku \texttt{lfunhardy} na przedziale Arb, a~każdą parę poza prostą metodą Newtona startującą z~wartości Arb. Dla wszystkich \liczbaFormPARI{} form $h\ge2$ winding PARI jest równy $N_{\rm tot}$ Arb, każde zero listy Arb jest potwierdzone, a~$\max|\rho_{\rm PARI}-\rho_{\rm Arb}|\le\maxRoznicaPARI$ ($D=\maxRoznicaPARIforma$). Naiwne \texttt{lfunzeros} pomija bliskie pary zer na prostej (dla $D$ równego \formyBlisko{} zwraca mniej zer niż $N_{\rm on}$, tab.~\ref{tab:zliczenia}) i~nie służy jako $N_{\rm on}$: zgodność liczymy po zerach, nie po \texttt{lfunzeros}. Kontrole $h=1$ ($D=-4,-8$) mają tylko certyfikat Arb. Przy $T=10^3$ PARI pracuje w~trybie weryfikacji listy Arb (tryb odkrywania zer do $T\le400$).
+
+\subsection{Kontrole negatywne i~sprawdziany}\label{sec:kontrole}
+\begin{itemize}
+\item $h=1$ ($Z_Q=4\zeta L_{-4}$, $2\zeta L_{-8}$): certyfikat zamknięty, $N_{\rm tot}=1517$ i~$1628$, żadnego zera poza prostą. Zera $\zeta$ i~$L(s,\chi_{-4})$ bywają bardzo bliskie (dwa zera odległe o~$5.2\cdot10^{-4}$ przy $t\approx437.58$); wymusiło to ścieżkę awaryjną kroku~(6).
+\item $\Z^4$ (PARI, $T=100$, jedna implementacja, bez certyfikatu): $N_{\rm tot}=80$, w~tym $22$ na prostej $\Re s=1$ i~$58$ poza nią, zgodnie ze strukturą $Z_4=8(1-4^{1-s})\zeta(s)\zeta(s-1)$.
+\item Zero Pottera--Titchmarsha dla $D=-20$ ($s\approx0.933+15.668i$) odtworzone obiema implementacjami \cite{PT35,McP16}.
+\item Zera rzeczywiste: $N_0=2$ dokładnie dla sześciu form o~$|D|\ge228$ ($-228$, $-280$, $-420$, $-660$, $-840$, $-5460$), $N_0=0$ dla pozostałych 17. Zgadza się to z~progiem Batemana--Grosswalda/Lowa \cite{BG64,Low68}: dla formy głównej $k=\sqrt{|D|}/2>4\pi e^{-\gamma}\approx7.0555$ odpowiada $|D|>199.1$. Winding zlicza zera w~pasku $|\Im s|<0.05$; to, że są one rzeczywiste, wnioskujemy z~tej zgodności i~nie było to certyfikowane osobno.
+\item Pierwszy pilot zliczania (14.10.2026) dał błędne liczby (niedoliczenie pary mimo zgodności dwóch rozdzielczości); to powód reguły, że dwie implementacje muszą być niezależne także dla \emph{zliczania}.
+\end{itemize}
+
+\subsection{Ewaluator poziomu 3 (formy niewymierne, $h=3$)}
+Dla form $\lambda^2\notin\mathbb Q$ i~form całkowitych bez rozkładu rodzajowego (np. $h=3$) używamy ewaluatora z~obróconym konturem theta i~enklozurą Taylora; jego oszacowania mają status \etyk{szkic} (dodatek~\ref{app:poz3}), więc wyniki tych form są \etyk{numeryczne} z~certyfikatem warunkowym i~nie są podstawą żadnego wniosku.
+
+\subsection{Procedura statystyczna i~infrastruktura}\label{sec:infra}
+Analizę (statystyki §\ref{sec:stat}, rodziny Holma, werdykty klauzul) wykonuje jeden skrypt, uruchamiany po każdym odbiorze danych; wbudowane kontrole: odtworzenie co do każdej liczby plików testowych narzędzia pomocniczego (21 form z~modelem, 21/21 zgodnych) oraz zgodność listy zer z~wierszem podsumowania dziennika (23/23). Bootstrap po blokach: $N_B=2000$, ziarno \texttt{[20261028, |D|]}. Środowisko: WSL2/Ubuntu, \texttt{gcc} (\texttt{-O2}), FLINT/Arb~3.4.0~\cite{FLINT,Joh17}, PARI/GP~2.17.3~\cite{PARI}, Python~3.12.10, numpy~1.26.4, scipy~1.17.1, mpmath~1.3.0. Czas certyfikatu $T=10^3$ (jeden proces, precyzja 64 bity): od $833$ s ($D=-4$; $2250$ s dla $D=-24$ wśród form z $h\ge2$) do $144226$ s ($D=-840$, ok.\ 40~h). Część obliczeń (surogaty, formy nowej próbki o~dużym $|D|$) wykonano na wynajętym serwerze (8 vCPU) tymi samymi binarkami (identyczne sumy md5).
+
+\section{Modele zerowe i~protokół rejestracji}\label{sec:model}
+
+\subsection{Rejestracja przed danymi}\label{sec:rej}
+Pytanie, przewidywanie $P$ (modelu zerowego), próg $U$ \cyt{nieoczekiwanego} i~wielkość próby $N$ wpisywano do rejestru przed obliczeniem, które na nie odpowiada. Chronologia:
+\begin{itemize}
+\item 10.10.2026: pytania P1--P8 (niekompletne: bez liczbowych przewidywań); 14.10.2026: podział P1 na P1a (test twierdzeń) i~P1b (opis), status testu/opisu dla form już mierzonych w~prototypie, model M1 przed analizą;
+\item 15.10.2026: liczby modeli M1-RM i~M1-BJ oraz \emph{zamrożenie zbiorów form} (przed startem zbioru potwierdzającego);
+\item 20.10.2026: P9 (nowa próbka 12 form, przewidywania (1)--(7), warunek $U$; wartości $\rRM$ przed startem obliczeń);
+\item 24.10.2026: przewidywania heurystyki szkieletu Z6b-1,\dots,5$'$ i~$U(\mathrm{Z6b})$ dla 11 form nowej próbki (bez $D=-35$, odebranej wcześniej tego dnia);
+\item 28.10.2026: reguła (7$'$) i~definicja surogatu $\mathrm{M2}'$ przed jakimkolwiek jego przebiegiem; metodologia analizy (Holm, Bonferroni, wybór $\sigma$, dosłowne czytanie klauzul $U$) przed kompletem danych.
+\end{itemize}
+Testy zarejestrowane oddzielamy od obserwacji \emph{post hoc}: efekt $\kappa>0$ na zbiorach $\zbE$, $\zbC$ zauważono dopiero po obejrzeniu danych (post hoc), dlatego P9 jest nowym pytaniem z~nową próbką $\zbN$ (zasada: zmiana pytania po obejrzeniu danych dozwolona tylko jako nowe pytanie z~nową próbką). Zależność od $|D|$ (a~nie od $h$) i~heurystyka Z6b również powstały post hoc na treningu; zarejestrowane przed danymi są tylko jej przewidywania dla $\zbN$. Pełny rejestr w~skrócie: dodatek~\ref{app:rej}.
+
+\subsection{M1-RM: model niezależnych składowych (macierze losowe)}
+Składowa rzeczywista $L(s,\chi_{d_1})L(s,\chi_{d_2})$ na prostej modelowana jest iloczynem $R_{n_1}(\theta)R_{n_2}(\theta)$, $R_n(\theta)=\prod_k2\sin\frac{\theta-\theta_k}{2}$, gdzie $\theta_k$ to kąty własne macierzy z~CUE$(n)$ centrowane (SU$(n)$), $n_i=\mathrm{round}\log(t|d_i|/2\pi)$; składowe są niezależne, a~suma jest wielomianem trygonometrycznym o~dokładnie $N$ zerach na okres. Model daje $\fRM$, rozkład $y$, $\rRM$, $P(s<\frac12)$ i~przewidywanie P3 (liczby po paśmie z~wagą gęstości zer). $10^4$ próbek na komórkę $(D,N)$, ziarno $20261015$; kontrole: $h=1\Rightarrow f=0$, $r\approx0.42$. Model jest ważny lokalnie ($|\Re\rho-\frac12|\lesssim$ średni odstęp) i~nie ma szkieletu (patrz niżej). Status: \etyk{numeryczne} z~błędem Monte~Carlo. Przy $h=1$ stosujemy model superpozycji dwóch GUE ($r=0.419\pm0.01$).
+
+\subsection{M1-BJ: model Bohra--Jessena}
+Model losowy z~pracy Gonek--Lee \cite{GL17}: $p^{-it}\to e^{i\varphi_p}$ wspólne dla składowych, iloczyny Eulera dla $p\le2\cdot10^4$, $10^4$ próbek. Oczekiwana gęstość zer z~$\Re\rho>\sigma_1$ to $c^+(\sigma_1)=-\varphi'(\sigma_1)/2\pi$ ($\varphi(\sigma)=\mathbb E\log|Z_{\rm rand}(\sigma)|$; wzór Jessena--Tornehave'a~\cite{JT45}, sprawdzony numerycznie na obciętym iloczynie); odpowiada to stałej $c$ twierdzenia Lee \cite{Lee14} (zob. też \cite[§2]{Lam21}) w~postaci liczbowej, z~dokładnością do normalizacji zakresu $\Im s$ (czynnik $2$, jeśli liczy się zera z~$|\Im s|<T$) i~podstawa testu P1a.
+
+\subsection{M2: surogat z~przesuniętymi składowymi}
+$Z_{\rm sur}(s)=\sum_je^{\pi\tau_j/2}\Lambda_j(s+i\tau_j)$ z~niezależnymi $\tau_j\sim U[20,50]$, gdzie $\Lambda_j$ to ukończone składowe rodzajowe; $Z_{\rm sur}$ jest rzeczywista na prostej i~$Z_{\rm sur}(1-\bar s)=\overline{Z_{\rm sur}(s)}$, więc ten sam certyfikat daje zera (w~prostokącie $[-2,3]\times[0.05,T]$). Przesunięcia niszczą korelacje między składowymi, zachowując ich indywidualną arytmetykę; $Z_Q-Z_{\rm sur}$ mierzy efekt tych korelacji, lecz przesunięcia niszczą też spójność szkieletu (poniżej). $5$ losowań na formę, $T=10^3$.
+
+\subsection{$\mathrm{M2}'$: surogat zachowujący szkielet}
+$Z'_{\rm sur}(s)=T(s)+T(1-s)+e^{\pi\tau/2}B(s+i\tau)$ z~jednym $\tau\sim U[20,50]$ na losowanie i~$T$, $B$ z~rozkładu Chowli--Selberga (niżej); $\tau=0$ daje $\LQ$. Różnica $Z_Q-Z'_{\rm sur}$ to efekt koherencji części Bessela ze szkieletem, a~$Z'_{\rm sur}-Z_{\rm sur}$ -- efekt samego szkieletu. Reguły decyzyjne (zbiór decyzyjny: formy z~$\kappa>3\sigma$, tj.\ $D=-148,-228,-840$; $\sigma^2=\sigma_Q^2+\sigma_{\rm sur}^2$): (7) $\mathrm{M2}$ -- \emph{arytmetyczny}, gdy $\kappa_{\rm sur}<\kappa/3$ i~$|\kappa_{\rm sur}|<3\sigma$; \emph{nie-arytmetyczny}, gdy $|\kappa_{\rm sur}-\kappa|<3\sigma$; (7$'$) $\mathrm{M2}'$ -- \emph{szkielet wystarcza}, gdy $|\kappa_{\rm sur}'-\kappa|<3\sigma$ na każdej z~trzech form; \emph{korelacje ponad szkielet}, gdy $\kappa_{\rm sur}'<\kappa/3$ i~$|\kappa_{\rm sur}'-\kappa|>3\sigma$ na każdej. Reguły wymagają $5$ losowań z~certyfikatem na każdą formę.
+
+\subsection{Z6b: szkielet Chowli--Selberga (\etyk{heurystyka})}\label{sec:z6b}
+Dla formy głównej sumowanie Poissona po jednej zmiennej daje rozwinięcie Chowli i~Selberga: jest to wzór (5)--(6) z~pracy \cite{CS67} (tekst pierwotny przeczytano; jej pierwszą wersję \cite{CS49} znamy tylko z~recenzji zbMATH), a~jego przepisanie do poniższej postaci za pomocą równań funkcyjnych $\zeta$ i~$\Gamma$ jest wyprowadzeniem własnym o~statusie \etyk{szkic}:
+\[
+\LQ(s)=T(s)+T(1-s)+B(s),\qquad T(s)=2\Bigl(\tfrac{\sqrt{|D|}}{2\pi}\Bigr)^{s}\Gamma(s)\zeta(2s),
+\]
+gdzie $B(s)$ jest sumą wyrazów z~funkcjami Bessela $K_{s-1/2}(\pi m\sqrt{|D|})$. Na prostej $\LQ(\frac12+it)=2|T|\cos(\theta_Q(t)+\arg\zeta(1+2it))+B(\frac12+it)$, a~szkielet $S=T(s)+T(1-s)$ ma zera prawie regularne ($r_{\rm skel}=0.838$ dla $D=-20$, $0.871$ dla $-840$, $0.882$ dla $-5460$); z~dokładnością do normalizacji $S$ jest podwojonym wyrazem stałym $a_0(y,s)$ szeregu Eisensteina w~$y=\sqrt{|D|}/2\ge1$, którego wszystkie zera leżą na prostej krytycznej dla $y\le4\pi e^{-\gamma}$, a~dla $y>4\pi e^{-\gamma}$ ($|D|>199.1$) dochodzą dokładnie dwa proste zera rzeczywiste w~$(0,1)$ \cite[Tw.~3]{LS06} (zob. też \cite{Hej90,Ki06}); nasze sprawdzenie numeryczne jest z~tym zgodne. Faza $T(\frac12+it)$ jest członem głównym w~twierdzeniu Starka \cite{Sta67} (przytaczanym za \cite{Fuj94}), które dowodzi dominacji szkieletu dla $|t|\le2k=\sqrt{|D|}$ przy dużym $k$; Z6b jest heurystyczną ekstrapolacją tego faktu na wysokości $t\gtrsim t_1=\pi\sqrt{|D|}$. Moc części Bessela ($\varepsilon_B^2\approx\frac{12}{\pi\sqrt{|D|}}(\ln(t/t_1)+2\gamma)$, $t_1=\pi\sqrt{|D|}$) maleje z~$|D|$ i~rośnie powoli z~$t$. Wynika stąd \etyk{heurystyka}: $\kappa>0$ i~$\Delta<0$ rosną z~$|D|$ (a~nie z~$h$ jako takim: przy jednej klasie na rodzaj $h$ rośnie z~$|D|$), pierwsza para poza prostą pojawia się w~pobliżu $t_1$, a~przy ustalonym $t$ granicą jest $r\to r_{\rm skel}\approx0.85$--$0.9$ (nie $1$) i~$f\to0$. Podobne zjawisko (zlewanie się dwóch zer krytycznych i~narodziny pary poza prostą) obserwowano numerycznie dla deformacji sieci prostokątnych \cite{BST22}; dla wyrazu stałego szeregu Eisensteina para rzeczywista powstaje z~zera podwójnego w~$s=\frac12$ \cite[Tw.~3]{LS06}.
+Przewidywania zarejestrowane 24.10.2026 dla 11 form $\zbN$ (poza $D=-35$): Z6b-1 -- pierwsza para poza prostą w~oknie $t_1\pm2t_1^{1/3}$, żadnej wcześniej; Z6b-2 -- współczynniki Spearmana $f\sim\log|D|\le-0.7$ i~$P(d_{\rm skel}<\frac14)\sim\log|D|\ge+0.7$ na 21 formach; Z6b-3 -- wartości orientacyjne (nie progi); Z6b-4 -- $z_{\cos}>0$ łącznie (Stouffer $\ge2$) dla form z~$t_1\ge30$; Z6b-5$'$ -- spadek $P(d_{\rm skel}<\frac14)$ z~$t$ dla $D=-280,-420,-660,-5460$. Warunek odrzucenia mechanizmu $U(\mathrm{Z6b})$: Z6b-1 niespełnione na $\ge2$ formach, albo $D=-5460$ z~$\ge2$ parami poza prostą w~$(0,220)$, albo $|\rho|<0.5$ w~Z6b-2, albo $P(d_{\rm skel}<\frac14)<0.80$ dla $-660$ lub $-5460$, albo Z6b-5$'$ niespełnione na $\ge2$ z~4 form.
+
+\section{Wyniki}\label{sec:wyniki}
+Wszystkie liczby tego paragrafu, poza podrozdziałem~\ref{sec:w-wys}, pochodzą z~jednego przebiegu skryptu analitycznego z~19.12.2026 (zakres: $T=10^3$, 23 formy), a~liczby podrozdziału~\ref{sec:w-wys} z~drugiego przebiegu tego samego skryptu (pasmo $(10^3,10^4]$, dwie formy); wszystkie mają status \etyk{numeryczne}: listy zer z~certyfikatem arytmetyki przedziałowej (Arb) i~potwierdzeniem PARI/GP dla $h\ge2$ oraz wielkości modelowe z~błędem Monte~Carlo. Statystyki dotyczą pasma $\Im s\in(10^2,10^3]$ (§\ref{sec:zlicz}), poza tab.~\ref{tab:zliczenia}, która obejmuje cały prostokąt, i~podrozdziałem~\ref{sec:w-wys} (pasmo $(10^3,10^4]$). Tabele są generowane skryptem z~plików wyników analizy, poza tab.~\ref{tab:wys-p9} i~wartościami $P_{\rm skel}$ dla $\zbN$; liczby w~tekście niepochodzące z~tabel (czasy przebiegów, pojedyncze zera, liczby oczekiwane) pochodzą z~dzienników certyfikatów i~list zer. Symbole zbiorów form: tab.~\ref{tab:zbiory}.
+
+\subsection{Zliczenia zer}\label{sec:w-zlicz}
+\begin{table}[t]
+\centering\tabpocz
+\caption{Zliczenia zer w~prostokącie $[1-\sigR,\sigR]\times[0.05,10^3]$ (konwencja §\ref{sec:zlicz}). $N_{\rm tot}=N_{\rm on}+N_{\rm off}$, \textit{pary} $=N_{\rm off}/2$, $N_0$ -- zera rzeczywiste (poza $N_{\rm tot}$). Kolumny PARI: liczba zer na prostej potwierdzonych zmianą znaku / ich liczba; liczba par potwierdzonych metodą Newtona / liczba par; ostatnia kolumna -- liczba zer zwrócona przez naiwne \texttt{lfunzeros}. Formy $h=1$: tylko certyfikat Arb. Zera z~$\Re s>1$: brak w~żadnej z~list do $T=10^3$.}\label{tab:zliczenia}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{@{}rcccrrrrccc@{}}
+\toprule
+$D$ & $h$ & zb. & $N_{\rm tot}$ & $N_{\rm on}$ & $N_{\rm off}$ & pary & $N_0$ & PARI on & PARI pary & \texttt{lfunzeros} \\
+\midrule
+\input{tabele/zliczenia}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+Certyfikat zamknął się dla wszystkich 23 form. Łącznie \sumNtot{} zer w~prostokątach do $T=10^3$: \sumNon{} na prostej $\Re s=\frac12$ i~\sumNoff{} poza nią (\sumPary{} par), w~tym żadnego z~$\Re s>1$ ani $\Re s<0$; do tego \sumNzero{} zer rzeczywistych (sześć form po dwa). Sumy po formach policzono osobnym skryptem z~listy zer każdej formy, a~sprawdzenie nie wykazało w~żadnej liście zera o~części rzeczywistej poza $[0,1]$ (największa część rzeczywista zera poza prostą: $0.970$ dla $D=-20$). Brak zer z~$\Re s>1$ do $T=10^3$ nie przeczy twierdzeniu Davenporta i~Heilbronna, które jest asymptotyczne (nieskończenie wiele zer w~$\Re s>1$; według \cite{BG11}); pierwsze zera z~$\Re s>1$ w~naszych danych pojawiają się dla $D=-20$ w~paśmie $(10^3,10^4]$ (§\ref{sec:w-wys}). Dla \liczbaFormPARI{} form $h\ge2$ zgodność z~PARI/GP dotyczy zarówno liczb zer, jak i~ich położeń ($\max|\Delta\rho|=\maxRoznicaPARI$).
+
+\subsection{P1a: pasy $\Re s>\sigma_1$ i~twierdzenia Lee, Gonek--Lee, Lamzouriego}\label{sec:w-p1a}
+Twierdzenia \cite{Lee14,GL17,Lam21} dają w~pasie $\Re s>\sigma_1$ gęstość zer $c^+(\sigma_1)$ (tu liczoną modelem Bohra--Jessena, §\ref{sec:model}) z~resztą $o(T)$. W~tab.~\ref{tab:p1a} podajemy dla 9 form zbiorów $\zbE$, $\zbC$ liczbę zer w~pasie $\Im s\in(10^2,10^3]$ obok przewidywania modelu (błąd: Poisson i~błąd modelu; w~nawiasie $z$). Jest to porównanie \emph{opisowe}: zarejestrowana klauzula $U(\mathrm{P1a})$ wymaga zliczeń do $T=10^4$ (a~także zer Davenporta--Heilbronna), których nie mamy poza $D=-20,-24$ (§\ref{sec:ogr}). Dla $\sigma_1=0.6$ liczba zer jest mniejsza od przewidywanej na 8 z~9 form (wyjątek: $D=-24$, $z=+0.2$); poza $3\sigma$ leży tylko $D=-120$ ($z=-3.6$). W~pasach $\sigma_1\ge0.7$ zgodność mieści się w~granicach błędów (wszystkie $|z|\le1.9$); pasy $\sigma_1=0.9$, $1.0$ w~dodatku~\ref{app:tab}. Etykieta: \etyk{numeryczne}; wniosek o~zgodności z~twierdzeniami asymptotycznymi byłby tu nadużyciem, bo twierdzenia dotyczą $T\to\infty$ przy stałym $\sigma_1$.
+\begin{table}[t]
+\centering\tabpocz
+\caption{P1a, pasmo $(10^2,10^3]$: liczba zer z~$\Re\rho>\sigma_1$ / przewidywanie modelu M1-BJ $\pm$ błąd (wartość $z$). Zbiór $\zbE$ jest eksploracyjny (nie wchodzi do testu), $\zbC$ potwierdzający.}\label{tab:p1a}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$D$ & zb. & $\sigma_1=0.6$ & $\sigma_1=0.7$ & $\sigma_1=0.8$ \\
+\midrule
+\input{tabele/p1a_3}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{P1b i~P7: odsetek zer poza prostą}\label{sec:w-p1b}
+Odsetek $f=N_{\rm off}/N_{\rm tot}$ w~paśmie $(10^2,10^3]$ i~jego różnica $\Delta=f-\fRM$ od przewidywania modelu niezależnych składowych zebrano w~tab.~\ref{tab:odsetek} i~na rys.~\ref{rys:f}.
+\begin{table}[t]
+\centering\tabpocz
+\caption{Odsetek zer poza prostą w~paśmie $(10^2,10^3]$. $\sigma_{z2}$ -- błąd z~liczby par; $\sigma_{\rm boot}$ -- bootstrap po blokach szerokości $100$ (bloki 50 i~25 w~dodatku); $z=\Delta/\sigma_{z2}$. Ostatnie dwie kolumny: wartość $z$ nachylenia $\Delta$, odpowiednio samego $f$, po 9 blokach szerokości $100$ (regresja OLS; błąd bootstrapowy). Dla formy $-5460$ w~paśmie są cztery zera poza prostą, a~nachylenie $\Delta$ odzwierciedla wzrost $\fRM$ z~wysokością przy $f\approx0$.}\label{tab:odsetek}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{@{}rccccccccrr@{}}
+\toprule
+$D$ & $h$ & zb. & $f$ & $\sigma_{z2}$ & $\sigma_{\rm boot}$ & $\fRM$ & $\Delta$ & $z$ & $z_{\rm tr}(\Delta)$ & $z_{\rm tr}(f)$ \\
+\midrule
+\input{tabele/odsetek}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{rys/rys_f.pdf}
+\caption{Odsetek zer poza prostą $f$ w~paśmie $(10^2,10^3]$ w~zależności od $|D|$ (skala logarytmiczna) dla form $\zbE\cup\zbC$ i~$\zbN$; krzyżyki -- przewidywanie modelu M1-RM. Słupki: $\pm\sigma_{z2}$.}\label{rys:f}
+\end{figure}
+Dla $|D|\le84$ różnica $\Delta$ jest dodatnia lub bliska zera: $\Delta>0$ dla $-20$, $-24$, $-35$, $-40$, $-51$, $-84$ ($z=+1.28$ do $+3.52$; poza $3\sigma_{z2}$ leżą $-20$ i~$-35$), $\Delta\approx0$ dla $-52$ ($-0.0032$). Od $|D|=91$ $\Delta$ jest ujemna, a~dla $|D|\ge148$ wszystkie dziewięć form ($-148$, $-168$, $-195$, $-228$, $-280$, $-420$, $-660$, $-840$, $-5460$) ma $f$ \emph{poniżej} przewidywania o~więcej niż $3\sigma_{z2}$ (od $z=-3.49$ dla $-195$; tabelaryczne $z=-187.27$ dla $-5460$ używa zarejestrowanego błędu liczonego z~dwóch zaobserwowanych par i~nie jest sensowną miarą gaussowską: z~błędem liczonym pod modelem, czyli z~$267$ oczekiwanych par, jest $z\approx-16$); dla $D=-5460$ w~paśmie są tylko cztery zera poza prostą (2 pary) wobec $\approx534$ oczekiwanych z~modelu ($\fRM N_{\rm tot}$). Dla $|D|\le90$ bootstrap po blokach daje błąd $\sigma_{\rm boot}$ 1.5--2.5 raza mniejszy niż $\sigma_{z2}$ (np.\ $-20$: $0.0073$ wobec $0.0182$), więc dodatnie $\Delta$ są wtedy bardziej istotne ($z_{\rm boot}=+7.96$ dla $-20$, tab.~\ref{tab:pasmo} w~dodatku); dla $|D|\ge148$ deficyt jest poza $3\sigma$ przy obu błędach ($z_{\rm boot}$ od $-5.90$ do $-207.04$). Dla form z~$h\ge2$ spoza $\zbN$ trend $\Delta$ po blokach nie jest istotny ($|z_{\rm tr}|<1.5$ dla $\zbE$ i~$\zbC$). Zarejestrowane klauzule $U(\mathrm{P1b})$ (a)--(c) i~$U(\mathrm{P7})$ dotyczą pasma $(10^3,10^4]$ zbioru potwierdzającego; w~pasmie $(10^2,10^3]$ żadna forma potwierdzająca nie ma $f$ malejącego z~wysokością poza $3\sigma$ ani $f>\fRM+0.05$, ale to opis, nie test (§\ref{sec:ogr}). Porządek $f$: $-120>-148<-228>-840$ -- para $-148/-228$ jest odwrócona o~$0.0045$ ($<1\sigma$). Wyniki Holma dla $\Delta$ (rodzina opisowa, $m=9$ form $\zbE\cup\zbC$, $\alpha=0.0027$): istotne $-148$, $-228$, $-840$ (wszystkie $\Delta<0$; dodatek~\ref{app:holm}).
+
+\subsection{P2: rozkład $y=(\Re\rho-\frac12)L_t$}\label{sec:w-p2}
+Dla zer z~$\Re\rho>\frac12$ w~paśmie $(10^2,10^3]$ podajemy kwartyle $y$ i~test Kołmogorowa--Smirnowa (KS) wobec rozkładu modelu (tab.~\ref{tab:y}). Zarejestrowana klauzula $U(\mathrm{P2})$(a) wymaga $p<10^{-3}$ po Bonferronim $m=6$ (formy $h=2$ zbioru $\zbC$ $\times$ pasma $(10^2,10^3]$, $(10^3,10^4]$) na co najmniej trzech formach i~w tym samym kierunku. Spełnia to tylko $D=-148$ ($p=3.5\cdot10^{-13}$, po korekcie $2.1\cdot10^{-12}$; mediana $y$ jest mniejsza niż w~modelu: $0.69$ wobec $0.88$); $-40$ ($p=0.21$) i~$-52$ ($p=0.11$) są zgodne z~modelem. Klauzula $U(\mathrm{P2})$(a) jest więc \emph{niespełniona} (jedna forma z~trzech), (b) i~(c) wymagają pasma $(10^3,10^4]$ (bez rozstrzygnięcia). Opisowo: dla form $h\ge4$ i~$|D|\ge120$ mediana $y$ jest wyraźnie mniejsza niż w~modelu ($-120$: $0.79$ wobec $0.93$; $-228$: $0.74$ wobec $0.95$; $-840$: $0.56$ wobec $0.93$); zera poza prostą leżą bliżej prostej niż w~modelu. Dla $-5460$ są tylko dwa takie zera. Zarejestrowane przewidywanie kwartyli $y$ dla $-40$ i~$-52$ ($0.55$--$0.75$ / $0.85$--$1.25$ / $1.3$--$1.9$, dodatek~\ref{app:rej}) nie spełniło się: $-40$ ma $0.52/0.84/1.22$ (wszystkie trzy poza przedziałami), a~$-52$ ma $0.55/0.90/1.22$ (trzeci kwartyl poniżej $1.3$).
+\begin{table}[t]
+\centering\tabpocz
+\caption{Rozkład $y$ w~paśmie $(10^2,10^3]$. $n_y$ -- liczba zer z~$\Re\rho>\frac12$; kolumna kwartyli: $Q_1/$mediana$/Q_3$; $\mathrm{med}_{\rm RM}$ -- mediana modelu; KS: statystyka $D_{\rm KS}$ i~$p$ (dwustronny), strzałka: $\leftarrow$ -- $y$ w~danych mniejsze niż w~modelu, $\rightarrow$ -- większe; $p_{\rm Bonf}=\min(1,6p)$ (tylko formy $h=2$ zbioru $\zbC$). Grupy: $\zbC$ ($h=2$), $\zbC$ ($h>2$), $\zbE$, $\zbN$.}\label{tab:y}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{@{}rcccccccccc@{}}
+\toprule
+$D$ & $h$ & zb. & $n_y$ & $Q_1/$med$/Q_3$ & med$_{\rm RM}$ & $D_{\rm KS}$ & $p$ & kier. & $p_{\rm Bonf}$ \\
+\midrule
+\input{tabele/rozklad_y}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{P3: położenie zer poza prostą względem przecięć składowych}\label{sec:w-p3}
+Dla każdego zera poza prostą $d$ oznacza odległość od najbliższego przecięcia składowych $|\Lambda_j|$ na prostej w~jednostkach $\pi/L_t$. Tab.~\ref{tab:p3} podaje medianę $d$, udział $P(d>\frac12)$ oraz wartości dla losowego umiejscowienia i~dla modelu (tylko $h=2$). Klauzula $U(\mathrm{P3})$ (zarejestrowana: $P(d>\frac12)>0.10$ na $\ge3$ formach potwierdzających albo $p_{\rm KS}<10^{-3}$ na $\ge3$ formach $h=2$ z~modelem) jest \emph{niespełniona}: $P(d>\frac12)=0$ na wszystkich formach, a~test KS wobec modelu daje $p=0.88$, $1.0$, $0.053$ dla $-40$, $-52$, $-148$ (zbiór $\zbC$). Dla $h=2$ statystyka jest niemal tautologiczna (zarejestrowano to z~góry); treść P3 to wartości dla $-120$, $-228$, $-840$ ($h=4,4,8$): mediana $d$ wynosi $0.06$--$0.09$, a~losowe umiejscowienie dałoby $0.19$--$0.24$. Forma $\zbE$ $D=-20$ ma $p_{\rm KS}=1.7\cdot10^{-6}$, ale zbiór $\zbE$ nie wchodzi do testu.
+\begin{table}[t]
+\centering\tabpocz
+\caption{P3, pasmo $(10^2,10^3]$. $n$ -- liczba par; med -- mediana $d$; $P(d>\frac12)$ -- udział; kolumny \cyt{losowe} i~\cyt{model} podają medianę$\,/\,P(d>\frac12)$ dla umiejscowienia losowego i~dla M1-RM; $p_{\rm KS}$ -- test wobec modelu (tylko $h=2$).}\label{tab:p3}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{@{}rcccccccc@{}}
+\toprule
+$D$ & zb. & $n$ & med & $P(d>\frac12)$ & losowe & model & $p_{\rm KS}$ \\
+\midrule
+\input{tabele/p3}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{P4 i~P9: odstępy zer na prostej, statystyka $r$ i~$\kappa$}\label{sec:w-p4}
+Statystykę $r$ (średni stosunek kolejnych odstępów, §\ref{sec:stat}) oraz $\kappa=r-\rRM$ zebrano w~tab.~\ref{tab:odstepy} i~na rys.~\ref{rys:kappa}; agregaty po $h$ i~zbiorach w~tab.~\ref{tab:agr}.
+\begin{table}[t]
+\centering\tabpocz
+\setlength{\tabcolsep}{2.5pt}
+\caption{Statystyka $r$ w~paśmie $(10^2,10^3]$. $n_r$ -- liczba $r_i$; $\sigma_{z2}$, $\sigma_{\rm AC}$ -- błędy (§\ref{sec:stat}); $z=\kappa/\sigma_{z2}$, $z_{\rm AC}=\kappa/\sigma_{\rm AC}$; $P$ -- udział odstępów $<\frac12$ w~danych i~w modelu; $\rho_1$ -- autokorelacja ciągu $r_i$ rzędu 1. Dla $h=1$ model superpozycji dwóch GUE (nawias).}\label{tab:odstepy}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{@{}rccrcccccrrcc c@{}}
+\toprule
+$D$ & $h$ & zb. & $n_r$ & $r$ & $\sigma_{z2}$ & $\sigma_{\rm AC}$ & $\rRM$ & $\kappa$ & $z$ & $z_{\rm AC}$ & $P_{\rm dane}$ & $P_{\rm RM}$ & $\rho_1$ \\
+\midrule
+\input{tabele/odstepy}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{rys/rys_kappa.pdf}
+\caption{Statystyka $\kappa=r-\rRM$ w~paśmie $(10^2,10^3]$ w~zależności od $|D|$: (a) cały zakres, (b) powiększenie obszaru $\kappa\le0.09$. Słupki: $\pm\sigma_{z2}$. Kółka: formy $\zbE\cup\zbC$, kwadraty: nowa próbka $\zbN$ (zarejestrowana przed danymi).}\label{rys:kappa}
+\end{figure}
+\begin{table}[t]
+\centering\tabpocz
+\caption{Agregaty $\kappa$ po zbiorach i~liczbie klas: liczba form $k$, statystyka Stouffera $\sum z/\sqrt{k}$ ($\sigma_{z2}$ i~$\sigma_{\rm AC}$), średnie $\bar\kappa$ nieważona (jak w~rejestracji) i~ważona $1/\sigma^2$. Ostatnie dwa wiersze: zbiór $\zbE\cup\zbC$ \emph{post hoc}.}\label{tab:agr}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+zb. & $h$ & $k$ & formy & Stouffer & Stouffer$_{\rm AC}$ & $\bar\kappa$ nieważ. & $\bar\kappa$ ważona \\
+\midrule
+\input{tabele/agregaty}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+\paragraph{Obserwacje.} (i) Kontrole $h=1$: $r=0.4284$ i~$0.4379$ (model superpozycji dwóch GUE: $0.419\pm0.01$). (ii) $\kappa$ jest bliskie zeru dla małych $|D|$ i~rośnie z~$|D|$: $\kappa=+0.0223,+0.0255,+0.1089$ dla $-148$, $-228$, $-840$ ($z=+3.63,+4.25,+21.74$), $+0.0487,+0.0549,+0.0790$ dla $-280$, $-420$, $-660$ oraz $\kappa=+0.2145$ ($r=0.7636$, $z=+64.20$) dla $-5460$. Najbardziej sztywny układ zer na prostej jest więc dla największego $|D|$ i~największego $h$ (przy jednej klasie na rodzaj $h$ rośnie z~$|D|$; rozdzielenie wpływu $|D|$ i~$h$ nie jest tu możliwe). (iii) Przy założeniu niezależności $r_i$ błąd jest zaniżony: z~$\sigma_{\rm AC}$ wartości $z$ spadają o~12--37\% (np. $-420$: $+9.22\to+6.89$; $-148$: $+3.63\to+2.87$, czyli poniżej $3$), więc werdykty zależne od progu $3\sigma$ podajemy z~oboma błędami (tab.~\ref{tab:odstepy}). (iv) Udział odstępów $<\frac12$ dla $-840$: $0.0617$ wobec $0.0969$ w~modelu, dla $-5460$: $0.0154$ wobec $0.0904$.
+
+\paragraph{Zarejestrowane przewidywania P9 (nowa próbka $\zbN$; 20.10.2026).} (1) $h=8$: $\kappa>+0.05$ i~$r>0.600$ na obu formach -- \emph{niespełnione}: $-420$ ($\kappa=+0.0549\pm0.0060$, $r=0.5865<0.600$) i~$-660$ ($\kappa=+0.0790\pm0.0054$, $r=0.6126$). (2) $h=16$: $\kappa(-5460)>\kappa(-420),\kappa(-660)$ i~$r(-5460)>r(-840)=0.6404$ -- \emph{spełnione} ($+0.2145$; $0.7636$). (3) $h=2$: Stouffer $\ge3$ i~$\bar\kappa\in[0.005,0.025]$ -- \emph{niespełnione} (Stouffer $+0.58$; $\bar\kappa=+0.0015\pm0.0030$). (4) $h=4$: $\bar\kappa\in[-0.01,+0.03]$ -- \emph{spełnione} ($+0.0160\pm0.0031$). (5) zależność od $|D|$ przy ustalonym $h$ -- opis (tab.~\ref{tab:odstepy}). (6) trwałość $\kappa(10^3,10^4]\ge\kappa(10^2,10^3]-3\sigma$ dla $-20$, $-24$, $-84$ -- nierówność zachodzi dla $-20$ i~$-24$ (tab.~\ref{tab:wys-p9}), a~dla $-84$ nie ma certyfikatu $T=10^4$; klauzula jako całość \emph{bez rozstrzygnięcia} (2 z~3 form, §\ref{sec:w-wys}). Warunek $U(\mathrm{P9})$ zarejestrowano przed danymi jako warunek obalenia hipotezy kandydującej o~granicznym $\kappa>0$ rosnącym z~$h$ i~$r\to1$. Brzmienie: $r\le\rRM$ na $\ge2$ formach $h=2$ nowej próbki ($-35$: $\kappa=-0.0102$, $z=-1.40$; $-91$: $\kappa=-0.0017$, $z=-0.25$; zarejestrowano bez progu $\sigma$, więc spełnienie jest dosłowne), albo $\kappa\le0$ na formie $h\ge8$ (żadna), albo $r(-5460)<r(-840)$ poza $3\sigma$ (nie). Zatem $U(\mathrm{P9})$ jest \emph{spełnione} w~brzmieniu zarejestrowanym, więc hipotezy kandydującej \emph{nie} formułujemy: praca podaje wynik w~wariancie testu asymptotyk i~modelu, a~$\kappa$ jako funkcję $|D|$ -- tylko jako obserwację. Warunek spełniają dosłownie dwie formy $h=2$, ale ich odchylenia od modelu mieszczą się w~granicach $1.4\sigma_{z2}$, a~właściwy wniosek merytoryczny daje przewidywanie P9(3) (Stouffer $+0.58$ z~5 form $h=2$): brak nadwyżki $\kappa$ dla $h=2$. Nadwyżka widoczna na formach treningowych $h=2$ ($\zbE\cup\zbC$: $\bar\kappa=+0.0148\pm0.0031$, Stouffer $+4.81$) nie odtworzyła się więc na nowej próbce ($\bar\kappa=+0.0015\pm0.0030$). Rejestracji nie zmieniamy i~progu istotności nie dopisujemy po fakcie. Dla pełności: dla $h=2$ wszystkie wartości $\kappa$ nowej próbki mieszczą się w~$[-0.0102,+0.0121]$, w~granicach $2\sigma_{z2}$ (tab.~\ref{tab:odstepy}), a~nowa próbka $h=4$ ($-132$, $-168$, $-195$, $-280$) daje $\kappa$ od $-0.0068$ do $+0.0487$, przy czym $-280$ ($z=+8.32$) leży daleko od pozostałych. Wartości $z$ dla $-280$, $-420$, $-660$, $-5460$ pozostają istotne po korekcie Holma w~rodzinie P9 ($m=12$, dodatek~\ref{app:holm}).
+
+\paragraph{Klauzule $U(\mathrm{P4})$.} Klauzula $r$ (zarejestrowana: $|r-\rRM|>3\sigma_{z2}$ w~tym samym kierunku na $\ge3$ formach $h=2$ zbioru $\zbC$) jest \emph{niespełniona} dotąd: powyżej modelu leży tylko $-148$ ($z=+3.63$; z~$\sigma_{\rm AC}$: $+2.87$, czyli żadna forma). Klauzula $P(s<\frac12)$ poza $3\sigma$ (bootstrap po blokach) jest spełniona dla $-840$: $z=-5.8$ do $-7.2$ (dwumianowe $-6.7$). Klauzula zależności od $T$ (bez rozstrzygnięcia).
+
+\subsection{Surogaty $\mathrm{M2}$ i~$\mathrm{M2}'$}\label{sec:w-m2}
+Tab.~\ref{tab:m2} podaje wyniki na zbiorze decyzyjnym ($-148$, $-228$, $-840$) oraz opisowo na pięciu formach zbiorów $\zbE\cup\zbC$ (tab.~\ref{tab:m2o}); pełne różnice $Z_Q-Z_{\rm sur}$ w~dodatku~\ref{app:m2full}. Zakres: prostokąt $[-2,3]\times[0.05,10^3]$; certyfikat bez dowodu braku zer poza nim (§\ref{sec:zlicz}); brak drugiej implementacji. $f_{\rm pas}$ -- odsetek poza prostą po odjęciu zer z~$\Re s>1$ i~ich odbić (porównywalny z~$f$ formy $Z_Q$, która takich zer nie ma).
+\begin{table}[t]
+\centering\tabpocz
+\setlength{\tabcolsep}{2.5pt}
+\caption{Surogaty na zbiorze decyzyjnym reguł (7) i~(7$'$) ($k$ -- liczba losowań z~certyfikatem; reguła wymaga 5). $r_{\rm sur}$ -- średnie $r$ po losowaniach; $f_{\rm sur}$ -- odsetek poza prostą w~$[-2,3]$; $f_{\rm pas}$ -- po odjęciu zer z~$\Re s>1$ i~ich odbić; $P_{>1}$ -- udział zer poza prostą z~$\Re s>1$; $\kappa_{\rm sur}=r_{\rm sur}-\rRM$; $\sigma$ -- błąd różnicy $r_Q-r_{\rm sur}$; $z(r)$, $z(f_{\rm pas})$, $z(P)$ -- wartości $z$ różnic $Z_Q-$surogat dla $r$, $f_{\rm pas}$ i~$P_{>1}$. Dla $D=-840$ reguła (7) ($\mathrm{M2}$): 0 z~5 losowań z~certyfikatem, brak wiersza.}\label{tab:m2}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{@{}rcccccccccrrr@{}}
+\toprule
+$D$ & tryb & $k$ & $r_{\rm sur}$ & $f_{\rm sur}$ & $f_{\rm pas}$ & $P_{>1}$ & $\kappa_{\rm sur}$ & $\kappa$ & $\sigma$ & $z(r)$ & $z(f_{\rm pas})$ & $z(P)$ \\
+\midrule
+\input{tabele/m2_decyzyjny}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{table}[t]
+\centering\tabpocz
+\setlength{\tabcolsep}{2.5pt}
+\caption{Surogat $\mathrm{M2}$ na pięciu formach spoza zbioru decyzyjnego (opisowo, 5 losowań z~certyfikatem). Oznaczenia jak w~tab.~\ref{tab:m2}.}\label{tab:m2o}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{@{}rcccccccccrrr@{}}
+\toprule
+$D$ & tryb & $k$ & $r_{\rm sur}$ & $f_{\rm sur}$ & $f_{\rm pas}$ & $P_{>1}$ & $\kappa_{\rm sur}$ & $\kappa$ & $\sigma$ & $z(r)$ & $z(f_{\rm pas})$ & $z(P)$ \\
+\midrule
+\input{tabele/m2_opisowe}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+\paragraph{Reguła (7$'$) ($\mathrm{M2}'$, zarejestrowana 28.10.2026 przed przebiegami).} Wszystkie trzy formy mają $|\kappa_{\rm sur}'-\kappa|<3\sigma$ ($z=-1.28,-1.30,+0.52$ dla $-148$, $-228$, $-840$), zatem werdykt reguły: \emph{szkielet wystarcza}; gałąź \cyt{korelacje ponad szkielet} jest wykluczona. Zakres werdyktu: \emph{wyłącznie} statystyka $r$. Surogat $\mathrm{M2}'$ \emph{nie} odtwarza odsetka zer poza prostą: $f_{\rm pas}$ jest w~nim większe niż dla $Z_Q$ ($z(f_{\rm pas})=-10.00,-6.04,-4.27$; np. $0.2666$ wobec $0.1422$ dla $-148$), i~nie ma w~nim zer z~$\Re s>1$. Werdykt (7$'$) wydano ręcznie z~liczb narzędzia; narzędzie podaje dla tej klauzuli etykietę \cyt{do werdyktu}.
+\paragraph{Reguła (7) ($\mathrm{M2}$): bez werdyktu.} Wymagane 5 losowań z~certyfikatem: $-148$: 5 (ziarna 1, 2, 3, 5, 6; ziarno 4 zakończyło się bez certyfikatu i~zostało zastąpione ziarnem 6, §\ref{sec:ogr}), $-228$: 4 z~5, $-840$: 0 z~5. Na $-148$ surogat odtwarza $r$ ($z=+0.93$), na $-228$ ($k=4$) $\kappa_{\rm sur}=-0.0072$ różni się od $\kappa$ o~$z=+3.14$; wyniki nie są jednoznaczne i~nie mają mocy reguły. Dla $-20$, $-24$, $-40$, $-52$, $-84$ (5/5 losowań, opisowo): $z(r)\in[-0.81,+2.75]$, czyli $\mathrm{M2}$ odtwarza $r$ w~granicach $3\sigma$ na wszystkich pięciu, a~surogat ma $P_{>1}=0.196$--$0.261$ (dla $Z_Q$: $0$). W~tabelach surogatów $r_Q$ jest liczone ponownie w~torze surogatów i~różni się od tab.~\ref{tab:odstepy} na czwartym miejscu (np. $-148$: $0.5340$ wobec $0.5347$); $z(r)$ używa tej pierwszej wartości.
+
+\subsection{Z6b: szkielet Chowli--Selberga (\etyk{heurystyka})}\label{sec:w-z6b}
+Szkielet jest heurystyką zbudowaną \emph{post hoc} na dziewięciu formach $\zbE\cup\zbC$; zarejestrowane przed danymi są jej przewidywania dla $\zbN$ (§\ref{sec:z6b}). Tab.~\ref{tab:z6b} podaje: $r_{\rm skel}$, $r$ z~danych, $P(d_{\rm skel}<\frac14)$, $z_{\cos}=\langle\cos2\pi\varphi\rangle\sqrt{2n}$ ($\varphi=t/t_1\bmod1$, po parach poza prostą: statystyka skupienia par przy wielokrotnościach $t_1$), $t_1=\pi\sqrt{|D|}$, wysokość pierwszej pary poza prostą $t_{{\rm off},1}$ i~liczbę par poniżej okna $n_<$.
+\begin{table}[t]
+\centering\tabpocz
+\caption{Heurystyka szkieletu. $r_{\rm skel}$ -- $r$ zer szkieletu $S$; $r$ -- dane; $P_{\rm skel}=P(d_{\rm skel}<\frac14)$ (ciąg niezależny: $0.50$); $z_{\cos}$ -- statystyka skupienia par przy wielokrotnościach $t_1$ (tekst); $t_1=\pi\sqrt{|D|}$; $t_{{\rm off},1}$ -- wysokość pierwszej pary poza prostą w~danych; $n_<$ -- liczba par poniżej okna $t_1\pm2t_1^{1/3}$. Grupy: $\zbE\cup\zbC$ (trening), $-35$, $\zbN$ (test). Wartości $P_{\rm skel}$ dla form $-51,\dots,-5460$ z~plików tekstowych (2 cyfry).}\label{tab:z6b}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{@{}rcccccccc@{}}
+\toprule
+$D$ & $h$ & $r_{\rm skel}$ & $r$ & $P_{\rm skel}$ & $z_{\cos}$ & $t_1$ & $t_{{\rm off},1}$ & $n_<$ \\
+\midrule
+\input{tabele/z6b}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+Wyniki zarejestrowanych klauzul (zbiór: $\zbN$ bez $-35$, 11 form, poza Z6b-2 i~Z6b-4): \textbf{Z6b-1} (pierwsza para poza prostą w~oknie $t_1\pm2t_1^{1/3}$, żadnej wcześniej): spełnione na 10 z~11 form; niespełnione dla $-5460$ ($t_{{\rm off},1}=700.0$ wobec $t_1=232.1$), jednej formy -- próg odrzucenia $U$ to dwie formy. \textbf{Z6b-2} (Spearman): $\rho_f=-0.909$ ($f\sim\log|D|$, próg $\le-0.7$) i~$\rho_{P(d<1/4)}=+0.950$ (próg $\ge+0.7$) na 21 formach -- spełnione. \textbf{Z6b-3}: wartości orientacyjne, nie progi (tab.~\ref{tab:z6b}). \textbf{Z6b-4} ($z_{\cos}>0$ łącznie, Stouffer $\ge2$ dla form z~$t_1\ge30$, 10 form): Stouffer $+5.38$ -- spełnione (10 form obejmuje $-91$, dla której $t_1=\pi\sqrt{91}=29.97<30$, w~tabeli zaokrąglone do $30.0$; bez niej Stouffer $=+5.20$). Test Spearmana Z6b-2 na 21 formach obejmuje formy, na których zbudowano heurystykę, więc nie jest testem wyłącznie na danych nieobejrzanych. \textbf{Z6b-5$'$} (spadek $P_{\rm skel}$ z~$t$ dla $-280$, $-420$, $-660$, $-5460$): bez rozstrzygnięcia (nie policzono). Pozostałe klauzule warunku odrzucenia $U(\mathrm{Z6b})$: $-5460$ nie ma par poza prostą w~$(0,220)$ ($t_{{\rm off},1}=700.0$), a~$P_{\rm skel}=0.89$ dla $-660$ i~$0.99$ dla $-5460$ (próg $0.80$); żadna z~tych klauzul nie zachodzi (wartości z~tab.~\ref{tab:z6b}; skrypt analityczny nie wydał dla nich werdyktu). Wniosek: \emph{mechanizm szkieletu nie został odrzucony}, co nie jest dowodem mechanizmu; Z6b pozostaje \etyk{heurystyką}. Wzrost $t_{{\rm off},1}$ względem $t_1$ dla $-5460$ ($700.0$ wobec $232.1$) jest największą rozbieżnością z~przewidywaniem.
+
+\subsection{Pasmo $(10^3,10^4]$: dwie formy eksploracyjne}\label{sec:w-wys}
+Dla $D=-20$ i~$D=-24$ (zbiór $\zbE$) mamy certyfikaty do $T=10^4$ (prostokąt $[1-\sigR,\sigR]\times[0.05,10^4]$). Tab.~\ref{tab:wys} podaje statystyki pasma $\Im s\in(10^3,10^4]$, liczone jak w~§\ref{sec:stat} (ten sam model M1-RM; drugi przebieg skryptu analitycznego z~19.12.2026). Status: \etyk{numeryczne} z~certyfikatem Arb, \emph{jedna} implementacja: bez drugiej implementacji w~PARI/GP i~bez pliku testowego narzędzia pomocniczego (kontrola odtworzenia z~§\ref{sec:infra} jest tu niewykonalna); zgodność listy zer z~dziennikiem zachodzi, a~liczby $N_{\rm tot}$ i~$N_{\rm off}$ z~tab.~\ref{tab:zliczenia} i~tab.~\ref{tab:wys} sumują się do wartości dla całego prostokąta do $10^4$. To dane \emph{eksploracyjne, opisowe}: zbiór $\zbE$ nigdy nie jest testem, a~żadna zarejestrowana klauzula nie jest tu rozstrzygana (niżej).
+\begin{table}[t]
+\centering\tabpocz
+\caption{Pasmo $(10^3,10^4]$ dla $D=-20$, $-24$ ($\zbE$; opisowo, jedna implementacja). $N_{\Re s>1}$ -- zera z~$\Re s>1$, $\rho_k$ -- ich położenia (część rzeczywista $+$ część urojona $\cdot i$; pudełko certyfikatu o~półboku $10^{-5}$); wiersz z~przedziałem $[0.05,10^4]$ -- sumy z~dziennika dla całego prostokąta. Dalej: $f$, $\sigma_{z2}$, $\fRM$, $\Delta$, $z$ jak w~tab.~\ref{tab:odsetek}; $r$, $\rRM$, $\kappa$ ($\pm\sigma_{z2}$), $z$, $z_{\rm AC}$ jak w~tab.~\ref{tab:odstepy}; $\mathrm{med}(y)\,/\,\mathrm{med}_{\rm RM}$ -- mediana $y$ w~danych i~w~M1-RM; KS wobec M1-RM: $D_{\rm KS}$, $p$ i~kierunek ($\rightarrow$: $y$ w~danych większe niż w~modelu).}\label{tab:wys}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & $D=-20$ & $D=-24$ \\
+\midrule
+\input{tabele/wys}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{Zera z~$\Re s>1$.} Dla $-20$ lista zawiera dwa zera z~$\Re s>1$, $\rho_1$ i~$\rho_2$ w~tab.~\ref{tab:wys} (z~odbiciami w~$\Re s<0$); każde leży w~pudełku certyfikatu o~półboku $10^{-5}$ rozłącznym z~prostą $\Re s=1$. Są to pierwsze zera z~$\Re s>1$ w~projekcie: w~prostokątach do $T=10^3$ (23 formy) takich zer nie było (§\ref{sec:w-zlicz}). Dla $-24$ w~paśmie brak takich zer. Zera te nie przeczą twierdzeniu Davenporta i~Heilbronna (asymptotycznemu, według \cite{BG11}), ale dwa zera do wysokości $10^4$ nie są jego testem.
+\paragraph{Odsetek, odstępy, rozkład $y$.} Dla obu form $f$ jest większe niż $\fRM$ ($\Delta>0$), jak w~paśmie $(10^2,10^3]$ (tab.~\ref{tab:odsetek}), lecz z~mniejszym błędem. Statystyka $\kappa$ jest dodatnia dla obu form i~mniejsza niż w~paśmie $(10^2,10^3]$ (tab.~\ref{tab:odstepy}); dla $-20$ przy $\sigma_{\rm AC}$ wartość $z_{\rm AC}$ jest poniżej $3$. Mediana $y$ jest większa niż w~modelu dla obu form (kierunek jak w~tab.~\ref{tab:y} dla tych form w~paśmie $(10^2,10^3]$).
+\paragraph{Klauzule zarejestrowane.} $U(\mathrm{P1a})$, $U(\mathrm{P2})$(b),(c), klauzula $T$ w~$U(\mathrm{P4})$ i~$U(\mathrm{P7})$ wymagają form potwierdzających, albo form o~$|D|\ge120$, albo co najmniej trzech form z~danymi do $10^4$; mamy dwie formy eksploracyjne o~$|D|<120$, więc te klauzule pozostają \emph{bez rozstrzygnięcia} (brak danych).
+\paragraph{P9(6).} Tab.~\ref{tab:wys-p9} zestawia $\kappa$ z~obu pasm (liczby z~tab.~\ref{tab:odstepy} i~tab.~\ref{tab:wys}); różnicę i~$z$ policzono osobno z~tych opublikowanych liczb ($\sigma^2=\sigma_1^2+\sigma_2^2$, błędy $\sigma_{z2}$), nie narzędziem analitycznym. Dla $-20$ i~$-24$ nierówność $\kappa(10^3,10^4]\ge\kappa(10^2,10^3]-3\sigma$ zachodzi (różnica jest ujemna, lecz powyżej $-3\sigma$); dla $-84$ nie ma certyfikatu do $10^4$, więc klauzula jako całość pozostaje \emph{bez rozstrzygnięcia} (2 z~3 form).
+\begin{table}[t]
+\centering\tabpocz
+\caption{P9(6): $\kappa_1$ -- $\kappa$ w~paśmie $(10^2,10^3]$, $\kappa_2$ -- w~paśmie $(10^3,10^4]$ (oba $\pm\sigma_{z2}$); $\sigma=\sqrt{\sigma_1^2+\sigma_2^2}$, $z=(\kappa_2-\kappa_1)/\sigma$, $\checkmark$: $\kappa_2\ge\kappa_1-3\sigma$. Rachunek z~opublikowanych liczb tab.~\ref{tab:odstepy} i~\ref{tab:wys}. Dla $-84$ brak certyfikatu $T=10^4$.}\label{tab:wys-p9}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+$D$ & $\kappa_1$ & $\kappa_2$ & $\kappa_2-\kappa_1$ & $\sigma$ & $z$ & $\checkmark$ \\
+\midrule
+\input{tabele/wys_p9_6}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Poziom 3: formy niewymierne i~$h=3$}\label{sec:w-p3b}
+Ewaluator poziomu 3 ma status \etyk{szkic}, więc wyniki tych form (P5, P8, P6) są wyłącznie \etyk{numeryczne}, bez certyfikatu w~sensie rygoru, i~nie są podstawą żadnego wniosku. Obliczono: P8 -- trzy formy $h=3$ do $T=400$ ($D=-23,-31,-59$; potwierdzenie PARI) oraz forma $(1,0,14)$, $D=-56$ ($h=4$, cykliczna grupa klas), bez wyniku (awaria FLINT: \cyt{Unable to allocate memory}); P5 -- pięć form niewymiernych do $T=400$ ($\sqrt2$, $\sqrt3$, $\varphi$, $e$, $\pi$) oraz jedna bez wyniku (ten sam wyjątek, $\sqrt[3]2$); P6 -- $\Z^3$ jedną implementacją (PARI). Liczby w~dodatku~\ref{app:poz3}. Klauzule P5, P6 i~P8 pozostają bez rozstrzygnięcia.
+
+\subsection{Zestawienie werdyktów klauzula po klauzuli}\label{sec:w-werd}
+Tab.~\ref{tab:werdykty} zestawia zarejestrowane klauzule z~ich stanem. Dla wierszy \emph{U} \cyt{spełnione} znaczy: zaszło zdarzenie nieoczekiwane (warunek obalenia przewidywania), \cyt{niespełnione}: nie zaszło (w~ocenionym paśmie). Dla wierszy \emph{P} znaczy: spełniono zarejestrowane przewidywanie. \cyt{Bez rozstrzygnięcia} oznacza brak danych (głównie pasmo $(10^3,10^4]$).
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.07\textwidth}p{0.47\textwidth}p{0.40\textwidth}@{}}
+\caption{Klauzule zarejestrowanych pytań i~ich stan na 19.12.2026 (pasmo $(10^2,10^3]$, 23 formy, $T=10^3$; pasmo $(10^3,10^4]$ tylko dla $-20$, $-24$, §\ref{sec:w-wys}). Symbol: P -- przewidywanie, U~-- warunek \cyt{nieoczekiwanego}. Liczby jak w~§\ref{sec:w-p1a}--§\ref{sec:w-z6b}.}\label{tab:werdykty}\\
+\toprule
+Typ & Klauzula (skrót) & Stan i~wartości \\
+\midrule
+\endfirsthead
+\toprule
+Typ & Klauzula (skrót) & Stan i~wartości \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+U~& P1a: liczba zer w~pasach $\Re\rho>\sigma_1$ poza $3\sigma$ modelu na $\ge3$ formach, albo nachylenie $\ne0$, albo brak zer Davenporta--Heilbronna ($T\le10^4$) & \textbf{bez rozstrzygnięcia} (wymaga $N_{\rm off}(T)$ do $10^4$ na $\ge3$ formach; do $10^4$ tylko $-20$, $-24$ ze zbioru $\zbE$, tab.~\ref{tab:wys}; opis w~pasmie $(10^2,10^3]$: tab.~\ref{tab:p1a}) \\
+P & P1b: odsetek poza prostą wobec M1-RM; porządek $f$ malejący z~$|D|$ & \textbf{opis} (tab.~\ref{tab:odsetek}); pasmo $(10^3,10^4]$ tylko dla $-20$, $-24$ (tab.~\ref{tab:wys}) \\
+U~& P2(a): KS $p<10^{-3}$ po Bonferronim $m=6$ na $\ge3$ formach $h=2$ w~tym samym kierunku & \textbf{niespełnione}: tylko $-148$ ($p_{\rm Bonf}=2.1\cdot10^{-12}$); $-40$, $-52$: $p_{\rm Bonf}=1.0,0.67$ \\
+U~& P2(b): kwartyle $y$ różne między pasmami $(10^2,10^3]$ i~$(10^3,10^4]$ poza $3\sigma$ & \textbf{bez rozstrzygnięcia} (brak form potwierdzających z~danymi do $10^4$; opis $-20$, $-24$: tab.~\ref{tab:wys}) \\
+U~& P2(c): dla $|D|\ge120$ mediana $y$ malejąca z~$T$ poza $3\sigma$ & \textbf{bez rozstrzygnięcia} (brak form $|D|\ge120$ z~danymi do $10^4$) \\
+U~& P3: $P(d>\frac12)>0.10$ na $\ge3$ formach $\zbC$, albo KS $p<10^{-3}$ na $\ge3$ formach $h=2$ & \textbf{niespełnione}: $P(d>\frac12)=0$ na wszystkich 6 formach $\zbC$; $p_{\rm KS}=0.88,1.0,0.053$ \\
+U~& P4, klauzula $r$: $|r-\rRM|>3\sigma_{z2}$, ten sam kierunek, $\ge3$ formy $h=2$ $\zbC$ & \textbf{niespełnione}: tylko $-148$ (z~$\sigma_{\rm AC}$: żadna); Holm w~rodzinie P4 $h=2$: $p_{\rm Holm}=0.43,0.48,8.4\cdot10^{-4}$ \\
+U~& P4, klauzula $P(s<\frac12)$: poza $3\sigma$ (bootstrap blokowy) & \textbf{spełnione} dla $-840$: $0.0617$ wobec $0.0969$ ($z=-7.2/-5.8/-6.6$ dla bloków 100/50/25, dwumianowe $-6.7$); pozostałe formy $\zbC$: przy największym z~błędów $|z|<3$ (najbliżej $-148$: bloki $-2.6/-3.2/-3.2$, dwumianowe $-2.5$) \\
+U~& P4, klauzula $T$: $r$ malejące z~$T$ dla $|D|\ge120$ & \textbf{bez rozstrzygnięcia} (brak form $|D|\ge120$ z~danymi do $10^4$) \\
+U~& P7(a), (b): odsetek na prostej rosnący z~$T$ / poniżej $1-\fRM-0.05$ w~$(10^3,10^4]$ & \textbf{bez rozstrzygnięcia} (do $10^4$ tylko dwie formy eksploracyjne, tab.~\ref{tab:wys}); opis w~$(10^2,10^3]$: żadnej istotnej zmiany \\
+P & P9(1): $h=8$, $\kappa>0.05$ i~$r>0.600$ na $-420$, $-660$ & \textbf{niespełnione}: $-420$: $r=0.5865$ ($\kappa=+0.0549$); $-660$: $r=0.6126$ ($\kappa=+0.0790$) \\
+P & P9(2): $h=16$, $\kappa(-5460)>\kappa(-420),\kappa(-660)$, $r(-5460)>r(-840)$ & \textbf{spełnione}: $\kappa=+0.2145$, $r=0.7636>0.6404$ \\
+P & P9(3): $h=2$, Stouffer $\ge3$, $\bar\kappa\in[0.005,0.025]$ & \textbf{niespełnione}: Stouffer $+0.58$ ($\sigma_{\rm AC}$: $+0.44$); $\bar\kappa=+0.0015\pm0.0030$ \\
+P & P9(4): $h=4$, $\bar\kappa\in[-0.01,0.03]$ & \textbf{spełnione}: $\bar\kappa=+0.0160\pm0.0031$ \\
+P & P9(5): zależność od $|D|$ przy ustalonym $h$ & \textbf{opis} (tab.~\ref{tab:odstepy}) \\
+P & P9(6): trwałość $\kappa$ w~$(10^3,10^4]$ dla $-20$, $-24$, $-84$ & \textbf{bez rozstrzygnięcia} (2 z~3 form): dla $-20$, $-24$ nierówność zachodzi (tab.~\ref{tab:wys-p9}); $-84$ bez certyfikatu $T=10^4$ \\
+P & P9(7): mechanizm $\mathrm{M2}$ na $-148$, $-228$, $-840$ & \textbf{bez rozstrzygnięcia} ($5/5$, $4/5$, $0/5$ losowań z~certyfikatem) \\
+P & P9(7$'$): mechanizm $\mathrm{M2}'$ na $-148$, $-228$, $-840$ & \textbf{szkielet wystarcza} dla $r$ ($z=-1.28,-1.30,+0.52$); $\mathrm{M2}'$ nie odtwarza $f_{\rm pas}$ \\
+U~& P9: $r\le\rRM$ na $\ge2$ formach $h=2$ $\zbN$, albo $\kappa\le0$ na formie $h\ge8$, albo $r(-5460)<r(-840)$ poza $3\sigma$ & \textbf{spełnione} (dosłownie): $r\le\rRM$ dla $-35$, $-91$ ($z=-1.40,-0.25$) \\
+P & Z6b-1: pierwsza para w~$t_1\pm2t_1^{1/3}$, żadnej wcześniej (11 form) & \textbf{spełnione na 10 z~11}; niespełnione: $-5460$ ($t_{{\rm off},1}=700.0$, $t_1=232.1$) \\
+P & Z6b-2: $\rho_f\le-0.7$ i~$\rho_{P}\ge+0.7$ (21 form) & \textbf{spełnione}: $-0.909$, $+0.950$ \\
+P & Z6b-3: wartości orientacyjne & \textbf{opis} \\
+P & Z6b-4: $z_{\cos}>0$ łącznie (Stouffer $\ge2$, 10 form) & \textbf{spełnione}: $+5.38$ \\
+P & Z6b-5$'$: $P_{\rm skel}$ maleje z~$t$ dla 4 form & \textbf{bez rozstrzygnięcia} \\
+U~& $U(\mathrm{Z6b})$: Z6b-1 na $\ge2$ formach, albo $-5460$ z~$\ge2$ parami w~$(0,220)$, albo $|\rho|<0.5$ w~Z6b-2, albo $P_{\rm skel}<0.80$ dla $-660$ lub $-5460$, albo Z6b-5$'$ na $\ge2$ z~4 & \textbf{nie zachodzi} w~czterech klauzulach ocenionych; Z6b-5$'$ bez rozstrzygnięcia \\
+\end{longtable}}
+
+\section{Dyskusja}\label{sec:disc}
+Poniższe uwagi oddzielają to, co pokazują dane (\etyk{numeryczne}), od interpretacji (\etyk{heurystyka}); interpretacje nie są twierdzeniami.
+
+\subsection{Model niezależnych składowych: zakres stosowalności}
+Model M1-RM (§\ref{sec:model}) jest lokalny: zakłada niezależność składowych rodzajowych i~opisuje zera w~odległości rzędu średniego odstępu od prostej. W~badanym zakresie odtwarza on w~przybliżeniu $f$ i~$r$ dla form o~małych $|D|$ (ale nie rozkład $y$, odrzucany testem KS dla kilku z~nich, tab.~\ref{tab:y}): dla $|D|\le84$ różnice $\Delta=f-\fRM$ i~$\kappa=r-\rRM$ są niewielkie (kilka setnych dla $f$, nie więcej niż $0.03$ dla $\kappa$; tab.~\ref{tab:odsetek}, \ref{tab:odstepy}), choć $\Delta$ jest dla $-20$, $-24$, $-35$ dodatnia o~$2.6$--$3.5\sigma_{z2}$, a~przy mniejszym błędzie bootstrapowym jeszcze bardziej (§\ref{sec:w-p1b}). Dla $|D|\ge148$ model systematycznie przeszacowuje odsetek zer poza prostą (od $z=-3.5$; dla $-5460$ $z\approx-16$ z~błędem liczonym pod modelem, §\ref{sec:w-p1b}) i~niedoszacowuje sztywności zer na prostej ($\kappa>0$ o~ponad $3\sigma_{z2}$ dla siedmiu z~dziewięciu form $|D|\ge148$, a~dla $|D|\ge228$ dla wszystkich sześciu; wniosek dla $-148$ zależy od wyboru błędu, §\ref{sec:w-p4}). Dla największego $|D|$ w~próbie ($-5460$, $h=16$) w~paśmie $(10^2,10^3]$ są tylko dwie pary poza prostą wobec ok.~267 par w~modelu, a~$r=0.7636$. Wniosek: w~zakresie $T\le10^3$ zarejestrowany z~góry model M1-RM nie opisuje poprawnie odsetka zer poza prostą dla form o~$|D|\ge148$, a~sztywności zer na prostej dla większości z~nich; przewidywania asymptotyczne modelu (dla $T\to\infty$ przy ustalonym $D$) nie są testowane, bo dla $D=-5460$ wysokość $10^3$ to jedynie $\approx4.3\,t_1$ ($t_1=\pi\sqrt{|D|}\approx232$).
+
+\subsection{Zależność od $|D|$ i~od $h$}
+Dla form z~jedną klasą na rodzaj $h$ rośnie z~$|D|$ (tab.~\ref{tab:zbiory}), więc dane nie rozdzielają wpływu tych dwóch zmiennych. Zależność od $|D|$ (a~nie od $h$ jako takiego) była heurystyką zbudowaną \emph{post hoc} na zbiorach $\zbE\cup\zbC$ (§\ref{sec:rej}); nowa próbka $\zbN$ jest pierwszym testem z~danymi wcześniej nieobejrzanymi. Zarejestrowane przewidywania liczbowe dla stałych granicznych (P9(1), P9(3)) nie spełniły się, a~pozostałe przewidywania tej samej serii (P9(2), jakościowe; P9(4), szeroki przedział) tak. Zgodnie z~tym nie formułujemy hipotezy o~granicznych stałych. Warunek $U(\mathrm{P9})$ jest spełniony w~brzmieniu zarejestrowanym (bez progu istotności), dosłownie przez dwie formy $h=2$ ($-35$, $-91$; odchylenia w~granicach $1.4\sigma_{z2}$); merytorycznie dla $h=2$ obowiązuje P9(3) (Stouffer $+0.58$): brak nadwyżki $\kappa$. Rejestracji nie zmieniono i~progu nie dopisano po fakcie. Obserwacja, że $\kappa$ rośnie z~$|D|$ i~że $f$ maleje z~$|D|$, wymaga sprawdzenia na wyższych $T$ i~na formach spoza dotychczasowej próbki.
+
+\subsection{Mechanizm: surogaty i~szkielet}
+Reguła (7$'$) pokazuje, że surogat zachowujący szkielet Chowli--Selberga i~zrywający korelacje części Bessela ze szkieletem (przesunięciem o~jedno $\tau$) odtwarza nadwyżkę $r$ na trzech formach decyzyjnych w~granicach $3\sigma$; jest to zgodne z~tym, że do uzyskania nadwyżki sztywności zer na prostej wystarcza szkielet (zera funkcji $2|T|\cos(\theta_Q+\arg\zeta(1+2it))$ prawie regularne, $r_{\rm skel}\approx0.84$--$0.88$), bez korelacji części Bessela ze szkieletem. Test jest jednak słaby: dla $-148$ i~$-228$ próg $3\sigma\approx0.025$--$0.03$ przekracza samo $\kappa$ ($+0.0223$, $+0.0255$), więc reguła nie odróżniłaby $\kappa'_{\rm sur}=\kappa$ od $\kappa'_{\rm sur}=0$ (zwykły M2 też odtwarza $r$ na $-148$, $z=+0.93$); informatywna jest tylko forma $-840$. Ten sam surogat \emph{nie} odtwarza odsetka zer poza prostą (ma ich więcej niż $Z_Q$, $z(f_{\rm pas})$ od $-4.27$ do $-10.00$): niedobór zer poza prostą jest więc, według tej obserwacji, związany z~koherencją części Bessela ze szkieletem, czyli z~własnością arytmetyczną $Z_Q$, a~nie ze szkieletem samym. Zastrzeżenie: przesunięcie o~$\tau$ liczy część Bessela na wysokości $t+\tau$, gdzie jej moc jest większa, co samo może zwiększać $f_{\rm pas}$. To interpretacja \etyk{heurystyczna} (reguła (7$'$) dotyczy tylko $r$; reguła (7), M2 zwykłe, nie ma werdyktu). Heurystyka Z6b (§\ref{sec:z6b}) przewidywała kierunek odchyleń, ich wzrost z~$|D|$, położenie pierwszej pary poza prostą w~oknie $t_1\pm2t_1^{1/3}$ (10 z~11 form) i~skupienie par przy wielokrotnościach $t_1$ (Stouffer $+5.38$); jej jedyne niespełnione przewidywanie dotyczy formy o~największym $|D|$ ($-5460$: $t_{{\rm off},1}=700.0$ wobec $t_1=232.1$) i~nie wystarcza do odrzucenia mechanizmu według zarejestrowanego warunku. Test Z6b-5$'$ (zależność od $t$) nie został wykonany, więc wniosek o~mechanizmie w~funkcji wysokości jest otwarty.
+
+\subsection{Odniesienie do literatury}
+Twierdzenia \cite{Lee14,GL17,Lam21} dotyczą pasów $\Re s>\sigma_1$ o~ustalonym $\sigma_1>\frac12$; nasze zliczenia w~pasach $\sigma_1\ge0.6$ (tab.~\ref{tab:p1a}) ani ich nie potwierdzają, ani im nie przeczą (niedobór zer dla $\sigma_1=0.6$ na 8 z~9 form, poza $3\sigma$ tylko dla $-120$; niedobór jest systematyczny i~może odzwierciedlać efekty skończonego $T$ albo obcięcie iloczynu w~M1-BJ); przy $T\le10^3$ nie ma to mocy testu. Reżim $\Re\rho-\frac12\asymp1/\log T$, którego dotyczy nasz odsetek $f$, jest poza zakresem \cite{Lee20,LL24} (sięgają pasa $\frac12+(\log T)^{-\theta}$, $\theta<1$ \cite{Lee20}, oraz $\frac12+1/G(T)$ z~$G(T)\le(\log T)^{\nu}$, $\nu<1/159$ \cite{LL24}, z~dodatkowymi założeniami opisanymi w~tych pracach). Przewidywanie Bogomolnego i~Leboeufa \cite{BL94} (zera kombinacji $L$-funkcji o~różnych charakterach zachowują się jak superpozycja niezależnych układów GUE) nie jest bezpośrednio porównywalne z~naszą statystyką: superpozycja dwóch niezależnych ciągów GUE daje $r\approx0.42$, a~zera na prostej form $h=2$ o~$|D|\le123$ mają $r=0.49$--$0.53$, zgodnie z~M1-RM ($\rRM=0.50$--$0.51$; zera sumy składowych leżące na prostej), a~nie z~superpozycją; dla dużych $|D|$ zera na prostej są sztywniejsze niż w~obu modelach. Przewidywanie to dotyczy granicy $T\to\infty$ przy hipotezach arytmetycznych, więc nie jest tym samym testem. Wynik Rezvyakovej \cite{Rez26} (dodatni odsetek zer na prostej) jest zgodny z~tym, że $f$ jest małe dla dużych $|D|$, ale dane do $T=10^3$ nie mówią nic o~asymptotyce. Zjawisko \cyt{zlewania się dwóch zer krytycznych i~narodzin pary poza prostą} \cite{BST22,LS06} jest jakościowo zgodne ze szkieletem, ale szkielet nie jest tamtymi konstrukcjami. Klauzula Z6b-1 (brak pary poza prostą poniżej okna wokół $t_1$) jest zgodna z~twierdzeniem Starka \cite{Sta67}, które dla dużego $k$ wyklucza zera nierzeczywiste poza prostą dla $|t|\le\sqrt{|D|}$, i~rozszerza je numerycznie; podobnie nadwyżka sztywności dla dużych $|D|$ ma odpowiednik w~ograniczonej wariancji liczby zer Fujiiego dla $T\le k$ \cite{Fuj94}. Nasze pasmo $(10^2,10^3]$ leży powyżej $2k$ dla wszystkich 23 form ($\sqrt{5460}\approx73.9$), czyli poza zakresem tych twierdzeń.
+
+\subsection{Co dalej}
+Rozstrzygnięcie klauzul zależnych od wysokości wymaga certyfikatów do $T=10^4$ dla form zbioru potwierdzającego i~dla $-84$, drugiej implementacji tych przebiegów oraz analizy pasma $(10^3,10^4]$ tych form (dla $-20$, $-24$ jest ona tylko opisowa, §\ref{sec:w-wys}); doprowadzenie reguły (7) do końca wymaga certyfikatów dla $-228$ (jedno losowanie) i~$-840$ (pięć losowań). Koszt: certyfikat $T=10^3$ dla $-840$ trwał ok.~40~h na jednym procesie, a~dla $T=10^4$ dla $-20$ i~$-24$ ok.~$2\cdot10^5$ s na proces scalający (po przebiegu w~częściach).
+
+\section{Ograniczenia}\label{sec:ogr}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \textbf{Brak weryfikacji przez człowieka.} Żaden dowód, wyprowadzenie, fragment kodu, wynik numeryczny ani tekst pracy nie został sprawdzony przez człowieka, a~autor zdecydował, że takiego sprawdzenia nie będzie. Recenzje kodu i~rozumowań wykonywali wyłącznie niezależni agenci AI. \cyt{Certyfikat} oznacza rygor arytmetyki przedziałowej programu przy założeniach (Z1)--(Z3) dodatku~\ref{app:cert}, a~nie dowód sprawdzony przez człowieka.
+\item \textbf{Wysokość.} Wszystkie 23 formy są liczone do $T=10^3$; certyfikaty $T=10^4$ istnieją tylko dla $D=-20$ ($N_{\rm tot}=25052$, $N_{\rm on}=18316$, $N_{\rm off}=6736$) i~$D=-24$ ($25344$, $18700$, $6644$), bez drugiej implementacji i~bez pliku testowego narzędzia pomocniczego, a~pasmo $(10^3,10^4]$ tych dwóch form opisano tylko jako dane eksploracyjne (§\ref{sec:w-wys}); $D=-84$ nie ma certyfikatu $T=10^4$. Skutek: bez rozstrzygnięcia pozostają $U(\mathrm{P1a})$, $U(\mathrm{P2})$(b),(c), klauzula $T$ w~$U(\mathrm{P4})$, $U(\mathrm{P7})$, P9(6) (2 z~3 form) i~Z6b-5$'$ (tab.~\ref{tab:werdykty}). Tej luki nie da się uzupełnić z~posiadanych danych.
+\item \textbf{Druga implementacja.} PARI/GP potwierdza listy dla 21 form $h\ge2$ w~trybie weryfikacji listy Arb (winding liczony niezależnie, położenia z~Newtona startującego od wartości Arb); przy $T\le400$ służył też do odkrywania zer. Formy $h=1$ i~surogaty mają tylko certyfikat Arb. Naiwne \texttt{lfunzeros} pomija bliskie pary zer, dlatego nie służy do zliczania.
+\item \textbf{Model zerowy.} M1-RM jest modelem lokalnym bez szkieletu, z~błędem Monte~Carlo ($10^4$ próbek na komórkę); wybór $n_i=\mathrm{round}\log(t|d_i|/2\pi)$ jest konwencją modelu. M1-BJ jest liczony przez obcięty iloczyn Eulera. Wnioski o~modelu dotyczą zakresu $T\le10^3$ i~nie wynikają z~nich przewidywania asymptotyczne.
+\item \textbf{Błędy statystyczne.} $\sigma_{z2}$ zakłada niezależność ciągu $r_i$ (zaniża błąd o~12--37\%) i~niezależność par (dla $f$); stosujemy też $\sigma_{\rm AC}$ i~bootstrap po blokach. Werdykt zależny od wyboru błędu (klauzula $r$ w~$U(\mathrm{P4})$ dla $-148$; klauzula $P(s<\frac12)$ dla $-148$) jest oznaczony w~tekście. Narzędzie analityczne wydaje 27 werdyktów w~rodzinach o~różnej liczbie form; korektę Holma stosujemy w~rodzinach określonych w~rejestracji, a~klauzula $P(s<\frac12)$ w~$U(\mathrm{P4})$ została zarejestrowana bez liczby form.
+\item \textbf{Elementy \emph{post hoc}.} Efekt $\kappa>0$ na $\zbE\cup\zbC$, jego zależność od $|D|$ i~heurystyka szkieletu powstały po obejrzeniu danych; testem zarejestrowanym przed danymi jest dopiero nowa próbka $\zbN$ (przewidywania P9 i~Z6b). Dobór wartości granicznych w~P9(1), P9(3) oparto na poprzednich danych i~okazał się niedokładny.
+\item \textbf{Zmienne zakłócające.} Przy jednej klasie na rodzaj $|D|$ i~$h$ są silnie skorelowane; dane nie rozdzielają ich wpływu. Zbiór $\zbN$ zawiera po jednej formie $h=16$ i~tylko dwie formy $h=8$.
+\item \textbf{Surogaty.} Reguła (7) nie ma werdyktu ($-148$: 5/5, $-228$: 4/5, $-840$: 0/5 losowań z~certyfikatem; losowanie $-148$ o~ziarnie 4 zakończyło się bez certyfikatu i~zastąpiono je ziarnem 6, decyzja oparta wyłącznie na statusie certyfikatu). Generator przesunięć $\tau$ w~trybie M2 ma wadę: $\tau_2(s)=\tau_1(s+1)$, tzn.\ 6 różnych wartości zamiast 10 w~pięciu losowaniach (poprawione tylko w~$\mathrm{M2}'$). Zliczenie zer surogatów odnosi się do prostokąta $[-2,3]\times[0.05,T]$ jako konwencji (bez dowodu braku zer poza nim), bez drugiej implementacji.
+\item \textbf{Poziom 3.} Ewaluator form niewymiernych i~$h=3$ opiera się na oszacowaniach ze statusem \etyk{szkic}; wyniki do $T=400$ mają status \etyk{numeryczne}; dwie formy (forma $(1,0,14)$, $D=-56$, oraz $m^2+\lambda^2n^2$ z~$\lambda^2=\sqrt[3]{2}$) bez wyniku z~powodu wyjątku pamięci FLINT, którego przyczyny nie ustalono.
+\item \textbf{Zakres.} Formy główne o~wyróżniku fundamentalnym z~jedną klasą na rodzaj; 23 formy; żadna z~nich nie ma $h=3$. Nie dotyczy to wyników o~zerach $\zeta$ (praca nie dotyczy RH ani GRH).
+\item \textbf{Literatura.} Dane bibliograficzne pozycji DH36, BH95, CS49 i~CS67 sprawdzono w~Crossref i~zbMATH Open, a~pozycji Hol79 w~zbMATH Open i~OpenAlex (numer zeszytu i~identyfikator JSTOR według dodatkowego źródła internetowego). Tekstów pierwotnych DH36, BH95, CS49 i~Hol79 nie czytano (Hol79 podajemy tylko z~nazwy procedury): twierdzenia oparte na DH36 i~BH95 przytaczamy według źródła wtórnego BG11 (przeczytano §§1--2.1 oryginału rosyjskiego) i~recenzji zbMATH, a~treść CS49 znamy z~recenzji zbMATH; wzór Chowli i~Selberga czytano w~tekście pierwotnym CS67 (§1). Kilka cytowanych prac czytano tylko w~wersji arXiv lub częściowo (BG11, GL17, Rez26, Lee14). Rozkład rodzajowy $Z_Q$ (§\ref{sec:metoda}) jest faktem klasycznym podanym bez odsyłacza i~sprawdzonym numerycznie w~projekcie. Tekstów pierwotnych PT35, Kob37, Vor76, BG64, Low68, Hej87, JT45, DH36, BH95 i~Sta67 nie czytano; zdania o~nich opierają się na recenzjach i~późniejszych pracach, które je przytaczają (twierdzenie Starka za Fuj94, próg Batemana--Grosswalda za LS06). Pozycje BM08 i~Ki05 wymieniono wyłącznie jako prace pokrewne.
+\item \textbf{Infrastruktura.} Część przebiegów wykonano na wynajętym serwerze (zakończono 19.12.2026); pliki wyników zachowano lokalnie, binarki o~identycznych sumach kontrolnych, regresja bit w~bit przed startem.
+\end{enumerate}
+
+\section{Wnioski}\label{sec:wnioski}
+Poniższe wnioski dotyczą 23 form i~$T\le10^3$ (poza (6): dwie formy do $T=10^4$); wszystkie mają status \etyk{numeryczne} (z~certyfikatem arytmetyki przedziałowej programu dla zer, z~błędem Monte~Carlo dla modelu) i~nie zostały sprawdzone przez człowieka.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item Zliczenie zer w~prostokątach $[1-\sigR,\sigR]\times[0.05,10^3]$ domknięto z~certyfikatem dla 23 form: \sumNtot{} zer, z~czego \sumNoff{} poza prostą i~żadnego z~$\Re s>1$ w~tych prostokątach; dla form $h\ge2$ zgodnie z~drugą implementacją.
+\item Zliczenia zer w~pasach $\Re s>\sigma_1$ nie przeczą twierdzeniom asymptotycznym w~sensie opisowym (niedobór dla $\sigma_1=0.6$); test zarejestrowanej klauzuli wymaga $T=10^4$ i~pozostaje bez rozstrzygnięcia.
+\item Model niezależnych składowych typu Bombieriego--Hejhala odtwarza $r$ dla małych $|D|$ (ale nie rozkład $y$: KS $p<10^{-7}$ dla $-20$, $-91$, $-115$, $-123$, $-132$; przy błędzie bootstrapowym zaniża też $f$ dla $-20$ i~$-35$), a~dla $|D|\ge148$ przeszacowuje odsetek zer poza prostą ($>3\sigma$ na wszystkich dziewięciu formach) i~niedoszacowuje $r$ (siedem z~dziewięciu form $>3\sigma_{z2}$); dla $D=-5460$ ($h=16$) $\kappa=+0.2145$, $r=0.7636$. Zarejestrowana klauzula $U(\mathrm{P4})$ dla $P(s<\frac12)$ jest spełniona dla $-840$ ($z=-5.8$ do $-7.2$).
+\item Warunek obalenia hipotezy kandydującej o~granicznych stałych (P9 $U$) został spełniony w~brzmieniu zarejestrowanym (bez progu istotności; dosłownie przez dwie formy $h=2$ z~odchyleniami w~granicach $1.4\sigma_{z2}$); takiej hipotezy nie formułujemy, a~merytorycznie dla $h=2$ obowiązuje P9(3) (Stouffer $+0.58$: brak nadwyżki $\kappa$). Zarejestrowane przewidywania P9(1) i~P9(3) nie spełniły się, P9(2) i~P9(4) tak.
+\item Surogat zachowujący szkielet Chowli--Selberga odtwarza $\kappa$ na $-148$, $-228$, $-840$ (reguła (7$'$): zgodne z~tym, że szkielet wystarcza dla $r$; informatywna tylko forma $-840$), ale nie odtwarza odsetka zer poza prostą; reguła (7) bez werdyktu. Mechanizm szkieletu (Z6b, \etyk{heurystyka}) nie został odrzucony.
+\item Klauzule wymagające $T=10^4$ pozostają nierozstrzygnięte (tab.~\ref{tab:werdykty}); opisowo, dla dwóch form eksploracyjnych w~paśmie $(10^3,10^4]$ (§\ref{sec:w-wys}): $\Delta>0$, $\kappa>0$ i~dwa zera z~$\Re s>1$ dla $-20$; nierówność P9(6) zachodzi dla $-20$ i~$-24$, a~klauzula jako całość (3 formy) pozostaje bez rozstrzygnięcia. Wyniki poziomu 3 nie są podstawą wniosków.
+\end{enumerate}
+
+\section*{Dostępność danych i~kodu}
+Listy zer (pliki \texttt{zq\_cert\_D*\_T*\_zeros.csv}), dzienniki certyfikatów i~kod źródłowy (m.in.\ \texttt{zq\_cert.c}, skrypty analizy i~generatory tabel i~rysunków tej pracy) są dostępne w~publicznym repozytorium \url{https://github.com/matmru96-droid/epstein-zeta-zeros-off-line} (kod na licencji MIT, dane i~tekst na CC BY 4.0); identyfikatora DOI nie nadano. Repozytorium nie zawiera binarnych plików stanu przebiegów ani roboczych notatek projektu.
+
+\section*{Oświadczenie o~użyciu narzędzi AI}\label{sec:ai}
+Obliczenia (program certyfikujący, skrypty analizy, generatory tabel i~rysunków), analiza wyników i~tekst tej pracy zostały przygotowane z~asystentem AI: modelami Claude Sonnet~5, Claude Fable~5.1, Claude Fable~5.2 i~Claude Opus~5.5 (Anthropic), używanymi przez narzędzie Claude Code.
+Recenzje kodu i~rozumowań w~trakcie projektu (23.10, 24.10 i~28.10.2026) wykonali wyłącznie niezależni agenci AI w~trybie tylko do odczytu; \emph{żaden człowiek} nie sprawdził kodu, wyprowadzeń, wyników ani tekstu pracy, a~autor zdecydował, że takiego sprawdzenia nie będzie. Z~tego powodu nie twierdzimy, że jakikolwiek wynik został udowodniony przez autora; słowo \cyt{certyfikat} oznacza rygor arytmetyki przedziałowej programu. % decyzja autora z 19.12.2026: sprawdzenia przez człowieka nie będzie
+
+\section*{Wkład autora, konflikt interesów, finansowanie}
+\paragraph{Wkład autora.} Mateusz Mrugała: koncepcja i nadzór nad projektem; kod, obliczenia, analiza i tekst przygotowane z asystentem AI (zob.\ Oświadczenie o użyciu narzędzi AI).
+\paragraph{Konflikt interesów.} Brak.
+\paragraph{Finansowanie.} Obliczenia wykonano na komputerze autora oraz na wynajętym serwerze (koszt wynajmu ok.\ 99.6~EUR); bez finansowania zewnętrznego.
+
+\section*{Podziękowania}
+Dla Karoliny, kobiety, która motywuje mnie każdego dnia.
+
+\input{literatura}
+
+\appendix
+
+\section{Rejestr pytań w~skrócie}\label{app:rej}
+Zestawienie zarejestrowanych pytań (przewidywanie $P$ modelu zerowego, warunek $U$ \cyt{nieoczekiwanego}). Daty: pierwsza wersja 10.10.2026; zamrożenie liczb modeli i~zbiorów 15.10.2026; P9 20.10.2026; Z6b 24.10.2026; reguła (7$'$) 28.10.2026. Brzmienia są skrócone; liczbowe wartości przewidywań i~progów zachowano tam, gdzie służą do werdyktu w~tab.~\ref{tab:werdykty}.
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.10\textwidth}p{0.36\textwidth}p{0.40\textwidth}p{0.10\textwidth}@{}}
+\caption{Rejestr pytań (skrót).}\label{tab:rejestr}\\
+\toprule
+Pytanie & Przewidywanie $P$ & Warunek $U$ & Data \\
+\midrule
+\endfirsthead
+\toprule
+Pytanie & Przewidywanie $P$ & Warunek $U$ & Data \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+P1a (pasy $\Re s>\sigma_1$) & liczba zer z~$\Re\rho>\sigma_1$ w~paśmie $(a,b]$ równa $c^+(\sigma_1)(b-a)$ z~M1-BJ & liczba zer poza $3\sigma$ modelu w~tym samym kierunku na $\ge3$ formach, albo nachylenie $N(\sigma_1;t)/t$ po blokach $10^3$ różne od zera poza $3\sigma$ na $\ge3$ formach; zera Davenporta--Heilbronna: brak choćby jednego do $T=10^4$ na formie, dla której model przewiduje $\ge10$ & 10.10, 14.10, 15.10 \\
+P1b (odsetek $f$) & $\fRM$; porządek $f$ malejący z~$|D|$ ($-120>-148>-228>-840$); żadna forma $>\fRM+0.05$ w~$(10^3,10^4]$ & (a) $\Delta>+3\sigma$ w~$(10^3,10^4]$ na $\ge3$ formach $h=2$ spośród $-20$, $-24$, $-40$, $-52$; (b) dla $|D|\ge120$ nachylenie $\Delta$ ujemne poza $3\sigma$ albo $\Delta>+3\sigma$; (c) porządek złamany na $\ge2$ parach poza $3\sigma$ (status: test/opis) & 14.10, 15.10 \\
+P2 (rozkład $y$) & dla $-40$, $-52$ kwartyle $y$ w~$0.55$--$0.75$ / $0.85$--$1.25$ / $1.3$--$1.9$ bez zmiany między pasmami; dla $|D|\ge120$ mediana $y$ rośnie z~$T$ ku $\approx1.0$ & (a) KS wobec M1-RM z~$p<10^{-3}$ po Bonferronim ($m=6$) na $\ge3$ formach $h=2$ w~tym samym kierunku; albo (b) kwartyle różne między pasmami poza $3\sigma$; albo (c) $|D|\ge120$: mediana $y$ malejąca z~$T$ poza $3\sigma$ & 10.10, 15.10 \\
+P3 (przecięcia składowych) & M1-RM; dla $h=2$ statystyka niemal tautologiczna & $P(d>\frac12)>0.10$ na $\ge3$ formach $\zbC$, albo KS $p<10^{-3}$ wobec modelu na $\ge3$ formach $h=2$ & 10.10, 15.10 \\
+P4 (odstępy) & M1-RM: $r_{\rm RM}$ dla $h=2$ i~małych $|D|$ $0.50$--$0.53$ bez trendu; dla $|D|\ge120$ bliżej superpozycji $h$ niezależnych GUE, rosnące z~$T$ (obalone w~treningu) & $|r-\rRM|>3\sigma_r$ w~tym samym kierunku na $\ge3$ formach $h=2$; albo $P(s<\frac12)$ poza $3\sigma$ (bootstrap blokowy); albo $|D|\ge120$: $r$ malejące z~$T$ poza $3\sigma$ & 10.10, 15.10 \\
+P5 (formy niewymierne) & brak zależności od własności diofantycznych $\lambda^2$ & zależność poza błędem (zakres ograniczony do $T\le400$) & 10.10, 20.10 \\
+P6 ($\Z^3$) & (i) zera z~$\Re s>3/2$ rosną liniowo $0.0325\,\Delta t\pm28\%$; (ii) odsetek zer poza prostą $\Re s=\frac34$ równy $62\%\pm3\%$, stały & zmiana poza $3\sigma$, regularność & 10.10, 15.10 \\
+P7 (Rezvyakova) & odsetek na prostej w~$(10^3,10^4]$ maleje z~$T$ dla $|D|\ge120$, stały ($0.73$--$0.77$) dla $-40$, $-52$ & (a) odsetek na prostej rosnący z~$T$ poza $3\sigma$ na $\ge3$ formach; (b) poniżej $1-\fRM-0.05$ & 10.10, 15.10 \\
+P8 (struktura grupy klas) & $f(h=3)<f(h=2)$ dla małych $|D|$ i~$f(-56)<f(-84)$ & różnice w~kierunku przeciwnym do modelu albo poza $3\sigma$ & 10.10, 15.10, 20.10 \\
+P9 (nowa próbka 12 form) & (1) $h=8$: $\kappa>0.05$, $r>0.600$ na obu; (2) $h=16$: $\kappa(-5460)>\kappa(-420),\kappa(-660)$ i~$r(-5460)>0.640$; (3) $h=2$: Stouffer $\ge3$, $\bar\kappa\in[0.005,0.025]$; (4) $h=4$: $\bar\kappa\in[-0.01,0.03]$; (5) opis $|D|$; (6) trwałość; (7) M2; (7$'$) M2$'$ & $r\le\rRM$ na $\ge2$ formach $h=2$ nowej próbki; albo $\kappa\le0$ na formie $h\ge8$; albo $r(-5460)<r(-840)$ poza $3\sigma$ & 20.10; (7$'$): 28.10 \\
+Z6b-1\dots 5$'$, $U(\mathrm{Z6b})$ & Z6b-1 pierwsza para poza prostą w~$t_1\pm2t_1^{1/3}$, żadnej wcześniej; Z6b-2 $\rho_f\le-0.7$, $\rho_P\ge+0.7$ (21 form); Z6b-3 wartości orientacyjne; Z6b-4 $z_{\cos}>0$ łącznie (Stouffer $\ge2$, 10 form); Z6b-5$'$ $P(d_{\rm skel}<\frac14)$ w~$(100,300]$ większe niż w~$(300,1000]$ dla $-280$, $-420$, $-660$, $-5460$ & Z6b-1 niespełnione na $\ge2$ formach, albo $-5460$ z~$\ge2$ parami poza prostą w~$(0,220)$, albo $|\rho|<0.5$ w~Z6b-2, albo $P(d_{\rm skel}<\frac14)<0.80$ dla $-660$ lub $-5460$, albo Z6b-5$'$ niespełnione na $\ge2$ z~4 form $\Rightarrow$ mechanizm odrzucony & 24.10 \\
+Reguły (7), (7$'$) & (7): M2 \cyt{arytmetyczny}, gdy $\kappa_{\rm sur}<\kappa/3$ i~$|\kappa_{\rm sur}|<3\sigma$; \cyt{nie-arytmetyczny}, gdy $|\kappa_{\rm sur}-\kappa|<3\sigma$ (5 losowań z~certyfikatem na każdą z~$-148$, $-228$, $-840$); (7$'$): \cyt{szkielet wystarcza}, gdy $|\kappa'_{\rm sur}-\kappa|<3\sigma$ na każdej z~trzech; \cyt{korelacje ponad szkielet}, gdy $\kappa'_{\rm sur}<\kappa/3$ i~$|\kappa'_{\rm sur}-\kappa|>3\sigma$ na każdej & --- & 15.10; (7$'$): 28.10 \\
+\end{longtable}}
+
+\section{Szczegóły certyfikatu}\label{app:cert}
+Opis zgodny z~komentarzem nagłówkowym programu \texttt{zq\_cert.c} (FLINT/Arb~3.4.0, precyzja 64 bity); wyprowadzenia są streszczone z~nagłówka kodu i~nie zostały sprawdzone przez człowieka. Oznaczenia: $R=[\sigma_L,\sigma_R]\times[\Delta,T]$, $\Delta=0.05$, $\sigma_L=1-\sigR$; $a_1$ -- współczynnik $Z_Q$ przy $n=1$ (liczba reprezentacji liczby $1$ przez formę główną: $2$, a~dla $D=-4$: $4$); \cyt{kula} -- element arytmetyki kulowej Arb (dla liczb zespolonych: prostokąt, środek i~osobne promienie części rzeczywistej i~urojonej).
+
+\subsection*{Założenia (poza arytmetyką kulową)}
+(Z1) Rozkład rodzajowy
+\[Z_Q=\tfrac wh\sum_{\{d_1,d_2\}}L(s,\chi_{d_1})L(s,\chi_{d_2})\]
+dla formy głównej o~$D$ fundamentalnym z~jedną klasą na rodzaj (fakt klasyczny z~teorii rodzajów, tu bez odsyłacza do źródła; sprawdzony numerycznie względem PARI \texttt{lfunqf}, §\ref{sec:metoda}). (Z2) Równanie funkcyjne $\LQ(s)=\LQ(1-s)$ (\cite[§1.1]{BG11}, \cite[§1]{Lee14}; normalizację sprawdzono numerycznie w~projekcie). (Z3) $Z_Q(\bar s)=\overline{Z_Q(s)}$ (współczynniki rzeczywiste). Z~(Z2), (Z3): $\LQ(\frac12+it)\in\mathbb R$, a~zera są symetryczne względem prostej $\Re s=\frac12$ i~osi rzeczywistej.
+
+\subsection*{Krok 1: prostokąt i~brak zer poza nim}
+$\sigR$ jest najmniejszą liczbą z~$\{1.5,1.75,2,2.5,3\}$ spełniającą $Z_Q(\sigR)<2a_1$ ($1.5$ dla wszystkich form $h\ge2$ tej pracy, $1.75$ dla $D=-4$, $2$ dla $D=-8$). Dla $\sigma\ge\sigR$ jest $|Z_Q(\sigma+it)-a_1|\le\sum_{n\ge2}a_nn^{-\sigma}=Z_Q(\sigma)-a_1<a_1$, więc obraz prostej $\Re s=\sigR$ leży w~kole $B(a_1,Z_Q(\sigR)-a_1)\not\ni0$ i~$Z_Q$ nie ma zer w~$\Re s\ge\sigR$. Z~(Z2) nie ma ich też w~$\Re s\le\sigma_L$ poza osią rzeczywistą. Zatem wszystkie zera z~$\Delta\le\Im s\le T$ leżą w~$R$. $N_{\rm tot}$ to liczba zer w~$R$ z~krotnościami, $N_{\rm on}$ -- na prostej, $N_{\rm off}=N_{\rm tot}-N_{\rm on}$ (parzyste).
+
+\subsection*{Kroki 2--5: zasada argumentu}
+Bok prawy ($\Re s=\sigR$): obraz w~kole $K\subset\{\Re>0\}$, więc zmiana argumentu to różnica argumentów głównych w~końcach. Bok lewy: z~(Z2), (Z3) jest $Z_Q(\sigma_L+it)=X(\sigma_L+it)\,\overline{Z_Q(\sigR+it)}$ z~$X(s)=(\sqrt{|D|}/2\pi)^{1-2s}\Gamma(1-s)/\Gamma(s)$ i~ciągłą gałęzią $\arg X$ (gałąź analityczna $\log\Gamma$, jak w~\texttt{acb\_lgamma}, jest ciągła dla $t>0$). Boki poziome ($t=\Delta$, $t=T$): podział adaptacyjny; dla odcinka $S$ liczona jest kula $E\ni Z_Q(S)$ (wejście kulowe o~promieniu równym połowie odcinka). Jeśli $0\notin E$, to $E$ leży w~otwartej półpłaszczyźnie o~brzegu przez $0$, zmiana argumentu wzdłuż $S$ należy do $(-\pi,\pi)$ i~równa się argumentowi głównemu ilorazu wartości końcowych (jako przedział); jeśli $0\in E$, odcinek jest dzielony (do głębokości 40; po jej przekroczeniu winding jest niejednoznaczny i~certyfikat nie powstaje). $W=(\text{suma zmian argumentu na czterech bokach})/2\pi$ jako przedział (szerokości $\sim10^{-13}$) musi zawierać dokładnie jedną liczbę całkowitą; wtedy $W=N_{\rm tot}$ ($Z_Q$ nie ma biegunów w~$R$). Boki pionowe nie są próbkowane, więc lemat Turinga nie jest potrzebny.
+
+\subsection*{Krok 6: zera na prostej}
+Próby $t_j=\Delta+0.05j$ z~rygorystycznym znakiem $\Re\LQ(\frac12+it_j)$ (kula bez zera; próby z~kulą zawierającą $0$ są pomijane i~liczone w~dzienniku). Zmiana znaku między kolejnymi określonymi próbami oznacza nieparzystą liczbę zer. Bisekcja znaku (25 kroków) daje przedział szerokości $\approx1.49\cdot10^{-9}$ (błąd położenia $\le7.451\cdot10^{-10}$), który po zamknięciu certyfikatu zawiera dokładnie jedno zero.
+
+\subsection*{Krok 7: zera poza prostą}
+Kandydaci: lokalne minima $|Z_Q(\frac12+it_j)|$ i~minima na liniach pionowych $\sigma\in\{0.55,0.7,0.85,1.0,1.2\}$; dopracowani metodą Newtona (pochodna przez \texttt{acb\_dirichlet\_l\_jet}). Dla $\rho$ z~$\Re\rho>\frac12$ pudełko $[\Re\rho\pm\varepsilon]\times[\Im\rho\pm\varepsilon]$, $\varepsilon=10^{-5},10^{-6},\dots$, aż winding jego brzegu (jak w~krokach 4--5) wyniesie $1$; pudełko musi leżeć w~$R$ i~nie dotykać prostej krytycznej. Lustro $1-\bar\rho$ certyfikowane osobnym pudełkiem.
+
+\subsection*{Krok 8: zamknięcie}
+Warunek $N_{\rm tot}=(\text{liczba zmian znaku})+(\text{liczba certyfikowanych pudełek})$ oznacza, że każdy przedział zmiany znaku zawiera dokładnie jedno zero, każde zero poza prostą leży w~pudełku i~innych zer w~$R$ nie ma. Przy niezgodności blok jest lokalizowany przez podział $[\Delta,T]$ z~rygorystycznym windingiem bloku i~ponowny skan znaków z~krokiem $\delta/20$, gdzie $\delta=0.05$ to krok skanu (pary zer bliższych niż $\delta/20$: dalszy podział). Niedomknięty blok daje wynik bez certyfikatu. Równość zlicza różne zera tylko wtedy, gdy certyfikowane pudełka są parami rozłączne i~rozłączne z~prostą; program nie sprawdza tego wprost (scala kandydatów bliższych niż $10^{-7}$), więc sprawdziliśmy to a~posteriori na wszystkich 89 listach zer (formy i~surogaty, $54\,860$ pudełek): połowy boków pudełek nie przekraczają $10^{-5}$, najmniejsza odległość środków dwóch pudełek to $7.1\cdot10^{-4}$, a~najmniejsze $|\Re\rho-\frac12|$ to $3.5\cdot10^{-4}$. W~dzienniku wiersz \cyt{CERTYFIKAT ZAMKNIETY} jest jedynym kryterium. Według dzienników form odebranych do 28.10.2026 krok 8 był potrzebny dla $D=-4$ (62 zera w~blokach), $-8$ (58), $-20$, $-84$, $-40$, $-51$ (po 2) i~$-148$, $-840$, $-35$ (po 6); formy $-24$, $-52$, $-120$, $-228$ zamknęły się bez kroku 8 (dla form odebranych później tego zestawienia nie sporządzono).
+
+\subsection*{Pasek przy osi rzeczywistej ($N_0$)}
+Pudełko $[\sigma_L,\sigR]\times[-\Delta,\Delta]$ z~windingiem $W_0$ liczonym jak wyżej; $W_0=(\text{liczba zer})-(\text{liczba biegunów})$ w~pudełku, z~krotnościami. Jedynym biegunem $Z_Q$ w~pudełku jest biegun prosty $s=1$ \cite[§1]{CS67}, który wchodzi do $W_0$ ze znakiem minus, więc liczba zer (z~trywialnymi) wynosi $W_0+1$; gdy $\sigma_L$ jest liczbą całkowitą, lewy bok przesuwa się do $\sigma_L-0.1$ i~odejmuje się zera trywialne. $N_0=W_0+1-(\text{zera trywialne})$ jest liczbą zer nietrywialnych w~pasku (w~tym rzeczywistych); $N_0$ nie wchodzi do $N_{\rm tot}$. Wyniki: $N_0=2$ dla $-228$, $-280$, $-420$, $-660$, $-840$, $-5460$, $N_0=0$ dla pozostałych 17 form.
+
+\subsection*{Surogaty i~strażnik FLINT}
+Tryby surogatów (M2, M2$'$) używają tej samej maszynerii z~różnicami: (i) prostokąt $[1-\sigR,\sigR]\times[\Delta,T]$ z~$\sigR=3$ jest konwencją zliczania, bez dowodu kroku~1; (ii) bok lewy z~symetrii; (iii) znak na prostej z~$\Re Z_{\rm sur}$; (iv) pasek: $N_0=W_0$ ($\mathrm{M2}$), $N_0=W_0+2$ ($\mathrm{M2}'$, dwa bieguny szkieletu $S$); (v) bez drugiej implementacji. Strażnik szerokich kul: wejście o~promieniu $\Re>0.15$ przy $|\Im s|>200$ daje kulę nieokreśloną (zawierającą $0$), więc krok~4 dzieli odcinek -- według pomiaru (zakres $|\Im s|\ge100$, promień $\Re\ge0.08$; \etyk{numeryczne}) bez straty, bo takie kule i~tak zawierałyby $0$; aktywny w~trybie zwykłym tylko dla $T>10^3$, przebiegi $T\le10^3$ nie zmieniają się bit w~bit. Punkty kontrolne co 600~s w~kroku~7; kroki 2--5 i~8 bez punktu kontrolnego.
+
+\clearpage
+\begin{landscape}
+\section{Tabele pełne}\label{app:tab}
+\tabpocz
+\subsection{Pasmo $(10^2,10^3]$: zliczenia i~odsetek poza prostą}\label{app:pasmo}
+\begin{longtable}{@{}rcccccccccc@{}}
+\caption{Zliczenia w~paśmie $(10^2,10^3]$ i~odsetek poza prostą $f$ ($\sigma_{z2}$ -- błąd z~par; $\sigma_{\rm boot}$ -- bootstrap po blokach szerokości $100/50/25$; $z_{\rm boot}=\Delta/\sigma_{\rm boot}(100)$). $N_{>1}$ -- zera z~$\Re s>1$ (brak do $T=10^3$), $N_0$ -- zera rzeczywiste całego prostokąta ($\Im s\le0.05$).}\label{tab:pasmo}\\
+\toprule
+$D$ & $h$ & $N_{\rm tot}$ & $N_{\rm off}$ & pary & $N_{>1}$ & $N_0$ & $f$ & $\sigma_{z2}$ & $\sigma_{\rm boot}$ (100/50/25) & $z_{\rm boot}$ \\
+\midrule
+\endfirsthead
+\toprule
+$D$ & $h$ & $N_{\rm tot}$ & $N_{\rm off}$ & pary & $N_{>1}$ & $N_0$ & $f$ & $\sigma_{z2}$ & $\sigma_{\rm boot}$ (100/50/25) & $z_{\rm boot}$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{tabele/pasmo}\\
+\end{longtable}
+
+\clearpage
+\subsection{Odstępy: błędy bootstrapowe, korelacje, $P(s<\frac12)$}\label{app:odstepy}
+\begin{longtable}{@{}rcccccccccrr@{}}
+\caption{Uzupełnienie tab.~\ref{tab:odstepy}. $\sigma_{\rm boot}(r)$ -- błąd bootstrapowy po blokach $100/50/25$; $z_{\rm boot}=\kappa/\sigma_{\rm boot}(100)$; $p$ -- dwustronne z~$z=\kappa/\sigma_{z2}$; $p_{\rm Holm}$ -- w~rodzinie informacyjnej P4/P9 ($m=21$ form z~modelem); $\Delta P=P_{\rm dane}-P_{\rm RM}$ dla $P(s<\frac12)$; $\sigma_P$ -- bootstrap $100/50/25$\,/\,dwumianowy; $z_P$ przy $\sigma_{\rm boot}(100)$, $z_{P,\min}$ przy największym z~błędów; $\rho_1,\rho_2$ -- autokorelacje $r_i$; $\langle s\rangle$ -- średni znormalizowany odstęp.}\label{tab:odstepy-ext}\\
+\toprule
+$D$ & $h$ & $\sigma_{\rm boot}(r)$ & $z_{\rm boot}$ & $p$ & $p_{\rm Holm}$ & $\Delta P$ & $\sigma_P$ & $z_P/z_{P,\min}$ & $\rho_1$ & $\rho_2$ & $\langle s\rangle$ \\
+\midrule
+\endfirsthead
+\toprule
+$D$ & $h$ & $\sigma_{\rm boot}(r)$ & $z_{\rm boot}$ & $p$ & $p_{\rm Holm}$ & $\Delta P$ & $\sigma_P$ & $z_P/z_{P,\min}$ & $\rho_1$ & $\rho_2$ & $\langle s\rangle$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{tabele/odstepy_ext}\\
+\end{longtable}
+
+\clearpage
+\subsection{Trend po blokach szerokości 100}\label{app:bloki}
+\begin{longtable}{@{}rccccccccccc@{}}
+\caption{Różnica $\Delta=f-\fRM$ w~dziewięciu blokach $\Im s\in(100k,100(k+1)]$, $k=1,\dots,9$; nachylenie OLS ważonej ($\times10^4$ na jednostkę $t$) $\pm$ błąd i~jego $z$. Opisowo: zarejestrowany test trendu dotyczy pasma $(10^3,10^4]$.}\label{tab:bloki-delta}\\
+\toprule
+$D$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & nachylenie & $z$ \\
+\midrule
+\endfirsthead
+\toprule
+$D$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & nachylenie & $z$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{tabele/bloki_delta}\\
+\end{longtable}
+\begin{longtable}{@{}rccccccccccc@{}}
+\caption{Odsetek $f$ w~tych samych blokach; nachylenie $\times10^4$ i~$z$.}\label{tab:bloki-f}\\
+\toprule
+$D$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & nachylenie & $z$ \\
+\midrule
+\endfirsthead
+\toprule
+$D$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & nachylenie & $z$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{tabele/bloki_f}\\
+\end{longtable}
+
+\clearpage
+\subsection{Surogaty: pełne różnice $Z_Q-$surogat}\label{app:m2full}
+\begin{longtable}{@{}rcccccccc@{}}
+\caption{Różnice w~statystyce $r$ i~w $f_{\rm pas}$ między $Z_Q$ a~surogatem; $n_{\rm tot}$ -- liczba zer surogatu (suma po losowaniach), $\Delta=Z_Q-$surogat, w~nawiasie $z=\Delta/\sigma$. Pierwsza grupa: zbiór decyzyjny; druga: opisowo.}\label{tab:m2-roznice}\\
+\toprule
+$D$ & tryb & $n_{\rm tot}$ & $r_Q$ & $r_{\rm sur}$ & $\Delta r\pm\sigma\;(z)$ & $f_{{\rm pas},Q}$ & $f_{\rm pas,sur}$ & $\Delta f_{\rm pas}\pm\sigma\;(z)$ \\
+\midrule
+\endfirsthead
+\toprule
+$D$ & tryb & $n_{\rm tot}$ & $r_Q$ & $r_{\rm sur}$ & $\Delta r\pm\sigma\;(z)$ & $f_{{\rm pas},Q}$ & $f_{\rm pas,sur}$ & $\Delta f_{\rm pas}\pm\sigma\;(z)$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{tabele/m2_roznice}\\
+\end{longtable}
+
+\clearpage
+\subsection{Heurystyka szkieletu: okno pierwszej pary}\label{app:z6bokno}
+\begin{longtable}{@{}rccccccccrr@{}}
+\caption{Uzupełnienie tab.~\ref{tab:z6b}: okno $2t_1^{1/3}$ wokół $t_1$ i~położenie pierwszej pary względem okna, $(t_{{\rm off},1}-t_1)/(2t_1^{1/3})$ (Z6b-1 wymaga $|\cdot|\le1$).}\label{tab:z6b-okno}\\
+\toprule
+$D$ & $h$ & $r_{\rm skel}$ & $r$ & $P_{\rm skel}$ & $z_{\cos}$ & $t_1$ & $t_{{\rm off},1}$ & $n_<$ & okno & $(t_{{\rm off},1}-t_1)/\mathrm{okno}$ \\
+\midrule
+\endfirsthead
+\toprule
+$D$ & $h$ & $r_{\rm skel}$ & $r$ & $P_{\rm skel}$ & $z_{\cos}$ & $t_1$ & $t_{{\rm off},1}$ & $n_<$ & okno & $(t_{{\rm off},1}-t_1)/\mathrm{okno}$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{tabele/z6b_okno}\\
+\end{longtable}
+\end{landscape}
+
+\subsection{Korekty wielokrotnych porównań}\label{app:holm}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+Rodziny Holma ($\alpha=0.0027$, dwustronne $3\sigma$): $m$ = liczba form w~rodzinie; kolumna $\checkmark$ -- $p_{\rm Holm}<\alpha$. P2: rejestracja przewiduje Bonferroniego $m=6$ (formy $\times$ pasma), podajemy go w~ostatniej tabeli tego podrozdziału.
+\begin{longtable}{@{}rccc@{}}
+\caption{Rodziny Holma. Podnagłówki podają rodzinę i~liczbę form $m$.}\label{tab:holm}\\
+\toprule
+$D$ & $p$ & $p_{\rm Holm}$ & $\checkmark$ \\
+\midrule
+\endfirsthead
+\toprule
+$D$ & $p$ & $p_{\rm Holm}$ & $\checkmark$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{@{}l}{\emph{P1b: $\Delta f$ (trening, opisowo), $m=9$}} \\
+\input{tabele/holm_P1b}\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{P2: KS $y$ (zbiór potwierdzający $h=2$), $m=3$}} \\
+\input{tabele/holm_P2KS_potw}\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{P2: KS $y$ (trening, informacyjnie), $m=9$}} \\
+\input{tabele/holm_P2KS_trening}\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{P4: $\kappa$ (zbiór potwierdzający $h=2$), $m=3$}} \\
+\input{tabele/holm_P4_potw}\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{P4/P9: $\kappa$ (wszystkie formy z~modelem, informacyjnie), $m=21$}} \\
+\input{tabele/holm_P4P9_inf}\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{P9: $\kappa$ (nowa próbka), $m=12$}} \\
+\input{tabele/holm_P9}\\
+\end{longtable}
+\begin{longtable}{@{}rccc@{}}
+\caption{P2(a): test KS $y$ z~korektą Bonferroniego $m=6$ (zarejestrowana): $p_{\rm Bonf}=\min(1,6p)$; $\checkmark$ -- $p_{\rm Bonf}<10^{-3}$.}\label{tab:bonf}\\
+\toprule
+$D$ & $p$ & $p_{\rm Bonf}$ & $\checkmark$ \\
+\midrule
+\endfirsthead
+\toprule
+$D$ & $p$ & $p_{\rm Bonf}$ & $\checkmark$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{tabele/bonferroni_P2}\\
+\end{longtable}
+}
+
+\subsection{P1a: pasy $\sigma_1=0.9$ i~$1.0$}\label{app:p1a2}
+{\footnotesize
+\begin{longtable}{@{}rccc@{}}
+\caption{Jak tab.~\ref{tab:p1a}, dla $\sigma_1=0.9$ i~$1.0$ (zbiory $\zbE$, $\zbC$).}\label{tab:p1a2}\\
+\toprule
+$D$ & zb. & $\sigma_1=0.9$ & $\sigma_1=1.0$ \\
+\midrule
+\endfirsthead
+\toprule
+$D$ & zb. & $\sigma_1=0.9$ & $\sigma_1=1.0$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{tabele/p1a_2}\\
+\end{longtable}}
+
+\section{Poziom 3: formy niewymierne, $h=3$ i~$\Z^3$}\label{app:poz3}
+Wyniki ewaluatora poziomu 3 (obrócony kontur theta z~enklozurą Taylora) do $T=400$. Etykieta: \etyk{numeryczne}; ewaluator opiera się na oszacowaniach o~statusie \etyk{szkic} (wyprowadzenia w~plikach projektu, bez sprawdzenia przez człowieka), więc wyniki nie są certyfikatami w~sensie rygoru §\ref{sec:cert} i~nie są podstawą żadnego wniosku. Zakres: $0.05<\Im s\le400$; kolumna $\Re s$ -- zakres zliczania; \emph{pary $\Re s>1$} -- liczba par z~$\Re\rho>1$ (typ Davenporta--Heilbronna). $N_0=0$ dla wszystkich wymienionych form z~wynikiem (poza $\Z^3$, bez ustalonego $N_0$ w~źródle).
+\begin{table}[h]
+\centering\tabpocz
+\caption{Poziom 3, $T=400$. P8: formy całkowite $(a,b,c)$ o $h=3$ lub o nietypowej grupie klas; P5: $m^2+\lambda^2n^2$ z $\lambda^2$ niewymiernym; P6: $\Z^3$. \cyt{Pary $\Re s>1$} -- liczba par z $\Re\rho>1$.}\label{tab:poz3}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{@{}llcrrrrr>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+Pyt. & Forma & $\Re s$ & $N_{\rm tot}$ & $N_{\rm on}$ & $N_{\rm off}$ & pary & pary $\Re s>1$ & Uwagi \\
+\midrule
+P8 & $(1,1,6)$, $D=-23$ & $(-0.5;1.5)$ & 601 & 481 & 120 & 60 & 0 & PARI: winding 601, \texttt{lfunhardy} 481/481, Newton 60/60; \texttt{lfunzeros}: 479 (brak bliskiej pary $t=145.6811/145.6961$) \\
+P8 & $(1,1,8)$, $D=-31$ & $(-0.5;1.5)$ & 621 & 495 & 126 & 63 & 0 & PARI: zgodność \\
+P8 & $(1,1,15)$, $D=-59$ & $(-0.5;1.5)$ & 661 & 553 & 108 & 54 & 0 & PARI: zgodność \\
+P8 & $(1,0,14)$, $D=-56$ & --- & \multicolumn{5}{c}{brak wyniku} & wyjątek FLINT: \cyt{Unable to allocate memory} \\
+\midrule
+P5 & $\lambda^2=\sqrt2$ & $(-1.5;2.5)$ & 513 & 347 & 166 & 83 & 39 & pilot \\
+P5 & $\lambda^2=\sqrt3$ & $(-1;2)$ & 526 & 350 & 176 & 88 & 40 & \\
+P5 & $\lambda^2=\varphi$ & $(-1.5;2.5)$ & 521 & 307 & 214 & 107 & 45 & \\
+P5 & $\lambda^2=e$ & $(-0.75;1.75)$ & 555 & 339 & 216 & 108 & 21 & \\
+P5 & $\lambda^2=\pi$ & $(-0.75;1.75)$ & 564 & 366 & 198 & 99 & 20 & \\
+P5 & $\lambda^2=\sqrt[3]2$ & --- & \multicolumn{5}{c}{brak wyniku} & ten sam wyjątek FLINT \\
+\midrule
+P6 & $\Z^3$ & $[-1.5;3]$ & 490 & 186 & 304 & 152 & --- & 13 zer z $\Re s>\frac32$; jedna implementacja (PARI) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+Zliczenia podano w~konwencji \cyt{para = dwa zera}. Klauzule P5, P6, P8 pozostają bez rozstrzygnięcia: tylko jedna wysokość ($T=400$), brak niezależnej implementacji dla form niewymiernych, a~dla dwóch form brak wyniku.
+
+\end{document}

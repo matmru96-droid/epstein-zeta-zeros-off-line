@@ -1,0 +1,443 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-84, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: pelny K=1 k=0, zapis stanu co 600 s
+# {1,-84} {-3,28} {-7,12} {21,-4}  w=2 h=4
+# M2 tryb sur (B par.5): Z_sur(s) = (w/h) sum_k exp(pi tau_k/2) Lambda_k(s + i tau_k); ziarno 5, tau = 40.241243 23.584383 26.519688 42.892237
+# krok 1 (tryb sur): BEZ dowodu braku zer poza prostokatem; KONWENCJA: zliczane sa zera w [-2,3] x [0.05,1000]
+# krok 6: scan krok 0.05: 1259 zmian znaku (zera na prostej, dolna granica), 0 prob nieokreslonych, Im Lambda poza kula z zerem: 0 razy; czas 1227s
+# krok 7b: linie pionowe sigma=0.55..2.7, krok 0.1: 167 nowych kandydatow; czas 4460s
+# krok 7: kandydaci lacznie (Re > 1/2): 391; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 782 (z 391 par); czas 52184s
+# straznik szerokich kul aktywny (promien Re > 0.15 przy |Im| > 200 daje kule nieokreslona; FLINT 3.4 wiesza sie na takich wejsciach), kawalki poczatkowe boku pionowego 0.0625
+# kroki 2-5 (tryb sur): boki poziome (t = 0.05 i 1000) i prawy bok pionowy z enklozur; postep co 60 s
+# [sur] bok dolny poziomy t=0.05: ok, enklozur 753, podzialow 376, najmniejszy krok 9.77e-03, czas 9s (od startu 52193s)
+# [sur postep] bok gorny poziomy t=1000: sigma = 0.299194 (stala t = 1000), enklozur 1267, podzialow 637, najmniejszy krok 1.22e-03, czas boku 60s, od startu 52253s
+# [sur postep] bok gorny poziomy t=1000: sigma = -0.326416 (stala t = 1000), enklozur 2503, podzialow 1254, najmniejszy krok 1.22e-03, czas boku 120s, od startu 52313s
+# [sur] bok gorny poziomy t=1000: ok, enklozur 3121, podzialow 1560, najmniejszy krok 1.22e-03, czas 148s (od startu 52341s)
+# [sur postep] prawy bok pionowy sigma=3: t = 108.065625 (stala sigma = 3), enklozur 5330, podzialow 1801, najmniejszy krok 3.12e-02, czas boku 60s, od startu 52401s
+# [sur postep] prawy bok pionowy sigma=3: t = 152.292188 (stala sigma = 3), enklozur 9446, podzialow 3505, najmniejszy krok 3.12e-02, czas boku 120s, od startu 52461s
+# [sur postep] prawy bok pionowy sigma=3: t = 168.501172 (stala sigma = 3), enklozur 13352, podzialow 5329, najmniejszy krok 7.81e-03, czas boku 180s, od startu 52521s
+# [sur postep] prawy bok pionowy sigma=3: t = 181.182813 (stala sigma = 3), enklozur 17137, podzialow 7120, najmniejszy krok 7.81e-03, czas boku 240s, od startu 52581s
+# [sur postep] prawy bok pionowy sigma=3: t = 212.870313 (stala sigma = 3), enklozur 20596, podzialow 8596, najmniejszy krok 7.81e-03, czas boku 300s, od startu 52641s
+# [sur postep] prawy bok pionowy sigma=3: t = 247.956250 (stala sigma = 3), enklozur 23753, podzialow 9893, najmniejszy krok 7.81e-03, czas boku 360s, od startu 52701s
+# [sur postep] prawy bok pionowy sigma=3: t = 301.971875 (stala sigma = 3), enklozur 26415, podzialow 10792, najmniejszy krok 7.81e-03, czas boku 420s, od startu 52761s
+# [sur postep] prawy bok pionowy sigma=3: t = 330.120313 (stala sigma = 3), enklozur 28996, podzialow 11858, najmniejszy krok 7.81e-03, czas boku 480s, od startu 52821s
+# [sur postep] prawy bok pionowy sigma=3: t = 349.003125 (stala sigma = 3), enklozur 31569, podzialow 12993, najmniejszy krok 7.81e-03, czas boku 540s, od startu 52881s
+# [sur postep] prawy bok pionowy sigma=3: t = 392.706250 (stala sigma = 3), enklozur 33895, podzialow 13806, najmniejszy krok 7.81e-03, czas boku 600s, od startu 52941s
+# [sur postep] prawy bok pionowy sigma=3: t = 447.128125 (stala sigma = 3), enklozur 36005, podzialow 14426, najmniejszy krok 7.81e-03, czas boku 660s, od startu 53001s
+# [sur postep] prawy bok pionowy sigma=3: t = 480.440625 (stala sigma = 3), enklozur 38080, podzialow 15197, najmniejszy krok 7.81e-03, czas boku 720s, od startu 53061s
+# [sur postep] prawy bok pionowy sigma=3: t = 492.614453 (stala sigma = 3), enklozur 40252, podzialow 16187, najmniejszy krok 3.91e-03, czas boku 780s, od startu 53121s
+# [sur postep] prawy bok pionowy sigma=3: t = 497.682813 (stala sigma = 3), enklozur 42435, podzialow 17237, najmniejszy krok 3.91e-03, czas boku 840s, od startu 53181s
+# [sur postep] prawy bok pionowy sigma=3: t = 505.338086 (stala sigma = 3), enklozur 44601, podzialow 18259, najmniejszy krok 3.91e-03, czas boku 900s, od startu 53241s
+# [sur postep] prawy bok pionowy sigma=3: t = 508.495313 (stala sigma = 3), enklozur 46778, podzialow 19322, najmniejszy krok 1.95e-03, czas boku 960s, od startu 53301s
+# [sur postep] prawy bok pionowy sigma=3: t = 521.456250 (stala sigma = 3), enklozur 48885, podzialow 20271, najmniejszy krok 1.95e-03, czas boku 1020s, od startu 53361s
+# [sur postep] prawy bok pionowy sigma=3: t = 548.190625 (stala sigma = 3), enklozur 50844, podzialow 21037, najmniejszy krok 1.95e-03, czas boku 1080s, od startu 53421s
+# [sur postep] prawy bok pionowy sigma=3: t = 590.331250 (stala sigma = 3), enklozur 52659, podzialow 21607, najmniejszy krok 1.95e-03, czas boku 1140s, od startu 53481s
+# [sur postep] prawy bok pionowy sigma=3: t = 641.706250 (stala sigma = 3), enklozur 54327, podzialow 22030, najmniejszy krok 1.95e-03, czas boku 1200s, od startu 53541s
+# [sur postep] prawy bok pionowy sigma=3: t = 678.940625 (stala sigma = 3), enklozur 55986, podzialow 22562, najmniejszy krok 1.95e-03, czas boku 1260s, od startu 53601s
+# [sur postep] prawy bok pionowy sigma=3: t = 708.651562 (stala sigma = 3), enklozur 57609, podzialow 23136, najmniejszy krok 1.95e-03, czas boku 1320s, od startu 53661s
+# [sur postep] prawy bok pionowy sigma=3: t = 725.690625 (stala sigma = 3), enklozur 59298, podzialow 23844, najmniejszy krok 1.95e-03, czas boku 1380s, od startu 53721s
+# [sur postep] prawy bok pionowy sigma=3: t = 738.307812 (stala sigma = 3), enklozur 60971, podzialow 24580, najmniejszy krok 1.95e-03, czas boku 1440s, od startu 53781s
+# [sur postep] prawy bok pionowy sigma=3: t = 750.503125 (stala sigma = 3), enklozur 62627, podzialow 25310, najmniejszy krok 1.95e-03, czas boku 1500s, od startu 53841s
+# [sur postep] prawy bok pionowy sigma=3: t = 762.120312 (stala sigma = 3), enklozur 64266, podzialow 26037, najmniejszy krok 1.95e-03, czas boku 1560s, od startu 53901s
+# [sur postep] prawy bok pionowy sigma=3: t = 776.745312 (stala sigma = 3), enklozur 65870, podzialow 26722, najmniejszy krok 1.95e-03, czas boku 1620s, od startu 53961s
+# [sur postep] prawy bok pionowy sigma=3: t = 795.003125 (stala sigma = 3), enklozur 67425, podzialow 27353, najmniejszy krok 1.95e-03, czas boku 1680s, od startu 54021s
+# [sur postep] prawy bok pionowy sigma=3: t = 822.378125 (stala sigma = 3), enklozur 68909, podzialow 27876, najmniejszy krok 1.95e-03, czas boku 1740s, od startu 54081s
+# [sur postep] prawy bok pionowy sigma=3: t = 852.659375 (stala sigma = 3), enklozur 70358, podzialow 28358, najmniejszy krok 1.95e-03, czas boku 1800s, od startu 54141s
+# [sur postep] prawy bok pionowy sigma=3: t = 882.331250 (stala sigma = 3), enklozur 71771, podzialow 28827, najmniejszy krok 1.95e-03, czas boku 1860s, od startu 54201s
+# [sur postep] prawy bok pionowy sigma=3: t = 911.315625 (stala sigma = 3), enklozur 73150, podzialow 29285, najmniejszy krok 1.95e-03, czas boku 1920s, od startu 54261s
+# [sur postep] prawy bok pionowy sigma=3: t = 939.503125 (stala sigma = 3), enklozur 74501, podzialow 29735, najmniejszy krok 1.95e-03, czas boku 1980s, od startu 54321s
+# [sur postep] prawy bok pionowy sigma=3: t = 967.065625 (stala sigma = 3), enklozur 75824, podzialow 30176, najmniejszy krok 1.95e-03, czas boku 2040s, od startu 54381s
+# [sur postep] prawy bok pionowy sigma=3: t = 993.753125 (stala sigma = 3), enklozur 77115, podzialow 30608, najmniejszy krok 1.95e-03, czas boku 2100s, od startu 54441s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 77422, podzialow 30711, najmniejszy krok 1.95e-03, czas 2114s (od startu 54455s)
+# kroki 2-5: N_tot = 2047 (szerokosc przedzialu windingu 9.82e-11); czas 54455s
+# krok 8: niezgodnosc N_tot=2047 vs 1259 + 782 - lokalizacja blokow
+# [sur] bok dolny poziomy t=0.05: ok, enklozur 753, podzialow 376, najmniejszy krok 9.77e-03, czas 9s (od startu 54464s)
+# [sur postep] bok gorny poziomy t=1000: sigma = 0.301636 (stala t = 1000), enklozur 1259, podzialow 633, najmniejszy krok 1.22e-03, czas boku 60s, od startu 54524s
+# [sur postep] bok gorny poziomy t=1000: sigma = -0.311157 (stala t = 1000), enklozur 2480, podzialow 1243, najmniejszy krok 1.22e-03, czas boku 120s, od startu 54584s
+# [sur] bok gorny poziomy t=1000: ok, enklozur 3121, podzialow 1560, najmniejszy krok 1.22e-03, czas 150s (od startu 54614s)
+# [sur postep] prawy bok pionowy sigma=3: t = 108.034375 (stala sigma = 3), enklozur 5328, podzialow 1800, najmniejszy krok 3.12e-02, czas boku 60s, od startu 54674s
+# [sur postep] prawy bok pionowy sigma=3: t = 152.573438 (stala sigma = 3), enklozur 9478, podzialow 3519, najmniejszy krok 3.12e-02, czas boku 120s, od startu 54734s
+# [sur postep] prawy bok pionowy sigma=3: t = 168.671094 (stala sigma = 3), enklozur 13418, podzialow 5360, najmniejszy krok 7.81e-03, czas boku 180s, od startu 54794s
+# [sur postep] prawy bok pionowy sigma=3: t = 182.206250 (stala sigma = 3), enklozur 17247, podzialow 7166, najmniejszy krok 7.81e-03, czas boku 240s, od startu 54854s
+# [sur postep] prawy bok pionowy sigma=3: t = 214.151563 (stala sigma = 3), enklozur 20739, podzialow 8657, najmniejszy krok 7.81e-03, czas boku 300s, od startu 54914s
+# [sur postep] prawy bok pionowy sigma=3: t = 250.956250 (stala sigma = 3), enklozur 23919, podzialow 9952, najmniejszy krok 7.81e-03, czas boku 360s, od startu 54974s
+# [sur postep] prawy bok pionowy sigma=3: t = 303.714063 (stala sigma = 3), enklozur 26564, podzialow 10853, najmniejszy krok 7.81e-03, czas boku 420s, od startu 55034s
+# [sur postep] prawy bok pionowy sigma=3: t = 330.975781 (stala sigma = 3), enklozur 29154, podzialow 11930, najmniejszy krok 7.81e-03, czas boku 480s, od startu 55094s
+# [sur postep] prawy bok pionowy sigma=3: t = 350.518750 (stala sigma = 3), enklozur 31722, podzialow 13057, najmniejszy krok 7.81e-03, czas boku 540s, od startu 55154s
+# [sur postep] prawy bok pionowy sigma=3: t = 396.253125 (stala sigma = 3), enklozur 34037, podzialow 13849, najmniejszy krok 7.81e-03, czas boku 600s, od startu 55214s
+# [sur postep] prawy bok pionowy sigma=3: t = 450.128125 (stala sigma = 3), enklozur 36149, podzialow 14474, najmniejszy krok 7.81e-03, czas boku 660s, od startu 55274s
+# [sur postep] prawy bok pionowy sigma=3: t = 481.901563 (stala sigma = 3), enklozur 38243, podzialow 15267, najmniejszy krok 7.81e-03, czas boku 720s, od startu 55334s
+# [sur postep] prawy bok pionowy sigma=3: t = 492.793164 (stala sigma = 3), enklozur 40420, podzialow 16269, najmniejszy krok 3.91e-03, czas boku 780s, od startu 55394s
+# [sur postep] prawy bok pionowy sigma=3: t = 498.475781 (stala sigma = 3), enklozur 42626, podzialow 17326, najmniejszy krok 3.91e-03, czas boku 840s, od startu 55454s
+# [sur postep] prawy bok pionowy sigma=3: t = 505.555859 (stala sigma = 3), enklozur 44820, podzialow 18367, najmniejszy krok 3.91e-03, czas boku 900s, od startu 55514s
+# [sur postep] prawy bok pionowy sigma=3: t = 509.741406 (stala sigma = 3), enklozur 47027, podzialow 19437, najmniejszy krok 1.95e-03, czas boku 960s, od startu 55574s
+# [sur postep] prawy bok pionowy sigma=3: t = 523.635937 (stala sigma = 3), enklozur 49135, podzialow 20379, najmniejszy krok 1.95e-03, czas boku 1020s, od startu 55634s
+# [sur postep] prawy bok pionowy sigma=3: t = 553.815625 (stala sigma = 3), enklozur 51114, podzialow 21127, najmniejszy krok 1.95e-03, czas boku 1080s, od startu 55694s
+# [sur postep] prawy bok pionowy sigma=3: t = 598.440625 (stala sigma = 3), enklozur 52928, podzialow 21677, najmniejszy krok 1.95e-03, czas boku 1140s, od startu 55754s
+# [sur postep] prawy bok pionowy sigma=3: t = 647.706250 (stala sigma = 3), enklozur 54569, podzialow 22103, najmniejszy krok 1.95e-03, czas boku 1200s, od startu 55814s
+# [sur postep] prawy bok pionowy sigma=3: t = 683.518750 (stala sigma = 3), enklozur 56204, podzialow 22634, najmniejszy krok 1.95e-03, czas boku 1260s, od startu 55874s
+# [sur postep] prawy bok pionowy sigma=3: t = 710.878125 (stala sigma = 3), enklozur 57841, podzialow 23234, najmniejszy krok 1.95e-03, czas boku 1320s, od startu 55934s
+# [sur postep] prawy bok pionowy sigma=3: t = 727.456250 (stala sigma = 3), enklozur 59509, podzialow 23935, najmniejszy krok 1.95e-03, czas boku 1380s, od startu 55994s
+# [sur postep] prawy bok pionowy sigma=3: t = 740.128125 (stala sigma = 3), enklozur 61173, podzialow 24666, najmniejszy krok 1.95e-03, czas boku 1440s, od startu 56054s
+# [sur postep] prawy bok pionowy sigma=3: t = 752.010937 (stala sigma = 3), enklozur 62829, podzialow 25399, najmniejszy krok 1.95e-03, czas boku 1500s, od startu 56114s
+# [sur postep] prawy bok pionowy sigma=3: t = 763.526562 (stala sigma = 3), enklozur 64463, podzialow 26124, najmniejszy krok 1.95e-03, czas boku 1560s, od startu 56174s
+# [sur postep] prawy bok pionowy sigma=3: t = 778.557812 (stala sigma = 3), enklozur 66061, podzialow 26803, najmniejszy krok 1.95e-03, czas boku 1620s, od startu 56234s
+# [sur postep] prawy bok pionowy sigma=3: t = 797.940625 (stala sigma = 3), enklozur 67618, podzialow 27426, najmniejszy krok 1.95e-03, czas boku 1680s, od startu 56294s
+# [sur postep] prawy bok pionowy sigma=3: t = 825.628125 (stala sigma = 3), enklozur 69067, podzialow 27929, najmniejszy krok 1.95e-03, czas boku 1740s, od startu 56354s
+# [sur postep] prawy bok pionowy sigma=3: t = 855.003125 (stala sigma = 3), enklozur 70471, podzialow 28396, najmniejszy krok 1.95e-03, czas boku 1800s, od startu 56414s
+# [sur postep] prawy bok pionowy sigma=3: t = 882.893750 (stala sigma = 3), enklozur 71798, podzialow 28836, najmniejszy krok 1.95e-03, czas boku 1860s, od startu 56474s
+# [sur postep] prawy bok pionowy sigma=3: t = 911.706250 (stala sigma = 3), enklozur 73167, podzialow 29290, najmniejszy krok 1.95e-03, czas boku 1920s, od startu 56534s
+# [sur postep] prawy bok pionowy sigma=3: t = 939.690625 (stala sigma = 3), enklozur 74510, podzialow 29738, najmniejszy krok 1.95e-03, czas boku 1980s, od startu 56594s
+# [sur postep] prawy bok pionowy sigma=3: t = 967.190625 (stala sigma = 3), enklozur 75830, podzialow 30178, najmniejszy krok 1.95e-03, czas boku 2040s, od startu 56654s
+# [sur postep] prawy bok pionowy sigma=3: t = 993.956250 (stala sigma = 3), enklozur 77123, podzialow 30610, najmniejszy krok 1.95e-03, czas boku 2100s, od startu 56714s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 77422, podzialow 30711, najmniejszy krok 1.95e-03, czas 2114s (od startu 56728s)
+  blok [0.0500,1000.0000]: W=2047, na prostej 1259, poza (cert.) 782 -> brak 6
+# [sur] bok dolny poziomy t=0.05: ok, enklozur 753, podzialow 376, najmniejszy krok 9.77e-03, czas 8s (od startu 56736s)
+# [sur postep] bok gorny poziomy t=500.025: sigma = 0.291489 (stala t = 500.025), enklozur 1995, podzialow 1001, najmniejszy krok 3.05e-04, czas boku 60s, od startu 56796s
+# [sur postep] bok gorny poziomy t=500.025: sigma = -0.004456 (stala t = 500.025), enklozur 3945, podzialow 1975, najmniejszy krok 3.05e-04, czas boku 120s, od startu 56856s
+# [sur postep] bok gorny poziomy t=500.025: sigma = -1.058838 (stala t = 500.025), enklozur 5908, podzialow 2955, najmniejszy krok 3.05e-04, czas boku 180s, od startu 56916s
+# [sur] bok gorny poziomy t=500.025: ok, enklozur 6675, podzialow 3337, najmniejszy krok 3.05e-04, czas 201s (od startu 56937s)
+# [sur postep] prawy bok pionowy sigma=3: t = 107.065625 (stala sigma = 3), enklozur 5272, podzialow 1780, najmniejszy krok 3.12e-02, czas boku 60s, od startu 56997s
+# [sur postep] prawy bok pionowy sigma=3: t = 151.628125 (stala sigma = 3), enklozur 9371, podzialow 3473, najmniejszy krok 3.12e-02, czas boku 120s, od startu 57057s
+# [sur postep] prawy bok pionowy sigma=3: t = 168.276563 (stala sigma = 3), enklozur 13253, podzialow 5281, najmniejszy krok 7.81e-03, czas boku 180s, od startu 57117s
+# [sur postep] prawy bok pionowy sigma=3: t = 179.842969 (stala sigma = 3), enklozur 16960, podzialow 7042, najmniejszy krok 7.81e-03, czas boku 240s, od startu 57177s
+# [sur postep] prawy bok pionowy sigma=3: t = 211.503125 (stala sigma = 3), enklozur 20441, podzialow 8529, najmniejszy krok 7.81e-03, czas boku 300s, od startu 57237s
+# [sur postep] prawy bok pionowy sigma=3: t = 245.721875 (stala sigma = 3), enklozur 23619, podzialow 9844, najmniejszy krok 7.81e-03, czas boku 360s, od startu 57297s
+# [sur postep] prawy bok pionowy sigma=3: t = 299.409375 (stala sigma = 3), enklozur 26282, podzialow 10746, najmniejszy krok 7.81e-03, czas boku 420s, od startu 57357s
+# [sur postep] prawy bok pionowy sigma=3: t = 328.651563 (stala sigma = 3), enklozur 28831, podzialow 11787, najmniejszy krok 7.81e-03, czas boku 480s, od startu 57417s
+# [sur postep] prawy bok pionowy sigma=3: t = 346.768750 (stala sigma = 3), enklozur 31410, podzialow 12931, najmniejszy krok 7.81e-03, czas boku 540s, od startu 57477s
+# [sur postep] prawy bok pionowy sigma=3: t = 389.393750 (stala sigma = 3), enklozur 33756, podzialow 13763, najmniejszy krok 7.81e-03, czas boku 600s, od startu 57537s
+# [sur postep] prawy bok pionowy sigma=3: t = 444.003125 (stala sigma = 3), enklozur 35859, podzialow 14378, najmniejszy krok 7.81e-03, czas boku 660s, od startu 57597s
+# [sur postep] prawy bok pionowy sigma=3: t = 479.018750 (stala sigma = 3), enklozur 37946, podzialow 15141, najmniejszy krok 7.81e-03, czas boku 720s, od startu 57657s
+# [sur postep] prawy bok pionowy sigma=3: t = 492.383984 (stala sigma = 3), enklozur 40118, podzialow 16121, najmniejszy krok 7.81e-03, czas boku 780s, od startu 57717s
+# [sur postep] prawy bok pionowy sigma=3: t = 497.081250 (stala sigma = 3), enklozur 42283, podzialow 17165, najmniejszy krok 3.91e-03, czas boku 840s, od startu 57777s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 43034, podzialow 17517, najmniejszy krok 3.91e-03, czas 860s (od startu 57797s)
+  blok [0.0500,500.0250]: W=930, na prostej 556, poza (cert.) 370 -> brak 4
+# [sur] bok dolny poziomy t=0.05: ok, enklozur 753, podzialow 376, najmniejszy krok 9.77e-03, czas 9s (od startu 57806s)
+# [sur] bok gorny poziomy t=250.037: ok, enklozur 1413, podzialow 706, najmniejszy krok 2.44e-03, czas 30s (od startu 57836s)
+# [sur postep] prawy bok pionowy sigma=3: t = 107.878125 (stala sigma = 3), enklozur 5321, podzialow 1798, najmniejszy krok 3.12e-02, czas boku 60s, od startu 57896s
+# [sur postep] prawy bok pionowy sigma=3: t = 152.214063 (stala sigma = 3), enklozur 9438, podzialow 3502, najmniejszy krok 3.12e-02, czas boku 120s, od startu 57956s
+# [sur postep] prawy bok pionowy sigma=3: t = 168.503125 (stala sigma = 3), enklozur 13345, podzialow 5325, najmniejszy krok 7.81e-03, czas boku 180s, od startu 58016s
+# [sur postep] prawy bok pionowy sigma=3: t = 181.307813 (stala sigma = 3), enklozur 17151, podzialow 7126, najmniejszy krok 7.81e-03, czas boku 240s, od startu 58076s
+# [sur postep] prawy bok pionowy sigma=3: t = 213.331250 (stala sigma = 3), enklozur 20643, podzialow 8615, najmniejszy krok 7.81e-03, czas boku 300s, od startu 58136s
+# [sur postep] prawy bok pionowy sigma=3: t = 249.034375 (stala sigma = 3), enklozur 23812, podzialow 9914, najmniejszy krok 7.81e-03, czas boku 360s, od startu 58196s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 23868, podzialow 9934, najmniejszy krok 7.81e-03, czas 361s (od startu 58197s)
+# [sur] bok dolny poziomy t=250.037: ok, enklozur 1413, podzialow 706, najmniejszy krok 2.44e-03, czas 30s (od startu 58227s)
+# [sur postep] bok gorny poziomy t=500.025: sigma = 0.291107 (stala t = 500.025), enklozur 1999, podzialow 1003, najmniejszy krok 3.05e-04, czas boku 60s, od startu 58287s
+# [sur postep] bok gorny poziomy t=500.025: sigma = -0.016663 (stala t = 500.025), enklozur 3985, podzialow 1995, najmniejszy krok 3.05e-04, czas boku 120s, od startu 58347s
+# [sur postep] bok gorny poziomy t=500.025: sigma = -1.112549 (stala t = 500.025), enklozur 5955, podzialow 2980, najmniejszy krok 3.05e-04, czas boku 180s, od startu 58407s
+# [sur] bok gorny poziomy t=500.025: ok, enklozur 6675, podzialow 3337, najmniejszy krok 3.05e-04, czas 200s (od startu 58427s)
+# [sur postep] prawy bok pionowy sigma=3: t = 303.193750 (stala sigma = 3), enklozur 2659, podzialow 904, najmniejszy krok 3.12e-02, czas boku 60s, od startu 58487s
+# [sur postep] prawy bok pionowy sigma=3: t = 330.857813 (stala sigma = 3), enklozur 5270, podzialow 1989, najmniejszy krok 1.56e-02, czas boku 120s, od startu 58547s
+# [sur postep] prawy bok pionowy sigma=3: t = 350.232813 (stala sigma = 3), enklozur 7854, podzialow 3126, najmniejszy krok 7.81e-03, czas boku 180s, od startu 58607s
+# [sur postep] prawy bok pionowy sigma=3: t = 395.693750 (stala sigma = 3), enklozur 10177, podzialow 3923, najmniejszy krok 7.81e-03, czas boku 240s, od startu 58667s
+# [sur postep] prawy bok pionowy sigma=3: t = 449.740625 (stala sigma = 3), enklozur 12293, podzialow 4549, najmniejszy krok 7.81e-03, czas boku 300s, od startu 58727s
+# [sur postep] prawy bok pionowy sigma=3: t = 482.068750 (stala sigma = 3), enklozur 14419, podzialow 5353, najmniejszy krok 7.81e-03, czas boku 360s, od startu 58787s
+# [sur postep] prawy bok pionowy sigma=3: t = 492.756250 (stala sigma = 3), enklozur 16514, podzialow 6315, najmniejszy krok 3.91e-03, czas boku 420s, od startu 58847s
+# [sur postep] prawy bok pionowy sigma=3: t = 497.951563 (stala sigma = 3), enklozur 18668, podzialow 7351, najmniejszy krok 3.91e-03, czas boku 480s, od startu 58907s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 19208, podzialow 7604, najmniejszy krok 3.91e-03, czas 495s (od startu 58922s)
+  blok [250.0375,500.0250]: W=504, na prostej 306, poza (cert.) 194 -> brak 4
+# [sur] bok dolny poziomy t=250.037: ok, enklozur 1413, podzialow 706, najmniejszy krok 2.44e-03, czas 30s (od startu 58952s)
+# [sur] bok gorny poziomy t=375.031: ok, enklozur 1323, podzialow 661, najmniejszy krok 4.88e-03, czas 35s (od startu 58987s)
+# [sur postep] prawy bok pionowy sigma=3: t = 302.529688 (stala sigma = 3), enklozur 2602, podzialow 881, najmniejszy krok 3.12e-02, czas boku 60s, od startu 59047s
+# [sur postep] prawy bok pionowy sigma=3: t = 330.123438 (stala sigma = 3), enklozur 5139, podzialow 1929, najmniejszy krok 1.56e-02, czas boku 120s, od startu 59107s
+# [sur postep] prawy bok pionowy sigma=3: t = 348.318750 (stala sigma = 3), enklozur 7669, podzialow 3048, najmniejszy krok 7.81e-03, czas boku 180s, od startu 59167s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 9280, podzialow 3640, najmniejszy krok 7.81e-03, czas 222s (od startu 59209s)
+# [sur] bok dolny poziomy t=375.031: ok, enklozur 1323, podzialow 661, najmniejszy krok 4.88e-03, czas 33s (od startu 59243s)
+# [sur postep] bok gorny poziomy t=500.025: sigma = 0.292938 (stala t = 500.025), enklozur 1975, podzialow 991, najmniejszy krok 6.10e-04, czas boku 60s, od startu 59303s
+# [sur postep] bok gorny poziomy t=500.025: sigma = -0.002625 (stala t = 500.025), enklozur 3938, podzialow 1971, najmniejszy krok 3.05e-04, czas boku 120s, od startu 59363s
+# [sur postep] bok gorny poziomy t=500.025: sigma = -1.006348 (stala t = 500.025), enklozur 5866, podzialow 2935, najmniejszy krok 3.05e-04, czas boku 180s, od startu 59423s
+# [sur] bok gorny poziomy t=500.025: ok, enklozur 6675, podzialow 3337, najmniejszy krok 3.05e-04, czas 203s (od startu 59446s)
+# [sur postep] prawy bok pionowy sigma=3: t = 429.750000 (stala sigma = 3), enklozur 2118, podzialow 621, najmniejszy krok 6.25e-02, czas boku 60s, od startu 59506s
+# [sur postep] prawy bok pionowy sigma=3: t = 473.171875 (stala sigma = 3), enklozur 4218, podzialow 1324, najmniejszy krok 3.12e-02, czas boku 120s, od startu 59566s
+# [sur postep] prawy bok pionowy sigma=3: t = 490.585938 (stala sigma = 3), enklozur 6397, podzialow 2274, najmniejszy krok 1.56e-02, czas boku 180s, od startu 59626s
+# [sur postep] prawy bok pionowy sigma=3: t = 494.875000 (stala sigma = 3), enklozur 8618, podzialow 3350, najmniejszy krok 3.91e-03, czas boku 240s, od startu 59686s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 9900, podzialow 3950, najmniejszy krok 3.91e-03, czas 275s (od startu 59721s)
+  blok [375.0312,500.0250]: W=259, na prostej 163, poza (cert.) 92 -> brak 4
+# [sur] bok dolny poziomy t=375.031: ok, enklozur 1323, podzialow 661, najmniejszy krok 4.88e-03, czas 34s (od startu 59755s)
+# [sur] bok gorny poziomy t=437.528: ok, enklozur 1177, podzialow 588, najmniejszy krok 4.88e-03, czas 32s (od startu 59787s)
+# [sur postep] prawy bok pionowy sigma=3: t = 430.812500 (stala sigma = 3), enklozur 2161, podzialow 634, najmniejszy krok 6.25e-02, czas boku 60s, od startu 59847s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 2420, podzialow 710, najmniejszy krok 5.94e-02, czas 67s (od startu 59854s)
+# [sur] bok dolny poziomy t=437.528: ok, enklozur 1177, podzialow 588, najmniejszy krok 4.88e-03, czas 32s (od startu 59886s)
+# [sur postep] bok gorny poziomy t=500.025: sigma = 0.289429 (stala t = 500.025), enklozur 2014, podzialow 1010, najmniejszy krok 3.05e-04, czas boku 60s, od startu 59946s
+# [sur postep] bok gorny poziomy t=500.025: sigma = -0.018188 (stala t = 500.025), enklozur 3990, podzialow 1998, najmniejszy krok 3.05e-04, czas boku 120s, od startu 60006s
+# [sur postep] bok gorny poziomy t=500.025: sigma = -1.052734 (stala t = 500.025), enklozur 5895, podzialow 2948, najmniejszy krok 3.05e-04, czas boku 180s, od startu 60066s
+# [sur] bok gorny poziomy t=500.025: ok, enklozur 6675, podzialow 3337, najmniejszy krok 3.05e-04, czas 202s (od startu 60088s)
+# [sur postep] prawy bok pionowy sigma=3: t = 475.692187 (stala sigma = 3), enklozur 2080, podzialow 735, najmniejszy krok 3.12e-02, czas boku 60s, od startu 60148s
+# [sur postep] prawy bok pionowy sigma=3: t = 491.649219 (stala sigma = 3), enklozur 4236, podzialow 1685, najmniejszy krok 7.81e-03, czas boku 120s, od startu 60208s
+# [sur postep] prawy bok pionowy sigma=3: t = 495.825000 (stala sigma = 3), enklozur 6429, podzialow 2748, najmniejszy krok 3.91e-03, czas boku 180s, od startu 60268s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 7480, podzialow 3240, najmniejszy krok 3.91e-03, czas 209s (od startu 60297s)
+  blok [437.5281,500.0250]: W=130, na prostej 66, poza (cert.) 60 -> brak 4
+# [sur] bok dolny poziomy t=437.528: ok, enklozur 1177, podzialow 588, najmniejszy krok 4.88e-03, czas 32s (od startu 60329s)
+# [sur] bok gorny poziomy t=468.777: ok, enklozur 917, podzialow 458, najmniejszy krok 9.77e-03, czas 26s (od startu 60355s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 1550, podzialow 525, najmniejszy krok 3.12e-02, czas 44s (od startu 60399s)
+# [sur] bok dolny poziomy t=468.777: ok, enklozur 917, podzialow 458, najmniejszy krok 9.77e-03, czas 26s (od startu 60425s)
+# [sur postep] bok gorny poziomy t=500.025: sigma = 0.289429 (stala t = 500.025), enklozur 2014, podzialow 1010, najmniejszy krok 3.05e-04, czas boku 60s, od startu 60485s
+# [sur postep] bok gorny poziomy t=500.025: sigma = -0.017273 (stala t = 500.025), enklozur 3986, podzialow 1995, najmniejszy krok 3.05e-04, czas boku 120s, od startu 60545s
+# [sur postep] bok gorny poziomy t=500.025: sigma = -1.135742 (stala t = 500.025), enklozur 5968, podzialow 2985, najmniejszy krok 3.05e-04, czas boku 180s, od startu 60605s
+# [sur] bok gorny poziomy t=500.025: ok, enklozur 6675, podzialow 3337, najmniejszy krok 3.05e-04, czas 200s (od startu 60625s)
+# [sur postep] prawy bok pionowy sigma=3: t = 488.440625 (stala sigma = 3), enklozur 2154, podzialow 920, najmniejszy krok 1.56e-02, czas boku 60s, od startu 60685s
+# [sur postep] prawy bok pionowy sigma=3: t = 494.069531 (stala sigma = 3), enklozur 4344, podzialow 1970, najmniejszy krok 3.91e-03, czas boku 120s, od startu 60745s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 5918, podzialow 2709, najmniejszy krok 3.91e-03, czas 163s (od startu 60788s)
+  blok [468.7766,500.0250]: W=64, na prostej 28, poza (cert.) 32 -> brak 4
+# [sur] bok dolny poziomy t=468.777: ok, enklozur 917, podzialow 458, najmniejszy krok 9.77e-03, czas 27s (od startu 60815s)
+# [sur postep] bok gorny poziomy t=484.401: sigma = 0.397766 (stala t = 484.401), enklozur 2036, podzialow 1021, najmniejszy krok 1.22e-03, czas boku 60s, od startu 60875s
+# [sur postep] bok gorny poziomy t=484.401: sigma = 0.088776 (stala t = 484.401), enklozur 4021, podzialow 2014, najmniejszy krok 6.10e-04, czas boku 120s, od startu 60935s
+# [sur postep] bok gorny poziomy t=484.401: sigma = -0.288879 (stala t = 484.401), enklozur 5995, podzialow 3001, najmniejszy krok 6.10e-04, czas boku 180s, od startu 60995s
+# [sur] bok gorny poziomy t=484.401: ok, enklozur 7907, podzialow 3953, najmniejszy krok 6.10e-04, czas 236s (od startu 61051s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 1578, podzialow 664, najmniejszy krok 1.54e-02, czas 47s (od startu 61098s)
+  blok [468.7766,484.4008]: W=34, na prostej 16, poza (cert.) 14 -> brak 4
+# [sur] bok dolny poziomy t=468.777: ok, enklozur 917, podzialow 458, najmniejszy krok 9.77e-03, czas 27s (od startu 61125s)
+# [sur] bok gorny poziomy t=476.589: ok, enklozur 1555, podzialow 777, najmniejszy krok 4.88e-03, czas 45s (od startu 61170s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 627, podzialow 251, najmniejszy krok 3.11e-02, czas 20s (od startu 61190s)
+# [sur] bok dolny poziomy t=476.589: ok, enklozur 1555, podzialow 777, najmniejszy krok 4.88e-03, czas 46s (od startu 61236s)
+# [sur postep] bok gorny poziomy t=484.401: sigma = 0.399292 (stala t = 484.401), enklozur 2031, podzialow 1019, najmniejszy krok 1.22e-03, czas boku 60s, od startu 61296s
+# [sur postep] bok gorny poziomy t=484.401: sigma = 0.086792 (stala t = 484.401), enklozur 4030, podzialow 2018, najmniejszy krok 6.10e-04, czas boku 120s, od startu 61356s
+# [sur postep] bok gorny poziomy t=484.401: sigma = -0.296509 (stala t = 484.401), enklozur 6018, podzialow 3012, najmniejszy krok 6.10e-04, czas boku 180s, od startu 61416s
+# [sur] bok gorny poziomy t=484.401: ok, enklozur 7907, podzialow 3953, najmniejszy krok 6.10e-04, czas 235s (od startu 61471s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 951, podzialow 413, najmniejszy krok 1.55e-02, czas 26s (od startu 61497s)
+  blok [476.5887,484.4008]: W=18, na prostej 6, poza (cert.) 8 -> brak 4
+# [sur] bok dolny poziomy t=476.589: ok, enklozur 1555, podzialow 777, najmniejszy krok 4.88e-03, czas 45s (od startu 61542s)
+# [sur] bok gorny poziomy t=480.495: ok, enklozur 1539, podzialow 769, najmniejszy krok 4.88e-03, czas 45s (od startu 61587s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 333, podzialow 135, najmniejszy krok 3.11e-02, czas 9s (od startu 61596s)
+  blok [476.5887,480.4947]: W=8, na prostej 4, poza (cert.) 2 -> brak 2
+# [sur] bok dolny poziomy t=476.589: ok, enklozur 1555, podzialow 777, najmniejszy krok 4.88e-03, czas 45s (od startu 61641s)
+# [sur postep] bok gorny poziomy t=478.542: sigma = 0.316589 (stala t = 478.542), enklozur 1999, podzialow 1003, najmniejszy krok 1.53e-04, czas boku 60s, od startu 61701s
+# [sur postep] bok gorny poziomy t=478.542: sigma = -1.814453 (stala t = 478.542), enklozur 4021, podzialow 2011, najmniejszy krok 1.53e-04, czas boku 120s, od startu 61761s
+# [sur] bok gorny poziomy t=478.542: ok, enklozur 4077, podzialow 2038, najmniejszy krok 1.53e-04, czas 121s (od startu 61762s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 160, podzialow 64, najmniejszy krok 3.12e-02, czas 5s (od startu 61767s)
+# [sur postep] bok dolny poziomy t=478.542: sigma = 0.313995 (stala t = 478.542), enklozur 2014, podzialow 1009, najmniejszy krok 1.53e-04, czas boku 60s, od startu 61827s
+# [sur postep] bok dolny poziomy t=478.542: sigma = 2.697266 (stala t = 478.542), enklozur 4051, podzialow 2027, najmniejszy krok 1.53e-04, czas boku 120s, od startu 61887s
+# [sur] bok dolny poziomy t=478.542: ok, enklozur 4077, podzialow 2038, najmniejszy krok 1.53e-04, czas 120s (od startu 61887s)
+# [sur] bok gorny poziomy t=480.495: ok, enklozur 1539, podzialow 769, najmniejszy krok 4.88e-03, czas 45s (od startu 61932s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 172, podzialow 70, najmniejszy krok 3.12e-02, czas 5s (od startu 61937s)
+  blok [478.5417,480.4947]: W=5, na prostej 1, poza (cert.) 2 -> brak 2
+# [sur postep] bok dolny poziomy t=478.542: sigma = 0.313919 (stala t = 478.542), enklozur 2015, podzialow 1010, najmniejszy krok 1.53e-04, czas boku 60s, od startu 61997s
+# [sur postep] bok dolny poziomy t=478.542: sigma = 2.716797 (stala t = 478.542), enklozur 4052, podzialow 2027, najmniejszy krok 1.53e-04, czas boku 120s, od startu 62057s
+# [sur] bok dolny poziomy t=478.542: ok, enklozur 4077, podzialow 2038, najmniejszy krok 1.53e-04, czas 120s (od startu 62057s)
+# [sur] bok gorny poziomy t=479.518: ok, enklozur 1319, podzialow 659, najmniejszy krok 4.88e-03, czas 38s (od startu 62095s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 86, podzialow 35, najmniejszy krok 3.12e-02, czas 3s (od startu 62098s)
+# [sur] bok dolny poziomy t=479.518: ok, enklozur 1319, podzialow 659, najmniejszy krok 4.88e-03, czas 38s (od startu 62136s)
+# [sur] bok gorny poziomy t=480.495: ok, enklozur 1539, podzialow 769, najmniejszy krok 4.88e-03, czas 45s (od startu 62181s)
+  blok [479.5182,480.4947]: W=2, na prostej 0, poza (cert.) 0 -> brak 2
+  blok [479.5182,480.4947] po Newtonie z siatki (+0) i scanie h/20: W=2, na prostej 2, poza 0 -> ZGODNE
+# [sur] bok dolny poziomy t=480.495: ok, enklozur 1539, podzialow 769, najmniejszy krok 4.88e-03, czas 45s (od startu 62353s)
+# [sur postep] bok gorny poziomy t=484.401: sigma = 0.388916 (stala t = 484.401), enklozur 2061, podzialow 1033, najmniejszy krok 1.22e-03, czas boku 60s, od startu 62413s
+# [sur postep] bok gorny poziomy t=484.401: sigma = 0.078400 (stala t = 484.401), enklozur 4088, podzialow 2047, najmniejszy krok 6.10e-04, czas boku 120s, od startu 62473s
+# [sur postep] bok gorny poziomy t=484.401: sigma = -0.317261 (stala t = 484.401), enklozur 6084, podzialow 3044, najmniejszy krok 6.10e-04, czas boku 180s, od startu 62533s
+# [sur] bok gorny poziomy t=484.401: ok, enklozur 7907, podzialow 3953, najmniejszy krok 6.10e-04, czas 232s (od startu 62585s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 617, podzialow 277, najmniejszy krok 1.55e-02, czas 17s (od startu 62602s)
+  blok [480.4947,484.4008]: W=10, na prostej 2, poza (cert.) 6 -> brak 2
+# [sur] bok dolny poziomy t=480.495: ok, enklozur 1539, podzialow 769, najmniejszy krok 4.88e-03, czas 45s (od startu 62647s)
+# [sur postep] bok gorny poziomy t=482.448: sigma = -1.340820 (stala t = 482.448), enklozur 2028, podzialow 1015, najmniejszy krok 1.22e-03, czas boku 60s, od startu 62707s
+# [sur] bok gorny poziomy t=482.448: ok, enklozur 2329, podzialow 1164, najmniejszy krok 1.22e-03, czas 68s (od startu 62715s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 220, podzialow 94, najmniejszy krok 1.55e-02, czas 6s (od startu 62721s)
+# [sur postep] bok dolny poziomy t=482.448: sigma = 1.334961 (stala t = 482.448), enklozur 1993, podzialow 998, najmniejszy krok 1.22e-03, czas boku 60s, od startu 62781s
+# [sur] bok dolny poziomy t=482.448: ok, enklozur 2329, podzialow 1164, najmniejszy krok 1.22e-03, czas 69s (od startu 62790s)
+# [sur postep] bok gorny poziomy t=484.401: sigma = 0.396240 (stala t = 484.401), enklozur 2038, podzialow 1022, najmniejszy krok 1.22e-03, czas boku 60s, od startu 62850s
+# [sur postep] bok gorny poziomy t=484.401: sigma = 0.091522 (stala t = 484.401), enklozur 4002, podzialow 2004, najmniejszy krok 6.10e-04, czas boku 120s, od startu 62910s
+# [sur postep] bok gorny poziomy t=484.401: sigma = -0.278198 (stala t = 484.401), enklozur 5955, podzialow 2979, najmniejszy krok 6.10e-04, czas boku 180s, od startu 62970s
+# [sur] bok gorny poziomy t=484.401: ok, enklozur 7907, podzialow 3953, najmniejszy krok 6.10e-04, czas 237s (od startu 63027s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 396, podzialow 182, najmniejszy krok 1.55e-02, czas 12s (od startu 63039s)
+  blok [482.4478,484.4008]: W=6, na prostej 0, poza (cert.) 4 -> brak 2
+# [sur postep] bok dolny poziomy t=482.448: sigma = 1.388672 (stala t = 482.448), enklozur 2002, podzialow 1002, najmniejszy krok 1.22e-03, czas boku 60s, od startu 63099s
+# [sur] bok dolny poziomy t=482.448: ok, enklozur 2329, podzialow 1164, najmniejszy krok 1.22e-03, czas 69s (od startu 63108s)
+# [sur postep] bok gorny poziomy t=483.424: sigma = 0.443542 (stala t = 483.424), enklozur 2039, podzialow 1023, najmniejszy krok 1.22e-03, czas boku 60s, od startu 63168s
+# [sur postep] bok gorny poziomy t=483.424: sigma = -0.019562 (stala t = 483.424), enklozur 4058, podzialow 2032, najmniejszy krok 6.10e-04, czas boku 120s, od startu 63228s
+# [sur postep] bok gorny poziomy t=483.424: sigma = -0.279953 (stala t = 483.424), enklozur 6045, podzialow 3024, najmniejszy krok 3.05e-04, czas boku 180s, od startu 63288s
+# [sur postep] bok gorny poziomy t=483.424: sigma = -0.430023 (stala t = 483.424), enklozur 8011, podzialow 4007, najmniejszy krok 3.05e-04, czas boku 240s, od startu 63348s
+# [sur postep] bok gorny poziomy t=483.424: sigma = -1.047852 (stala t = 483.424), enklozur 10022, podzialow 5012, najmniejszy krok 3.05e-04, czas boku 300s, od startu 63408s
+# [sur] bok gorny poziomy t=483.424: ok, enklozur 10823, podzialow 5411, najmniejszy krok 3.05e-04, czas 322s (od startu 63430s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 160, podzialow 72, najmniejszy krok 1.56e-02, czas 5s (od startu 63435s)
+# [sur postep] bok dolny poziomy t=483.424: sigma = -0.486633 (stala t = 483.424), enklozur 2076, podzialow 1040, najmniejszy krok 3.05e-04, czas boku 60s, od startu 63495s
+# [sur postep] bok dolny poziomy t=483.424: sigma = -0.338547 (stala t = 483.424), enklozur 4025, podzialow 2017, najmniejszy krok 3.05e-04, czas boku 120s, od startu 63555s
+# [sur postep] bok dolny poziomy t=483.424: sigma = -0.141174 (stala t = 483.424), enklozur 5980, podzialow 2992, najmniejszy krok 3.05e-04, czas boku 180s, od startu 63615s
+# [sur postep] bok dolny poziomy t=483.424: sigma = 0.228546 (stala t = 483.424), enklozur 7983, podzialow 3995, najmniejszy krok 3.05e-04, czas boku 240s, od startu 63675s
+# [sur postep] bok dolny poziomy t=483.424: sigma = 1.357544 (stala t = 483.424), enklozur 10019, podzialow 5011, najmniejszy krok 3.05e-04, czas boku 300s, od startu 63735s
+# [sur] bok dolny poziomy t=483.424: ok, enklozur 10823, podzialow 5411, najmniejszy krok 3.05e-04, czas 322s (od startu 63757s)
+# [sur postep] bok gorny poziomy t=484.401: sigma = 0.397156 (stala t = 484.401), enklozur 2040, podzialow 1024, najmniejszy krok 1.22e-03, czas boku 60s, od startu 63817s
+# [sur postep] bok gorny poziomy t=484.401: sigma = 0.081909 (stala t = 484.401), enklozur 4061, podzialow 2033, najmniejszy krok 6.10e-04, czas boku 120s, od startu 63877s
+# [sur postep] bok gorny poziomy t=484.401: sigma = -0.302612 (stala t = 484.401), enklozur 6038, podzialow 3022, najmniejszy krok 6.10e-04, czas boku 180s, od startu 63937s
+# [sur] bok gorny poziomy t=484.401: ok, enklozur 7907, podzialow 3953, najmniejszy krok 6.10e-04, czas 234s (od startu 63991s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 232, podzialow 108, najmniejszy krok 1.56e-02, czas 6s (od startu 63997s)
+  blok [483.4243,484.4008]: W=6, na prostej 0, poza (cert.) 4 -> brak 2
+  blok [483.4243,484.4008] po Newtonie z siatki (+0) i scanie h/20: W=6, na prostej 2, poza 4 -> ZGODNE
+# [sur postep] bok dolny poziomy t=484.401: sigma = -0.252258 (stala t = 484.401), enklozur 2046, podzialow 1025, najmniejszy krok 1.22e-03, czas boku 60s, od startu 64173s
+# [sur postep] bok dolny poziomy t=484.401: sigma = 0.110901 (stala t = 484.401), enklozur 4047, podzialow 2027, najmniejszy krok 6.10e-04, czas boku 120s, od startu 64233s
+# [sur postep] bok dolny poziomy t=484.401: sigma = 0.454529 (stala t = 484.401), enklozur 6069, podzialow 3036, najmniejszy krok 6.10e-04, czas boku 180s, od startu 64293s
+# [sur] bok dolny poziomy t=484.401: ok, enklozur 7907, podzialow 3953, najmniejszy krok 6.10e-04, czas 233s (od startu 64346s)
+# [sur postep] bok gorny poziomy t=500.025: sigma = 0.291718 (stala t = 500.025), enklozur 1991, podzialow 999, najmniejszy krok 3.05e-04, czas boku 60s, od startu 64406s
+# [sur postep] bok gorny poziomy t=500.025: sigma = -0.010254 (stala t = 500.025), enklozur 3957, podzialow 1981, najmniejszy krok 3.05e-04, czas boku 120s, od startu 64466s
+# [sur postep] bok gorny poziomy t=500.025: sigma = -1.082031 (stala t = 500.025), enklozur 5913, podzialow 2958, najmniejszy krok 3.05e-04, czas boku 180s, od startu 64526s
+# [sur] bok gorny poziomy t=500.025: ok, enklozur 6675, podzialow 3337, najmniejszy krok 3.05e-04, czas 201s (od startu 64547s)
+# [sur postep] prawy bok pionowy sigma=3: t = 493.232812 (stala sigma = 3), enklozur 2164, podzialow 1012, najmniejszy krok 3.91e-03, czas boku 60s, od startu 64607s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 4340, podzialow 2045, najmniejszy krok 3.91e-03, czas 119s (od startu 64666s)
+# [sur postep] bok dolny poziomy t=500.025: sigma = -0.234558 (stala t = 500.025), enklozur 1990, podzialow 998, najmniejszy krok 1.22e-03, czas boku 60s, od startu 64726s
+# [sur postep] bok dolny poziomy t=500.025: sigma = 0.235031 (stala t = 500.025), enklozur 3955, podzialow 1980, najmniejszy krok 3.05e-04, czas boku 120s, od startu 64786s
+# [sur postep] bok dolny poziomy t=500.025: sigma = 0.768860 (stala t = 500.025), enklozur 5940, podzialow 2973, najmniejszy krok 3.05e-04, czas boku 180s, od startu 64846s
+# [sur] bok dolny poziomy t=500.025: ok, enklozur 6675, podzialow 3337, najmniejszy krok 3.05e-04, czas 201s (od startu 64867s)
+# [sur postep] bok gorny poziomy t=1000: sigma = 0.304077 (stala t = 1000), enklozur 1252, podzialow 630, najmniejszy krok 1.22e-03, czas boku 60s, od startu 64927s
+# [sur postep] bok gorny poziomy t=1000: sigma = -0.311768 (stala t = 1000), enklozur 2479, podzialow 1242, najmniejszy krok 1.22e-03, czas boku 120s, od startu 64987s
+# [sur] bok gorny poziomy t=1000: ok, enklozur 3121, podzialow 1560, najmniejszy krok 1.22e-03, czas 150s (od startu 65017s)
+# [sur postep] prawy bok pionowy sigma=3: t = 505.914648 (stala sigma = 3), enklozur 2155, podzialow 1031, najmniejszy krok 1.95e-03, czas boku 60s, od startu 65077s
+# [sur postep] prawy bok pionowy sigma=3: t = 511.638281 (stala sigma = 3), enklozur 4235, podzialow 2025, najmniejszy krok 1.95e-03, czas boku 120s, od startu 65137s
+# [sur postep] prawy bok pionowy sigma=3: t = 525.376562 (stala sigma = 3), enklozur 6309, podzialow 2952, najmniejszy krok 1.95e-03, czas boku 180s, od startu 65197s
+# [sur postep] prawy bok pionowy sigma=3: t = 557.228125 (stala sigma = 3), enklozur 8237, podzialow 3661, najmniejszy krok 1.95e-03, czas boku 240s, od startu 65257s
+# [sur postep] prawy bok pionowy sigma=3: t = 601.884375 (stala sigma = 3), enklozur 10004, podzialow 4187, najmniejszy krok 1.95e-03, czas boku 300s, od startu 65317s
+# [sur postep] prawy bok pionowy sigma=3: t = 650.103125 (stala sigma = 3), enklozur 11621, podzialow 4610, najmniejszy krok 1.95e-03, czas boku 360s, od startu 65377s
+# [sur postep] prawy bok pionowy sigma=3: t = 685.540625 (stala sigma = 3), enklozur 13256, podzialow 5144, najmniejszy krok 1.95e-03, czas boku 420s, od startu 65437s
+# [sur postep] prawy bok pionowy sigma=3: t = 711.931250 (stala sigma = 3), enklozur 14895, podzialow 5752, najmniejszy krok 1.95e-03, czas boku 480s, od startu 65497s
+# [sur postep] prawy bok pionowy sigma=3: t = 728.071875 (stala sigma = 3), enklozur 16559, podzialow 6455, najmniejszy krok 1.95e-03, czas boku 540s, od startu 65557s
+# [sur postep] prawy bok pionowy sigma=3: t = 740.853125 (stala sigma = 3), enklozur 18229, podzialow 7188, najmniejszy krok 1.95e-03, czas boku 600s, od startu 65617s
+# [sur postep] prawy bok pionowy sigma=3: t = 752.552344 (stala sigma = 3), enklozur 19894, podzialow 7927, najmniejszy krok 1.95e-03, czas boku 660s, od startu 65677s
+# [sur postep] prawy bok pionowy sigma=3: t = 764.321875 (stala sigma = 3), enklozur 21519, podzialow 8645, najmniejszy krok 1.95e-03, czas boku 720s, od startu 65737s
+# [sur postep] prawy bok pionowy sigma=3: t = 779.103125 (stala sigma = 3), enklozur 23087, podzialow 9311, najmniejszy krok 1.95e-03, czas boku 780s, od startu 65797s
+# [sur postep] prawy bok pionowy sigma=3: t = 798.126562 (stala sigma = 3), enklozur 24617, podzialow 9924, najmniejszy krok 1.95e-03, czas boku 840s, od startu 65857s
+# [sur postep] prawy bok pionowy sigma=3: t = 826.493750 (stala sigma = 3), enklozur 26100, podzialow 10438, najmniejszy krok 1.95e-03, czas boku 900s, od startu 65917s
+# [sur postep] prawy bok pionowy sigma=3: t = 856.540625 (stala sigma = 3), enklozur 27542, podzialow 10919, najmniejszy krok 1.95e-03, czas boku 960s, od startu 65977s
+# [sur postep] prawy bok pionowy sigma=3: t = 886.243750 (stala sigma = 3), enklozur 28948, podzialow 11384, najmniejszy krok 1.95e-03, czas boku 1020s, od startu 66037s
+# [sur postep] prawy bok pionowy sigma=3: t = 914.806250 (stala sigma = 3), enklozur 30311, podzialow 11837, najmniejszy krok 1.95e-03, czas boku 1080s, od startu 66097s
+# [sur postep] prawy bok pionowy sigma=3: t = 942.946875 (stala sigma = 3), enklozur 31661, podzialow 12287, najmniejszy krok 1.95e-03, czas boku 1140s, od startu 66157s
+# [sur postep] prawy bok pionowy sigma=3: t = 970.181250 (stala sigma = 3), enklozur 32967, podzialow 12722, najmniejszy krok 1.95e-03, czas boku 1200s, od startu 66217s
+# [sur postep] prawy bok pionowy sigma=3: t = 996.431250 (stala sigma = 3), enklozur 34231, podzialow 13144, najmniejszy krok 1.95e-03, czas boku 1260s, od startu 66277s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 34410, podzialow 13205, najmniejszy krok 1.95e-03, czas 1268s (od startu 66285s)
+  blok [500.0250,1000.0000]: W=1117, na prostej 703, poza (cert.) 412 -> brak 2
+# [sur postep] bok dolny poziomy t=500.025: sigma = -0.250732 (stala t = 500.025), enklozur 1933, podzialow 969, najmniejszy krok 1.22e-03, czas boku 60s, od startu 66345s
+# [sur postep] bok dolny poziomy t=500.025: sigma = 0.229996 (stala t = 500.025), enklozur 3891, podzialow 1949, najmniejszy krok 3.05e-04, czas boku 120s, od startu 66405s
+# [sur postep] bok dolny poziomy t=500.025: sigma = 0.758484 (stala t = 500.025), enklozur 5871, podzialow 2938, najmniejszy krok 3.05e-04, czas boku 180s, od startu 66465s
+# [sur] bok dolny poziomy t=500.025: ok, enklozur 6675, podzialow 3337, najmniejszy krok 3.05e-04, czas 203s (od startu 66488s)
+# [sur postep] bok gorny poziomy t=750.013: sigma = -1.982910 (stala t = 750.013), enklozur 1519, podzialow 760, najmniejszy krok 4.88e-03, czas boku 60s, od startu 66548s
+# [sur] bok gorny poziomy t=750.013: ok, enklozur 1523, podzialow 761, najmniejszy krok 4.88e-03, czas 60s (od startu 66548s)
+# [sur postep] prawy bok pionowy sigma=3: t = 505.910742 (stala sigma = 3), enklozur 2148, podzialow 1028, najmniejszy krok 3.91e-03, czas boku 60s, od startu 66608s
+# [sur postep] prawy bok pionowy sigma=3: t = 511.907812 (stala sigma = 3), enklozur 4279, podzialow 2045, najmniejszy krok 1.95e-03, czas boku 120s, od startu 66668s
+# [sur postep] prawy bok pionowy sigma=3: t = 525.657812 (stala sigma = 3), enklozur 6341, podzialow 2966, najmniejszy krok 1.95e-03, czas boku 180s, od startu 66728s
+# [sur postep] prawy bok pionowy sigma=3: t = 558.071875 (stala sigma = 3), enklozur 8277, podzialow 3674, najmniejszy krok 1.95e-03, czas boku 240s, od startu 66788s
+# [sur postep] prawy bok pionowy sigma=3: t = 603.181250 (stala sigma = 3), enklozur 10039, podzialow 4194, najmniejszy krok 1.95e-03, czas boku 300s, od startu 66848s
+# [sur postep] prawy bok pionowy sigma=3: t = 651.056250 (stala sigma = 3), enklozur 11657, podzialow 4620, najmniejszy krok 1.95e-03, czas boku 360s, od startu 66908s
+# [sur postep] prawy bok pionowy sigma=3: t = 685.978125 (stala sigma = 3), enklozur 13277, podzialow 5151, najmniejszy krok 1.95e-03, czas boku 420s, od startu 66968s
+# [sur postep] prawy bok pionowy sigma=3: t = 711.915625 (stala sigma = 3), enklozur 14896, podzialow 5753, najmniejszy krok 1.95e-03, czas boku 480s, od startu 67028s
+# [sur postep] prawy bok pionowy sigma=3: t = 727.907812 (stala sigma = 3), enklozur 16541, podzialow 6448, najmniejszy krok 1.95e-03, czas boku 540s, od startu 67088s
+# [sur postep] prawy bok pionowy sigma=3: t = 740.610937 (stala sigma = 3), enklozur 18203, podzialow 7177, najmniejszy krok 1.95e-03, czas boku 600s, od startu 67148s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 19544, podzialow 7772, najmniejszy krok 1.95e-03, czas 648s (od startu 67196s)
+# [sur] bok dolny poziomy t=750.013: ok, enklozur 1523, podzialow 761, najmniejszy krok 4.88e-03, czas 59s (od startu 67255s)
+# [sur postep] bok gorny poziomy t=1000: sigma = 0.296143 (stala t = 1000), enklozur 1273, podzialow 639, najmniejszy krok 1.22e-03, czas boku 60s, od startu 67315s
+# [sur postep] bok gorny poziomy t=1000: sigma = -0.332520 (stala t = 1000), enklozur 2510, podzialow 1257, najmniejszy krok 1.22e-03, czas boku 120s, od startu 67375s
+# [sur] bok gorny poziomy t=1000: ok, enklozur 3121, podzialow 1560, najmniejszy krok 1.22e-03, czas 149s (od startu 67404s)
+# [sur postep] prawy bok pionowy sigma=3: t = 761.793750 (stala sigma = 3), enklozur 1637, podzialow 724, najmniejszy krok 1.56e-02, czas boku 60s, od startu 67464s
+# [sur postep] prawy bok pionowy sigma=3: t = 776.090625 (stala sigma = 3), enklozur 3249, podzialow 1416, najmniejszy krok 1.56e-02, czas boku 120s, od startu 67524s
+# [sur postep] prawy bok pionowy sigma=3: t = 794.184375 (stala sigma = 3), enklozur 4823, podzialow 2058, najmniejszy krok 1.56e-02, czas boku 180s, od startu 67584s
+# [sur postep] prawy bok pionowy sigma=3: t = 821.668750 (stala sigma = 3), enklozur 6319, podzialow 2586, najmniejszy krok 1.56e-02, czas boku 240s, od startu 67644s
+# [sur postep] prawy bok pionowy sigma=3: t = 851.590625 (stala sigma = 3), enklozur 7759, podzialow 3067, najmniejszy krok 1.56e-02, czas boku 300s, od startu 67704s
+# [sur postep] prawy bok pionowy sigma=3: t = 881.043750 (stala sigma = 3), enklozur 9159, podzialow 3531, najmniejszy krok 1.56e-02, czas boku 360s, od startu 67764s
+# [sur postep] prawy bok pionowy sigma=3: t = 910.168750 (stala sigma = 3), enklozur 10547, podzialow 3992, najmniejszy krok 1.56e-02, czas boku 420s, od startu 67824s
+# [sur postep] prawy bok pionowy sigma=3: t = 938.621875 (stala sigma = 3), enklozur 11906, podzialow 4444, najmniejszy krok 1.56e-02, czas boku 480s, od startu 67884s
+# [sur postep] prawy bok pionowy sigma=3: t = 966.293750 (stala sigma = 3), enklozur 13233, podzialow 4886, najmniejszy krok 1.56e-02, czas boku 540s, od startu 67944s
+# [sur postep] prawy bok pionowy sigma=3: t = 992.918750 (stala sigma = 3), enklozur 14519, podzialow 5316, najmniejszy krok 1.56e-02, czas boku 600s, od startu 68004s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 14872, podzialow 5436, najmniejszy krok 1.56e-02, czas 616s (od startu 68020s)
+  blok [750.0125,1000.0000]: W=573, na prostej 343, poza (cert.) 228 -> brak 2
+# [sur] bok dolny poziomy t=750.013: ok, enklozur 1523, podzialow 761, najmniejszy krok 4.88e-03, czas 58s (od startu 68078s)
+# [sur postep] bok gorny poziomy t=875.006: sigma = -0.215332 (stala t = 875.006), enklozur 1377, podzialow 691, najmniejszy krok 3.05e-04, czas boku 60s, od startu 68138s
+# [sur] bok gorny poziomy t=875.006: ok, enklozur 1909, podzialow 954, najmniejszy krok 3.05e-04, czas 82s (od startu 68160s)
+# [sur postep] prawy bok pionowy sigma=3: t = 761.809375 (stala sigma = 3), enklozur 1641, podzialow 726, najmniejszy krok 1.56e-02, czas boku 60s, od startu 68220s
+# [sur postep] prawy bok pionowy sigma=3: t = 776.090625 (stala sigma = 3), enklozur 3249, podzialow 1416, najmniejszy krok 1.56e-02, czas boku 120s, od startu 68280s
+# [sur postep] prawy bok pionowy sigma=3: t = 793.856250 (stala sigma = 3), enklozur 4806, podzialow 2052, najmniejszy krok 1.56e-02, czas boku 180s, od startu 68340s
+# [sur postep] prawy bok pionowy sigma=3: t = 820.668750 (stala sigma = 3), enklozur 6271, podzialow 2570, najmniejszy krok 1.56e-02, czas boku 240s, od startu 68400s
+# [sur postep] prawy bok pionowy sigma=3: t = 850.153125 (stala sigma = 3), enklozur 7690, podzialow 3044, najmniejszy krok 1.56e-02, czas boku 300s, od startu 68460s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 8874, podzialow 3437, najmniejszy krok 1.56e-02, czas 350s (od startu 68510s)
+  blok [750.0125,875.0063]: W=284, na prostej 164, poza (cert.) 118 -> brak 2
+# [sur] bok dolny poziomy t=750.013: ok, enklozur 1523, podzialow 761, najmniejszy krok 4.88e-03, czas 59s (od startu 68570s)
+# [sur postep] bok gorny poziomy t=812.509: sigma = -0.403320 (stala t = 812.509), enklozur 1427, podzialow 715, najmniejszy krok 2.44e-03, czas boku 60s, od startu 68630s
+# [sur] bok gorny poziomy t=812.509: ok, enklozur 1809, podzialow 904, najmniejszy krok 2.44e-03, czas 75s (od startu 68645s)
+# [sur postep] prawy bok pionowy sigma=3: t = 761.559375 (stala sigma = 3), enklozur 1607, podzialow 711, najmniejszy krok 1.56e-02, czas boku 60s, od startu 68705s
+# [sur postep] prawy bok pionowy sigma=3: t = 775.582813 (stala sigma = 3), enklozur 3208, podzialow 1400, najmniejszy krok 1.56e-02, czas boku 120s, od startu 68765s
+# [sur postep] prawy bok pionowy sigma=3: t = 793.215625 (stala sigma = 3), enklozur 4773, podzialow 2041, najmniejszy krok 1.56e-02, czas boku 180s, od startu 68825s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 5870, podzialow 2435, najmniejszy krok 1.56e-02, czas 224s (od startu 68869s)
+# [sur postep] bok dolny poziomy t=812.509: sigma = 0.502441 (stala t = 812.509), enklozur 1418, podzialow 713, najmniejszy krok 2.44e-03, czas boku 60s, od startu 68929s
+# [sur] bok dolny poziomy t=812.509: ok, enklozur 1809, podzialow 904, najmniejszy krok 2.44e-03, czas 75s (od startu 68944s)
+# [sur postep] bok gorny poziomy t=875.006: sigma = -0.157959 (stala t = 875.006), enklozur 1331, podzialow 668, najmniejszy krok 3.05e-04, czas boku 60s, od startu 69004s
+# [sur] bok gorny poziomy t=875.006: ok, enklozur 1909, podzialow 954, najmniejszy krok 3.05e-04, czas 85s (od startu 69029s)
+# [sur postep] prawy bok pionowy sigma=3: t = 841.853125 (stala sigma = 3), enklozur 1426, podzialow 478, najmniejszy krok 3.12e-02, czas boku 60s, od startu 69089s
+# [sur postep] prawy bok pionowy sigma=3: t = 871.150000 (stala sigma = 3), enklozur 2830, podzialow 946, najmniejszy krok 3.12e-02, czas boku 120s, od startu 69149s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 3012, podzialow 1006, najmniejszy krok 3.12e-02, czas 127s (od startu 69156s)
+  blok [812.5094,875.0063]: W=143, na prostej 95, poza (cert.) 46 -> brak 2
+# [sur postep] bok dolny poziomy t=812.509: sigma = 0.521973 (stala t = 812.509), enklozur 1433, podzialow 720, najmniejszy krok 2.44e-03, czas boku 60s, od startu 69216s
+# [sur] bok dolny poziomy t=812.509: ok, enklozur 1809, podzialow 904, najmniejszy krok 2.44e-03, czas 74s (od startu 69230s)
+# [sur postep] bok gorny poziomy t=843.758: sigma = -0.359375 (stala t = 843.758), enklozur 1381, podzialow 691, najmniejszy krok 2.44e-03, czas boku 60s, od startu 69290s
+# [sur] bok gorny poziomy t=843.758: ok, enklozur 1957, podzialow 978, najmniejszy krok 2.44e-03, czas 83s (od startu 69313s)
+# [sur postep] prawy bok pionowy sigma=3: t = 842.025000 (stala sigma = 3), enklozur 1436, podzialow 482, najmniejszy krok 3.12e-02, czas boku 60s, od startu 69373s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 1518, podzialow 509, najmniejszy krok 3.12e-02, czas 63s (od startu 69376s)
+  blok [812.5094,843.7578]: W=72, na prostej 48, poza (cert.) 22 -> brak 2
+# [sur postep] bok dolny poziomy t=812.509: sigma = 0.515869 (stala t = 812.509), enklozur 1429, podzialow 718, najmniejszy krok 2.44e-03, czas boku 60s, od startu 69436s
+# [sur] bok dolny poziomy t=812.509: ok, enklozur 1809, podzialow 904, najmniejszy krok 2.44e-03, czas 75s (od startu 69451s)
+# [sur postep] bok gorny poziomy t=828.134: sigma = -1.863281 (stala t = 828.134), enklozur 1451, podzialow 726, najmniejszy krok 4.88e-03, czas boku 60s, od startu 69511s
+# [sur] bok gorny poziomy t=828.134: ok, enklozur 1479, podzialow 739, najmniejszy krok 4.88e-03, czas 61s (od startu 69512s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 768, podzialow 259, najmniejszy krok 3.12e-02, czas 32s (od startu 69544s)
+  blok [812.5094,828.1336]: W=37, na prostej 23, poza (cert.) 12 -> brak 2
+# [sur postep] bok dolny poziomy t=812.509: sigma = 0.521973 (stala t = 812.509), enklozur 1433, podzialow 720, najmniejszy krok 2.44e-03, czas boku 60s, od startu 69604s
+# [sur] bok dolny poziomy t=812.509: ok, enklozur 1809, podzialow 904, najmniejszy krok 2.44e-03, czas 75s (od startu 69619s)
+# [sur postep] bok gorny poziomy t=820.321: sigma = -1.907227 (stala t = 820.321), enklozur 1447, podzialow 724, najmniejszy krok 2.44e-03, czas boku 60s, od startu 69679s
+# [sur] bok gorny poziomy t=820.321: ok, enklozur 1463, podzialow 731, najmniejszy krok 2.44e-03, czas 60s (od startu 69679s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 391, podzialow 133, najmniejszy krok 3.12e-02, czas 16s (od startu 69695s)
+# [sur postep] bok dolny poziomy t=820.321: sigma = 2.824219 (stala t = 820.321), enklozur 1456, podzialow 728, najmniejszy krok 2.44e-03, czas boku 60s, od startu 69755s
+# [sur] bok dolny poziomy t=820.321: ok, enklozur 1463, podzialow 731, najmniejszy krok 2.44e-03, czas 60s (od startu 69755s)
+# [sur postep] bok gorny poziomy t=828.134: sigma = -1.809570 (stala t = 828.134), enklozur 1444, podzialow 723, najmniejszy krok 4.88e-03, czas boku 60s, od startu 69815s
+# [sur] bok gorny poziomy t=828.134: ok, enklozur 1479, podzialow 739, najmniejszy krok 4.88e-03, czas 61s (od startu 69816s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 377, podzialow 126, najmniejszy krok 3.12e-02, czas 15s (od startu 69831s)
+  blok [820.3215,828.1336]: W=19, na prostej 13, poza (cert.) 4 -> brak 2
+# [sur] bok dolny poziomy t=820.321: ok, enklozur 1463, podzialow 731, najmniejszy krok 2.44e-03, czas 59s (od startu 69891s)
+# [sur postep] bok gorny poziomy t=824.228: sigma = 0.181396 (stala t = 824.228), enklozur 1409, podzialow 708, najmniejszy krok 1.22e-03, czas boku 60s, od startu 69951s
+# [sur] bok gorny poziomy t=824.228: ok, enklozur 2533, podzialow 1266, najmniejszy krok 1.22e-03, czas 107s (od startu 69998s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 187, podzialow 62, najmniejszy krok 6.25e-02, czas 8s (od startu 70006s)
+# [sur postep] bok dolny poziomy t=824.228: sigma = 0.345581 (stala t = 824.228), enklozur 1408, podzialow 707, najmniejszy krok 2.44e-03, czas boku 60s, od startu 70066s
+# [sur] bok dolny poziomy t=824.228: ok, enklozur 2533, podzialow 1266, najmniejszy krok 1.22e-03, czas 107s (od startu 70113s)
+# [sur postep] bok gorny poziomy t=828.134: sigma = -1.692383 (stala t = 828.134), enklozur 1422, podzialow 713, najmniejszy krok 4.88e-03, czas boku 60s, od startu 70173s
+# [sur] bok gorny poziomy t=828.134: ok, enklozur 1479, podzialow 739, najmniejszy krok 4.88e-03, czas 62s (od startu 70175s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 189, podzialow 63, najmniejszy krok 3.12e-02, czas 8s (od startu 70183s)
+  blok [824.2275,828.1336]: W=10, na prostej 6, poza (cert.) 2 -> brak 2
+# [sur postep] bok dolny poziomy t=824.228: sigma = 0.350464 (stala t = 824.228), enklozur 1415, podzialow 710, najmniejszy krok 2.44e-03, czas boku 60s, od startu 70243s
+# [sur] bok dolny poziomy t=824.228: ok, enklozur 2533, podzialow 1266, najmniejszy krok 1.22e-03, czas 106s (od startu 70289s)
+# [sur postep] bok gorny poziomy t=826.181: sigma = -0.059082 (stala t = 826.181), enklozur 1410, podzialow 707, najmniejszy krok 1.22e-03, czas boku 60s, od startu 70349s
+# [sur] bok gorny poziomy t=826.181: ok, enklozur 2525, podzialow 1262, najmniejszy krok 1.22e-03, czas 107s (od startu 70396s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 96, podzialow 32, najmniejszy krok 3.12e-02, czas 4s (od startu 70400s)
+# [sur postep] bok dolny poziomy t=826.181: sigma = 0.128906 (stala t = 826.181), enklozur 1398, podzialow 700, najmniejszy krok 2.44e-03, czas boku 60s, od startu 70460s
+# [sur] bok dolny poziomy t=826.181: ok, enklozur 2525, podzialow 1262, najmniejszy krok 1.22e-03, czas 107s (od startu 70507s)
+# [sur postep] bok gorny poziomy t=828.134: sigma = -1.697266 (stala t = 828.134), enklozur 1421, podzialow 712, najmniejszy krok 4.88e-03, czas boku 60s, od startu 70567s
+# [sur] bok gorny poziomy t=828.134: ok, enklozur 1479, podzialow 739, najmniejszy krok 4.88e-03, czas 62s (od startu 70569s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 94, podzialow 31, najmniejszy krok 6.25e-02, czas 4s (od startu 70573s)
+  blok [826.1806,828.1336]: W=4, na prostej 2, poza (cert.) 0 -> brak 2
+# [sur postep] bok dolny poziomy t=826.181: sigma = 0.124634 (stala t = 826.181), enklozur 1425, podzialow 715, najmniejszy krok 2.44e-03, czas boku 60s, od startu 70633s
+# [sur] bok dolny poziomy t=826.181: ok, enklozur 2525, podzialow 1262, najmniejszy krok 1.22e-03, czas 105s (od startu 70678s)
+# [sur postep] bok gorny poziomy t=827.157: sigma = -0.085327 (stala t = 827.157), enklozur 1440, podzialow 721, najmniejszy krok 2.44e-03, czas boku 60s, od startu 70738s
+# [sur] bok gorny poziomy t=827.157: ok, enklozur 2229, podzialow 1114, najmniejszy krok 2.44e-03, czas 92s (od startu 70770s)
+  blok [826.1806,827.1571]: W=2, na prostej 0, poza (cert.) 0 -> brak 2
+  blok [826.1806,827.1571] po Newtonie z siatki (+0) i scanie h/20: W=2, na prostej 2, poza 0 -> ZGODNE
+# [sur postep] bok dolny poziomy t=827.157: sigma = 0.290649 (stala t = 827.157), enklozur 1415, podzialow 710, najmniejszy krok 2.44e-03, czas boku 60s, od startu 71006s
+# [sur] bok dolny poziomy t=827.157: ok, enklozur 2229, podzialow 1114, najmniejszy krok 2.44e-03, czas 94s (od startu 71040s)
+# [sur postep] bok gorny poziomy t=828.134: sigma = -1.702148 (stala t = 828.134), enklozur 1423, podzialow 713, najmniejszy krok 4.88e-03, czas boku 60s, od startu 71100s
+# [sur] bok gorny poziomy t=828.134: ok, enklozur 1479, podzialow 739, najmniejszy krok 4.88e-03, czas 62s (od startu 71102s)
+# [sur postep] bok dolny poziomy t=828.134: sigma = 1.994141 (stala t = 828.134), enklozur 1423, podzialow 713, najmniejszy krok 4.88e-03, czas boku 60s, od startu 71164s
+# [sur] bok dolny poziomy t=828.134: ok, enklozur 1479, podzialow 739, najmniejszy krok 4.88e-03, czas 62s (od startu 71166s)
+# [sur postep] bok gorny poziomy t=843.758: sigma = -0.283691 (stala t = 843.758), enklozur 1386, podzialow 696, najmniejszy krok 2.44e-03, czas boku 60s, od startu 71226s
+# [sur] bok gorny poziomy t=843.758: ok, enklozur 1957, podzialow 978, najmniejszy krok 2.44e-03, czas 84s (od startu 71250s)
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 750, podzialow 250, najmniejszy krok 6.17e-02, czas 32s (od startu 71282s)
+# [sur postep] bok dolny poziomy t=843.758: sigma = 0.207642 (stala t = 843.758), enklozur 1381, podzialow 694, najmniejszy krok 2.44e-03, czas boku 60s, od startu 71342s
+# [sur] bok dolny poziomy t=843.758: ok, enklozur 1957, podzialow 978, najmniejszy krok 2.44e-03, czas 84s (od startu 71366s)
+# [sur postep] bok gorny poziomy t=875.006: sigma = -0.208008 (stala t = 875.006), enklozur 1369, podzialow 687, najmniejszy krok 3.05e-04, czas boku 60s, od startu 71426s
+# [sur] bok gorny poziomy t=875.006: ok, enklozur 1909, podzialow 954, najmniejszy krok 3.05e-04, czas 83s (od startu 71449s)
+# [sur postep] prawy bok pionowy sigma=3: t = 873.210938 (stala sigma = 3), enklozur 1411, podzialow 470, najmniejszy krok 6.25e-02, czas boku 60s, od startu 71509s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 1494, podzialow 497, najmniejszy krok 6.25e-02, czas 63s (od startu 71512s)
+# [sur postep] bok dolny poziomy t=875.006: sigma = 0.496109 (stala t = 875.006), enklozur 1363, podzialow 683, najmniejszy krok 3.05e-04, czas boku 60s, od startu 71572s
+# [sur] bok dolny poziomy t=875.006: ok, enklozur 1909, podzialow 954, najmniejszy krok 3.05e-04, czas 82s (od startu 71594s)
+# [sur postep] bok gorny poziomy t=1000: sigma = 0.314758 (stala t = 1000), enklozur 1215, podzialow 610, najmniejszy krok 1.22e-03, czas boku 60s, od startu 71654s
+# [sur postep] bok gorny poziomy t=1000: sigma = -0.286133 (stala t = 1000), enklozur 2431, podzialow 1218, najmniejszy krok 1.22e-03, czas boku 120s, od startu 71714s
+# [sur] bok gorny poziomy t=1000: ok, enklozur 3121, podzialow 1560, najmniejszy krok 1.22e-03, czas 152s (od startu 71746s)
+# [sur postep] prawy bok pionowy sigma=3: t = 903.771875 (stala sigma = 3), enklozur 1370, podzialow 455, najmniejszy krok 6.25e-02, czas boku 60s, od startu 71806s
+# [sur postep] prawy bok pionowy sigma=3: t = 932.178125 (stala sigma = 3), enklozur 2725, podzialow 905, najmniejszy krok 6.25e-02, czas boku 120s, od startu 71866s
+# [sur postep] prawy bok pionowy sigma=3: t = 959.521875 (stala sigma = 3), enklozur 4038, podzialow 1343, najmniejszy krok 6.25e-02, czas boku 180s, od startu 71926s
+# [sur postep] prawy bok pionowy sigma=3: t = 986.475000 (stala sigma = 3), enklozur 5336, podzialow 1776, najmniejszy krok 3.12e-02, czas boku 240s, od startu 71986s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 6004, podzialow 2002, najmniejszy krok 3.12e-02, czas 271s (od startu 72017s)
+# WYNIK D=-84, T=1000: N_tot=2047, N_on=1265, N_off=782 (certyfikowane pudelka 782, pary 391), CERTYFIKAT ZAMKNIETY
+# odsetek poza prosta N_off/N_tot = 0.3820
+# pasek [-2.1,3] x [-0.05,0.05]: winding 0 => N_0 = 0 zer nietrywialnych (biegun s=1: +0, zera trywialne w pudelku: -0)
+# pary zer z Re s > 1 (typ Davenporta-Heilbronna, liczone w N_off): 76
+# ewaluacji Z_Q: 3399784, czas 72036s
+# straznik szerokich kul: 2604 trafien

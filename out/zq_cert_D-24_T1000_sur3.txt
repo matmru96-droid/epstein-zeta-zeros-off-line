@@ -1,0 +1,33 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-24, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: pelny K=1 k=0, zapis stanu co 600 s
+# {1,-24} {-3,8}  w=2 h=2
+# M2 tryb sur (B par.5): Z_sur(s) = (w/h) sum_k exp(pi tau_k/2) Lambda_k(s + i tau_k); ziarno 3, tau = 42.416969 21.731691
+# krok 1 (tryb sur): BEZ dowodu braku zer poza prostokatem; KONWENCJA: zliczane sa zera w [-2,3] x [0.05,1000]
+# krok 6: scan krok 0.05: 1317 zmian znaku (zera na prostej, dolna granica), 0 prob nieokreslonych, Im Lambda poza kula z zerem: 0 razy; czas 122s
+# krok 7b: linie pionowe sigma=0.55..2.7, krok 0.1: 140 nowych kandydatow; czas 436s
+# krok 7: kandydaci lacznie (Re > 1/2): 266; certyfikacja pudelek...
+# zq_cert.c (Arb/FLINT 3.4.0), D=-24, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak), tryb: wznow K=1 k=0, zapis stanu co 600 s
+# {1,-24} {-3,8}  w=2 h=2
+# M2 tryb sur (B par.5): Z_sur(s) = (w/h) sum_k exp(pi tau_k/2) Lambda_k(s + i tau_k); ziarno 3, tau = 42.416969 21.731691
+# krok 1 (tryb sur): BEZ dowodu braku zer poza prostokatem; KONWENCJA: zliczane sa zera w [-2,3] x [0.05,1000]
+# wznow: wczytano out/zq_stan_D-24_T1000_sur3.bin (etap 2): na prostej 1317, kandydatow 266, certyfikowanych pudelek 484
+# krok 7: kandydaci lacznie (Re > 1/2): 266; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 532 (z 266 par); czas 35155s
+# straznik szerokich kul aktywny (promien Re > 0.15 przy |Im| > 200 daje kule nieokreslona; FLINT 3.4 wiesza sie na takich wejsciach), kawalki poczatkowe boku pionowego 0.0625
+# kroki 2-5 (tryb sur): boki poziome (t = 0.05 i 1000) i prawy bok pionowy z enklozur; postep co 60 s
+# [sur] bok dolny poziomy t=0.05: ok, enklozur 1327, podzialow 663, najmniejszy krok 2.44e-03, czas 3s (od startu 35158s)
+# [sur] bok gorny poziomy t=1000: ok, enklozur 711, podzialow 355, najmniejszy krok 9.77e-03, czas 9s (od startu 35167s)
+# [sur postep] prawy bok pionowy sigma=3: t = 317.632031 (stala sigma = 3), enklozur 13594, podzialow 4257, najmniejszy krok 3.91e-03, czas boku 60s, od startu 35227s
+# [sur postep] prawy bok pionowy sigma=3: t = 448.557813 (stala sigma = 3), enklozur 23035, podzialow 7930, najmniejszy krok 3.91e-03, czas boku 120s, od startu 35287s
+# [sur postep] prawy bok pionowy sigma=3: t = 605.565625 (stala sigma = 3), enklozur 30826, podzialow 10569, najmniejszy krok 3.91e-03, czas boku 180s, od startu 35347s
+# [sur postep] prawy bok pionowy sigma=3: t = 640.628125 (stala sigma = 3), enklozur 38229, podzialow 13990, najmniejszy krok 1.95e-03, czas boku 240s, od startu 35407s
+# [sur postep] prawy bok pionowy sigma=3: t = 824.128125 (stala sigma = 3), enklozur 44141, podzialow 15478, najmniejszy krok 1.95e-03, czas boku 300s, od startu 35467s
+# [sur postep] prawy bok pionowy sigma=3: t = 850.100781 (stala sigma = 3), enklozur 50578, podzialow 18489, najmniejszy krok 1.95e-03, czas boku 360s, od startu 35527s
+# [sur postep] prawy bok pionowy sigma=3: t = 901.143750 (stala sigma = 3), enklozur 56678, podzialow 21130, najmniejszy krok 1.95e-03, czas boku 420s, od startu 35587s
+# [sur] prawy bok pionowy sigma=3: ok, enklozur 59042, podzialow 21521, najmniejszy krok 1.95e-03, czas 449s (od startu 35616s)
+# kroki 2-5: N_tot = 1849 (szerokosc przedzialu windingu 1.33e-10); czas 35616s
+# WYNIK D=-24, T=1000: N_tot=1849, N_on=1317, N_off=532 (certyfikowane pudelka 532, pary 266), CERTYFIKAT ZAMKNIETY
+# odsetek poza prosta N_off/N_tot = 0.2877
+# pasek [-2.1,3] x [-0.05,0.05]: winding 0 => N_0 = 0 zer nietrywialnych (biegun s=1: +0, zera trywialne w pudelku: -0)
+# pary zer z Re s > 1 (typ Davenporta-Heilbronna, liczone w N_off): 74
+# ewaluacji Z_Q: 308999, czas 35623s
+# straznik szerokich kul: 31 trafien

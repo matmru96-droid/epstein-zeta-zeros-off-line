@@ -1,0 +1,26 @@
+# zq_cert.c (Arb/FLINT 3.4.0), D=-20, T=1000, prec=64, h=0.05, DELTA=0.05, kandydaci: (brak)
+D=-20: w=2, mu=2, h(zalozone)=2, pary: {1,-20}(Conrey 0,19) {5,-4}(Conrey 4,3) 
+# krok 1: Z_Q(1.5) <= 3.720067 < 2 a_1 = 4 => brak zer dla Re s >= 1.5 i Re s <= -0.5
+# krok 6: scan krok 0.05: 1286 zmian znaku (zera na prostej, dolna granica), 0 prob nieokreslonych, Im Lambda poza kula z zerem: 0 razy; czas 209s
+# krok 7b: linie pionowe sigma=0.55..1.2, krok 0.1: 88 nowych kandydatow; czas 557s
+# krok 7: kandydaci lacznie (Re > 1/2): 243; certyfikacja pudelek...
+# krok 7: certyfikowane pudelka: 486 (z 243 par); czas 2496s
+# kroki 2-5: N_tot = 1774 (szerokosc przedzialu windingu 1.34e-13); czas 2502s
+# krok 8: niezgodnosc N_tot=1774 vs 1286 + 486 - lokalizacja blokow
+  blok [0.0500,1000.0000]: W=1774, na prostej 1286, poza (cert.) 486 -> brak 2
+  blok [500.0250,1000.0000]: W=997, na prostej 729, poza (cert.) 266 -> brak 2
+  blok [750.0125,1000.0000]: W=513, na prostej 367, poza (cert.) 144 -> brak 2
+  blok [875.0063,1000.0000]: W=260, na prostej 184, poza (cert.) 74 -> brak 2
+  blok [937.5031,1000.0000]: W=130, na prostej 94, poza (cert.) 34 -> brak 2
+  blok [937.5031,968.7516]: W=64, na prostej 48, poza (cert.) 14 -> brak 2
+  blok [937.5031,953.1273]: W=31, na prostej 21, poza (cert.) 8 -> brak 2
+  blok [937.5031,945.3152]: W=15, na prostej 9, poza (cert.) 4 -> brak 2
+  blok [941.4092,945.3152]: W=9, na prostej 3, poza (cert.) 4 -> brak 2
+  blok [943.3622,945.3152]: W=4, na prostej 2, poza (cert.) 0 -> brak 2
+  blok [944.3387,945.3152]: W=3, na prostej 1, poza (cert.) 0 -> brak 2
+  blok [944.3387,945.3152] po Newtonie z siatki (+0) i scanie h/20: W=3, na prostej 3, poza 0 -> ZGODNE
+# WYNIK D=-20, T=1000: N_tot=1774, N_on=1288, N_off=486 (certyfikowane pudelka 486, pary 243), CERTYFIKAT ZAMKNIETY
+# odsetek poza prosta N_off/N_tot = 0.2740
+# pasek [-0.5,1.5] x [-0.05,0.05]: winding -1 => N_0 = 0 zer (biegun s=1 odjety)
+# ewaluacji Z_Q: 651558, czas 2744s
+# pasek [-0.5,1.5] x [-0.05,0.05]: winding -1 => N_0 = 0 zer nietrywialnych (biegun s=1: +1, zera trywialne w pudelku: -0) [tryb pasek, po przebiegu]
