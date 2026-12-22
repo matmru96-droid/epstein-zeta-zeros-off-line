@@ -33,7 +33,7 @@ D. Test na danych (post hoc, pasmo (10², 10³], out/zq_cert_D*_T1000_zeros.csv)
    korelacje Spearmana Δ, κ z log|D| i ε_B².
 Użycie (z katalogu głównego, Windows): python kod/z6b_heurystyka.py [S=3000] [seed=20261024] [test]
 Wyjście: out/z6b_heurystyka.txt, .json (UTF-8); siatka arg ζ(1+2it) w out/z6b_argzeta_100_1000.npz (Euler–Maclaurin, M = 4000,
-błąd < 1e−8, sprawdzone z mpmath). Jeden wątek BLAS (limit 25 % CPU, polecenie Mateusza 20.10).
+błąd < 1e−8, sprawdzone z mpmath). Jeden wątek BLAS (limit 25 % CPU).
 """
 import os, sys, json, math, time, re
 os.environ.setdefault("OMP_NUM_THREADS", "1")

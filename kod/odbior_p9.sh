@@ -6,7 +6,7 @@
 #      rodzaju glownego i Dstr="<D>" (lista zer z metody rodzajowej, out/zq_cert_D<D>_T<T>_zeros.csv);
 #      wynik out/z3_pari_wer_D<D>_T<T>.txt, log out/log_wer_D<D>_T<T>.txt;
 #   3. na czas PARI (~20 min, niewznawialne) obniza limit dozorcy o 1 przez out/limit_tymczasowy.txt,
-#      zeby PARI + procesy Arb nie przekroczyly 25 % CPU (polecenie Mateusza 20.10); po PARI kasuje plik.
+#      zeby PARI + procesy Arb nie przekroczyly 25 % CPU; po PARI kasuje plik.
 #   Idempotentny: gdy out/z3_pari_wer_D<D>_T<T>.txt juz istnieje, PARI nie jest powtarzane.
 #   Test U/P9 (python kod/z2_test_u.py D T m1=out/m1_rm_P9.json) uruchamia agent w Windows (numpy).
 # Uzycie (WSL, z katalogu glownego): nohup bash kod/odbior_p9.sh D qa qb qc [T=1000] >> out/log_odbior_p9.txt 2>&1 &

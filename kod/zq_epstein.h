@@ -1,6 +1,6 @@
 /* Z_Q(s) dla formy Q(m,n) = m^2 + lam2*n^2, dyskryminant D = -4*lam2, metoda
  * "theta + niepelna gamma" (klasyczna analityczna kontynuacja funkcji dzet
- * Epsteina, B par.1; ten sam szkielet co prototypy Rieeman expF* -
+ * Epsteina, B par.1; ten sam szkielet co prototypy expF* -
  * .claude/rules/obliczenia.md - ale tu z arytmetyka kulowa Arb/FLINT, zamiast
  * empirycznego VMAX, promien pudla policzony tak, by ogon byl rygorystycznie
  * mniejszy od 2^-prec).
