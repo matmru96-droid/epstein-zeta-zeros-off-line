@@ -4,6 +4,8 @@ Data, source code and manuscript for the preprint
 
 > M. Mrugała, *Zeros of Epstein zeta functions off the critical line: a certified numerical study of asymptotics and a test of the Bombieri–Hejhal model* (December 2026).
 
+Archived version: Zenodo, DOI [10.5281/zenodo.25541798](https://doi.org/10.5281/zenodo.25541798).
+
 **Read this first.** The computations, the analysis and the text were prepared with an AI assistant (Claude models, Anthropic). No human has independently checked the code, the derivations, the results or the text. "Certificate" means the rigor of the program's interval (ball) arithmetic, not a human-verified proof. The results say nothing about the zeros of the Riemann zeta function.
 
 ## Contents
@@ -50,4 +52,4 @@ Code (`kod/`): MIT. Data, text, tables and figures (`out/`, `artykul/`): CC BY 4
 
 ## Contact
 
-Mateusz Mrugała, matmru96@gmail.com
+Mateusz Mrugała (EngiLEAN AI, https://engileanai.com), matmru96@gmail.com
