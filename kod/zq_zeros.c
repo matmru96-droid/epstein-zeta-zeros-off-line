@@ -1,7 +1,7 @@
 /* Z3 (poziom 1), pierwszy przebieg: zliczanie zer Z_Q(s) dla zbioru
  * eksploracyjnego (B par.3/par.9: D=-20,-24,-84, czyli lam2=5,6,21).
  *
- * Konwencja zliczania (jawna, bo pliki zrodlowe w Rieeman uzywaly roznych -
+ * Konwencja zliczania (jawna, bo pliki zrodlowe w prototypach uzywaly roznych -
  * CLAUDE.md "Zasady badan"; ULTRAPLAN 2.5 pkt 6):
  *   - N_on(T)  = #{zera na prostej Re s=1/2, 0<Im s<=T} - przez zmiany znaku
  *     funkcji Hardy'ego Z_Q^*(t) := Lambda_Q(1/2+it) (rzeczywista - zob.

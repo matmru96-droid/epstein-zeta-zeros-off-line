@@ -1,5 +1,5 @@
 #!/bin/bash
-# Dozorca obciazenia (20.10.2026 V; polecenie Mateusza: "max 25% CPU, wykonuje inna prace"). Utrzymuje najwyzej LIMIT
+# Dozorca obciazenia (20.10.2026 V; limit 25% CPU). Utrzymuje najwyzej LIMIT
 # dzialajacych procesow liczacych kod/zq_* (reszta zatrzymana SIGSTOP, wznawiana SIGCONT wg priorytetu, bez utraty danych);
 # LIMIT czyta co 30 s z out/limit_procesow.txt (brak pliku = 3, czyli 25% z 12 rdzeni; 12 = pelna moc).
 # Start: kolejka (kod/kolejka.sh) albo recznie (WSL, z katalogu glownego; idempotentny - drugi egzemplarz konczy sie):
